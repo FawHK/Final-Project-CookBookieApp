@@ -6,9 +6,26 @@
 //
 
 import SwiftUI
+import Firebase
+import FirebaseAuth
 
 @main
 struct CookBookieApp: App {
+    
+    // MARK: - Properties
+    
+    
+    
+    
+    // MARK: - init
+    
+    init() {
+        FirebaseConfiguration.shared.setLoggerLevel(.min)
+        FirebaseApp.configure()
+    }
+    
+    // MARK: - Body
+    
     var body: some Scene {
         WindowGroup {
             NavigatorView()

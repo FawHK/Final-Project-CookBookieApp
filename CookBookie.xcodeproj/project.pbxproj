@@ -11,6 +11,10 @@
 		F53285F92CC25D4B00A36113 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F53285F12CC25D4B00A36113 /* Preview Assets.xcassets */; };
 		F53285FA2CC25D4B00A36113 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F53285F32CC25D4B00A36113 /* Assets.xcassets */; };
 		F53286002CC260AD00A36113 /* NavigatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53285FF2CC260AD00A36113 /* NavigatorView.swift */; };
+		F532860A2CC2664F00A36113 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = F53286092CC2664F00A36113 /* GoogleService-Info.plist */; };
+		F532860D2CC2671300A36113 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = F532860C2CC2671300A36113 /* FirebaseAuth */; };
+		F532860F2CC2671300A36113 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = F532860E2CC2671300A36113 /* FirebaseFirestore */; };
+		F53286172CC27A1A00A36113 /* APIKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286162CC27A1A00A36113 /* APIKeys.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,6 +23,8 @@
 		F53285F32CC25D4B00A36113 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F53285F52CC25D4B00A36113 /* CookBookieApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookBookieApp.swift; sourceTree = "<group>"; };
 		F53285FF2CC260AD00A36113 /* NavigatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigatorView.swift; sourceTree = "<group>"; };
+		F53286092CC2664F00A36113 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		F53286162CC27A1A00A36113 /* APIKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIKeys.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -26,6 +32,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F532860D2CC2671300A36113 /* FirebaseAuth in Frameworks */,
+				F532860F2CC2671300A36113 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -36,6 +44,7 @@
 			isa = PBXGroup;
 			children = (
 				F53285F62CC25D4B00A36113 /* CookBookie */,
+				F53286092CC2664F00A36113 /* GoogleService-Info.plist */,
 				F53285E12CC25D3B00A36113 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -61,6 +70,7 @@
 			children = (
 				F53285F32CC25D4B00A36113 /* Assets.xcassets */,
 				F53285F52CC25D4B00A36113 /* CookBookieApp.swift */,
+				F53286182CC27A6600A36113 /* API */,
 				F53285FD2CC25FF600A36113 /* ViewModels */,
 				F53285FC2CC25FE900A36113 /* Models */,
 				F53285FB2CC25FC400A36113 /* Views */,
@@ -99,6 +109,14 @@
 			path = Utilities;
 			sourceTree = "<group>";
 		};
+		F53286182CC27A6600A36113 /* API */ = {
+			isa = PBXGroup;
+			children = (
+				F53286162CC27A1A00A36113 /* APIKeys.swift */,
+			);
+			path = API;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -116,6 +134,8 @@
 			);
 			name = CookBookie;
 			packageProductDependencies = (
+				F532860C2CC2671300A36113 /* FirebaseAuth */,
+				F532860E2CC2671300A36113 /* FirebaseFirestore */,
 			);
 			productName = CookBookie;
 			productReference = F53285E02CC25D3B00A36113 /* CookBookie.app */;
@@ -145,6 +165,9 @@
 			);
 			mainGroup = F53285D72CC25D3B00A36113;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F532860B2CC2671300A36113 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F53285E12CC25D3B00A36113 /* Products */;
 			projectDirPath = "";
@@ -162,6 +185,7 @@
 			files = (
 				F53285F92CC25D4B00A36113 /* Preview Assets.xcassets in Resources */,
 				F53285FA2CC25D4B00A36113 /* Assets.xcassets in Resources */,
+				F532860A2CC2664F00A36113 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -172,6 +196,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F53286172CC27A1A00A36113 /* APIKeys.swift in Sources */,
 				F53286002CC260AD00A36113 /* NavigatorView.swift in Sources */,
 				F53285F82CC25D4B00A36113 /* CookBookieApp.swift in Sources */,
 			);
@@ -314,6 +339,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -321,9 +347,13 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "de.syntax-institut.CookBookie";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -342,6 +372,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -349,9 +380,13 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "de.syntax-institut.CookBookie";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -377,6 +412,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F532860B2CC2671300A36113 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F532860C2CC2671300A36113 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F532860B2CC2671300A36113 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		F532860E2CC2671300A36113 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F532860B2CC2671300A36113 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F53285D82CC25D3B00A36113 /* Project object */;
 }
