@@ -15,6 +15,17 @@
 		F532860D2CC2671300A36113 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = F532860C2CC2671300A36113 /* FirebaseAuth */; };
 		F532860F2CC2671300A36113 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = F532860E2CC2671300A36113 /* FirebaseFirestore */; };
 		F53286172CC27A1A00A36113 /* APIKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286162CC27A1A00A36113 /* APIKeys.swift */; };
+		F532861A2CC27CF600A36113 /* FireUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286192CC27CF600A36113 /* FireUser.swift */; };
+		F53286232CC27DC400A36113 /* UserViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286222CC27DC400A36113 /* UserViewModel.swift */; };
+		F53286272CC27E8100A36113 /* FirebaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286262CC27E8100A36113 /* FirebaseManager.swift */; };
+		F532862A2CC27F6A00A36113 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286292CC27F6A00A36113 /* LoginView.swift */; };
+		F532862C2CC27F7B00A36113 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F532862B2CC27F7B00A36113 /* RegisterView.swift */; };
+		F532862E2CC2967500A36113 /* Tab.swift in Sources */ = {isa = PBXBuildFile; fileRef = F532862D2CC2967500A36113 /* Tab.swift */; };
+		F53286312CC2999D00A36113 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286302CC2999D00A36113 /* HomeView.swift */; };
+		F53286362CC299E600A36113 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286352CC299E600A36113 /* FavoritesView.swift */; };
+		F53286382CC29A0700A36113 /* ShoppingListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286372CC29A0700A36113 /* ShoppingListView.swift */; };
+		F532863A2CC29A1D00A36113 /* AccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286392CC29A1D00A36113 /* AccountView.swift */; };
+		F55BAC962CD0DD3400DE81AD /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55BAC952CD0DD3400DE81AD /* PrimaryButton.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,6 +36,17 @@
 		F53285FF2CC260AD00A36113 /* NavigatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigatorView.swift; sourceTree = "<group>"; };
 		F53286092CC2664F00A36113 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		F53286162CC27A1A00A36113 /* APIKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIKeys.swift; sourceTree = "<group>"; };
+		F53286192CC27CF600A36113 /* FireUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FireUser.swift; sourceTree = "<group>"; };
+		F53286222CC27DC400A36113 /* UserViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserViewModel.swift; sourceTree = "<group>"; };
+		F53286262CC27E8100A36113 /* FirebaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseManager.swift; sourceTree = "<group>"; };
+		F53286292CC27F6A00A36113 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		F532862B2CC27F7B00A36113 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
+		F532862D2CC2967500A36113 /* Tab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tab.swift; sourceTree = "<group>"; };
+		F53286302CC2999D00A36113 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		F53286352CC299E600A36113 /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
+		F53286372CC29A0700A36113 /* ShoppingListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListView.swift; sourceTree = "<group>"; };
+		F53286392CC29A1D00A36113 /* AccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountView.swift; sourceTree = "<group>"; };
+		F55BAC952CD0DD3400DE81AD /* PrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButton.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -71,9 +93,10 @@
 				F53285F32CC25D4B00A36113 /* Assets.xcassets */,
 				F53285F52CC25D4B00A36113 /* CookBookieApp.swift */,
 				F53286182CC27A6600A36113 /* API */,
-				F53285FD2CC25FF600A36113 /* ViewModels */,
 				F53285FC2CC25FE900A36113 /* Models */,
+				F53285FD2CC25FF600A36113 /* ViewModels */,
 				F53285FB2CC25FC400A36113 /* Views */,
+				F53286252CC27E6000A36113 /* Manager */,
 				F53285FE2CC2600000A36113 /* Utilities */,
 				F53285F22CC25D4B00A36113 /* Preview Content */,
 			);
@@ -83,6 +106,13 @@
 		F53285FB2CC25FC400A36113 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				F53285FF2CC260AD00A36113 /* NavigatorView.swift */,
+				F53286282CC27F1C00A36113 /* Authentication */,
+				F532862F2CC2997800A36113 /* Home */,
+				F53286332CC299B200A36113 /* Favorites */,
+				F53286342CC299C500A36113 /* ShoppingLists */,
+				F53286322CC299A400A36113 /* Account */,
+				F532863B2CC29A2800A36113 /* Components */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -90,6 +120,7 @@
 		F53285FC2CC25FE900A36113 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				F53286192CC27CF600A36113 /* FireUser.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -97,7 +128,7 @@
 		F53285FD2CC25FF600A36113 /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
-				F53285FF2CC260AD00A36113 /* NavigatorView.swift */,
+				F53286212CC27DB300A36113 /* User */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -105,6 +136,7 @@
 		F53285FE2CC2600000A36113 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				F532862D2CC2967500A36113 /* Tab.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -115,6 +147,71 @@
 				F53286162CC27A1A00A36113 /* APIKeys.swift */,
 			);
 			path = API;
+			sourceTree = "<group>";
+		};
+		F53286212CC27DB300A36113 /* User */ = {
+			isa = PBXGroup;
+			children = (
+				F53286222CC27DC400A36113 /* UserViewModel.swift */,
+			);
+			path = User;
+			sourceTree = "<group>";
+		};
+		F53286252CC27E6000A36113 /* Manager */ = {
+			isa = PBXGroup;
+			children = (
+				F53286262CC27E8100A36113 /* FirebaseManager.swift */,
+			);
+			path = Manager;
+			sourceTree = "<group>";
+		};
+		F53286282CC27F1C00A36113 /* Authentication */ = {
+			isa = PBXGroup;
+			children = (
+				F53286292CC27F6A00A36113 /* LoginView.swift */,
+				F532862B2CC27F7B00A36113 /* RegisterView.swift */,
+			);
+			path = Authentication;
+			sourceTree = "<group>";
+		};
+		F532862F2CC2997800A36113 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				F53286302CC2999D00A36113 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		F53286322CC299A400A36113 /* Account */ = {
+			isa = PBXGroup;
+			children = (
+				F53286392CC29A1D00A36113 /* AccountView.swift */,
+			);
+			path = Account;
+			sourceTree = "<group>";
+		};
+		F53286332CC299B200A36113 /* Favorites */ = {
+			isa = PBXGroup;
+			children = (
+				F53286352CC299E600A36113 /* FavoritesView.swift */,
+			);
+			path = Favorites;
+			sourceTree = "<group>";
+		};
+		F53286342CC299C500A36113 /* ShoppingLists */ = {
+			isa = PBXGroup;
+			children = (
+				F53286372CC29A0700A36113 /* ShoppingListView.swift */,
+			);
+			path = ShoppingLists;
+			sourceTree = "<group>";
+		};
+		F532863B2CC29A2800A36113 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				F55BAC952CD0DD3400DE81AD /* PrimaryButton.swift */,
+			);
+			path = Components;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -196,8 +293,19 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F53286382CC29A0700A36113 /* ShoppingListView.swift in Sources */,
+				F53286362CC299E600A36113 /* FavoritesView.swift in Sources */,
+				F53286272CC27E8100A36113 /* FirebaseManager.swift in Sources */,
+				F532862A2CC27F6A00A36113 /* LoginView.swift in Sources */,
+				F55BAC962CD0DD3400DE81AD /* PrimaryButton.swift in Sources */,
 				F53286172CC27A1A00A36113 /* APIKeys.swift in Sources */,
+				F53286312CC2999D00A36113 /* HomeView.swift in Sources */,
 				F53286002CC260AD00A36113 /* NavigatorView.swift in Sources */,
+				F532861A2CC27CF600A36113 /* FireUser.swift in Sources */,
+				F532862C2CC27F7B00A36113 /* RegisterView.swift in Sources */,
+				F532862E2CC2967500A36113 /* Tab.swift in Sources */,
+				F53286232CC27DC400A36113 /* UserViewModel.swift in Sources */,
+				F532863A2CC29A1D00A36113 /* AccountView.swift in Sources */,
 				F53285F82CC25D4B00A36113 /* CookBookieApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -337,8 +445,8 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -370,8 +478,8 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

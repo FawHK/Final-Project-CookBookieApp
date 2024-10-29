@@ -14,6 +14,7 @@ struct CookBookieApp: App {
     
     // MARK: - Properties
     
+    @StateObject private var userViewModel = UserViewModel()
     
     
     
@@ -28,7 +29,17 @@ struct CookBookieApp: App {
     
     var body: some Scene {
         WindowGroup {
-            NavigatorView()
-        }
+            ZStack {
+                Color.primaryBackground
+                if userViewModel.userIsLoggedIn {
+                    NavigatorView()
+                        .environmentObject(userViewModel)
+                } else {
+                    LoginView()
+                        .environmentObject(userViewModel)
+                }
+            }
+            .ignoresSafeArea()
+        } 
     }
 }
