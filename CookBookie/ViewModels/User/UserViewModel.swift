@@ -49,11 +49,11 @@ class UserViewModel: ObservableObject {
                 return
             }
             print("User is signed in anonymously, ID: \(authResult.user.uid)")
-            self.createUser(withId: authResult.user.uid, email: nil, name: nil)
+            self.createUser(withId: authResult.user.uid, email: nil, name: nil, userName: nil)
         }
     }
     
-    func register(email: String, password: String, name: String) {
+    func register(email: String, password: String, name: String, userName: String) {
         FirebaseManager.shared.auth.createUser(withEmail: email, password: password) { authResult, error in
             if let error {
                 self.handleError(error)
@@ -64,7 +64,7 @@ class UserViewModel: ObservableObject {
 
             
             print("User with email '\(email)' is registered with id '\(authResult.user.uid)'")
-            self.createUser(withId: authResult.user.uid, email: authResult.user.email, name: name)
+            self.createUser(withId: authResult.user.uid, email: authResult.user.email, name: name, userName: userName)
         }
     }
     
@@ -92,8 +92,8 @@ class UserViewModel: ObservableObject {
         }
     }
     
-    func editUserDetails(withId id: String, name: String, age: String, nickName: String) {
-        FirebaseManager.shared.database.collection("Users").document(id).updateData(["name": name, "age": age, "nickName": nickName]) { error in
+    func editUserDetails(withId id: String, name: String, userName: String) {
+        FirebaseManager.shared.database.collection("Users").document(id).updateData(["name": name, "username": userName]) { error in
             if error != nil {
                 print("Details update Failed")
                 return
@@ -109,7 +109,7 @@ class UserViewModel: ObservableObject {
         switch error {
         case AuthErrorCode.emailAlreadyInUse:
             errorMessage = "The email is already in use"
-        case AuthErrorCode.weakPassword :
+        case AuthErrorCode.weakPassword:
             errorMessage = "The Password is too weak/short"
         case AuthErrorCode.invalidEmail:
             errorMessage = "The email is not valid"
@@ -118,8 +118,8 @@ class UserViewModel: ObservableObject {
         }
     }
     
-    private func createUser(withId id: String, email: String?, name: String?) {
-        let newUser = FireUser(id: id, email: email, name: name, registeredOn: Date())
+    private func createUser(withId id: String, email: String?, name: String?, userName: String?) {
+        let newUser = FireUser(id: id, email: email, name: name, userName: userName, registeredOn: Date())
          
         do {
             try FirebaseManager.shared.database.collection("Users").document(id).setData(from: newUser)
@@ -148,4 +148,3 @@ class UserViewModel: ObservableObject {
     }
 
 }
-

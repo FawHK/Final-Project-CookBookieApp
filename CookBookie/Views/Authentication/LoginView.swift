@@ -16,6 +16,8 @@ struct LoginView: View {
     @State private var email: String = ""
     @State private var password: String = ""
     
+    @FocusState private var isEditing: Bool
+    
     
     
     // MARK: - Body
@@ -28,30 +30,18 @@ struct LoginView: View {
                 
                 VStack {
                     Text("LOG IN")
-                        .font(.largeTitle)
+                        .font(.system(size: 24))
                         .foregroundStyle(.white)
                         .fontDesign(.rounded)
                         .bold()
                         .padding(.bottom, 50)
                     
-                    Text("Email")
-                        .padding(.leading, 36)
-                        .font(.system(size: 14))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    
-                    TextField("Email", text: $email)
-                        .padding()
-                        .foregroundStyle(.white)
-                        .frame(width: 360, height: 50)
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 16)
-                                .stroke(.white.opacity(0.5))
-                        }
+                    TextFieldView(header: "Email", title: "Email", input: $email)
                     
                     Text("Password")
                         .padding(.leading, 36)
                         .font(.system(size: 14))
+                        .bold()
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     
@@ -61,8 +51,9 @@ struct LoginView: View {
                         .frame(width: 360, height: 50)
                         .overlay {
                             RoundedRectangle(cornerRadius: 16)
-                                .stroke(.white.opacity(0.5))
+                                .stroke(isEditing ? .primaryOrange : .white.opacity(0.5))
                         }
+                        .focused($isEditing)
                     
                     Spacer()
                     
@@ -80,7 +71,7 @@ struct LoginView: View {
                             Text("Sign Up")
                                 .font(.subheadline)
                                 .bold()
-                                .foregroundStyle(.primaryButton)
+                                .foregroundStyle(.primaryOrange)
                         }
                     }
                     .padding(.top)
@@ -88,6 +79,7 @@ struct LoginView: View {
             }
             .statusBarHidden()
         }
+        .tint(.primaryOrange)
         .environmentObject(userViewModel)
     }
     

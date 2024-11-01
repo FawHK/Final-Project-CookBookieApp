@@ -50,6 +50,7 @@ identifier_name:
   allowed_symbols: ["_"]
   excluded:
     - id
+    - us
 
 file_length:
   warning: 1000

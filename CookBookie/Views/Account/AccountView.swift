@@ -13,12 +13,29 @@ struct AccountView: View {
     
     @EnvironmentObject var userViewModel: UserViewModel
     
+
+
+    // MARK: - init
     
+    init() {
+        UINavigationBar.appearance().largeTitleTextAttributes = [.foregroundColor: UIColor.white]
+    }
     
     // MARK: - Body
     
     var body: some View {
-        PrimaryButton(title: "Logout", action: logout)
+        NavigationStack {
+            ZStack {
+                Color.primaryBackground
+                    .ignoresSafeArea()
+                
+                VStack {
+                    ProfileView()
+                    
+                    PrimaryButton(title: "Logout", action: logout)
+                }
+            }
+        }
     }
     
     // MARK: - Functions
@@ -30,4 +47,5 @@ struct AccountView: View {
 
 #Preview {
     AccountView()
+        .environmentObject(UserViewModel())
 }

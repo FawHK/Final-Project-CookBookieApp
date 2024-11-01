@@ -26,6 +26,19 @@
 		F53286382CC29A0700A36113 /* ShoppingListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286372CC29A0700A36113 /* ShoppingListView.swift */; };
 		F532863A2CC29A1D00A36113 /* AccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286392CC29A1D00A36113 /* AccountView.swift */; };
 		F55BAC962CD0DD3400DE81AD /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55BAC952CD0DD3400DE81AD /* PrimaryButton.swift */; };
+		F55F34B82CD25CA900A9FC68 /* HTTPError.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34B72CD25CA900A9FC68 /* HTTPError.swift */; };
+		F55F34BC2CD2648F00A9FC68 /* RandomRecipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34BB2CD2648F00A9FC68 /* RandomRecipe.swift */; };
+		F55F34BE2CD2745600A9FC68 /* RandomRecipeRepo.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34BD2CD2745600A9FC68 /* RandomRecipeRepo.swift */; };
+		F55F34C02CD27BCD00A9FC68 /* RandomRecipeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34BF2CD27BCD00A9FC68 /* RandomRecipeViewModel.swift */; };
+		F55F34C22CD38F5E00A9FC68 /* FireRecipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34C12CD38F5E00A9FC68 /* FireRecipe.swift */; };
+		F55F34C42CD3B87B00A9FC68 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34C32CD3B87B00A9FC68 /* ProfileView.swift */; };
+		F55F34C72CD40F8E00A9FC68 /* RecipeListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34C62CD40F8E00A9FC68 /* RecipeListView.swift */; };
+		F55F34C92CD4FB7D00A9FC68 /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34C82CD4FB7D00A9FC68 /* CardView.swift */; };
+		F55F34CC2CD511E300A9FC68 /* RecipeJSON.json in Resources */ = {isa = PBXBuildFile; fileRef = F55F34CB2CD511E300A9FC68 /* RecipeJSON.json */; };
+		F55F34CE2CD5209800A9FC68 /* CardPicHomeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34CD2CD5209800A9FC68 /* CardPicHomeScreen.swift */; };
+		F55F34D12CD5261900A9FC68 /* ProfileEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34D02CD5261900A9FC68 /* ProfileEditView.swift */; };
+		F55F34D92CD527FD00A9FC68 /* TextFieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34D82CD527FD00A9FC68 /* TextFieldView.swift */; };
+		F5BC38A52CD22DB400D1068E /* .swiftlint.yml in Resources */ = {isa = PBXBuildFile; fileRef = F5BC38A42CD22DB400D1068E /* .swiftlint.yml */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -47,6 +60,19 @@
 		F53286372CC29A0700A36113 /* ShoppingListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListView.swift; sourceTree = "<group>"; };
 		F53286392CC29A1D00A36113 /* AccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountView.swift; sourceTree = "<group>"; };
 		F55BAC952CD0DD3400DE81AD /* PrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButton.swift; sourceTree = "<group>"; };
+		F55F34B72CD25CA900A9FC68 /* HTTPError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPError.swift; sourceTree = "<group>"; };
+		F55F34BB2CD2648F00A9FC68 /* RandomRecipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RandomRecipe.swift; sourceTree = "<group>"; };
+		F55F34BD2CD2745600A9FC68 /* RandomRecipeRepo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RandomRecipeRepo.swift; sourceTree = "<group>"; };
+		F55F34BF2CD27BCD00A9FC68 /* RandomRecipeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RandomRecipeViewModel.swift; sourceTree = "<group>"; };
+		F55F34C12CD38F5E00A9FC68 /* FireRecipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FireRecipe.swift; sourceTree = "<group>"; };
+		F55F34C32CD3B87B00A9FC68 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		F55F34C62CD40F8E00A9FC68 /* RecipeListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListView.swift; sourceTree = "<group>"; };
+		F55F34C82CD4FB7D00A9FC68 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
+		F55F34CB2CD511E300A9FC68 /* RecipeJSON.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = RecipeJSON.json; sourceTree = "<group>"; };
+		F55F34CD2CD5209800A9FC68 /* CardPicHomeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardPicHomeScreen.swift; sourceTree = "<group>"; };
+		F55F34D02CD5261900A9FC68 /* ProfileEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditView.swift; sourceTree = "<group>"; };
+		F55F34D82CD527FD00A9FC68 /* TextFieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldView.swift; sourceTree = "<group>"; };
+		F5BC38A42CD22DB400D1068E /* .swiftlint.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = .swiftlint.yml; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -65,6 +91,7 @@
 		F53285D72CC25D3B00A36113 = {
 			isa = PBXGroup;
 			children = (
+				F5BC38A42CD22DB400D1068E /* .swiftlint.yml */,
 				F53285F62CC25D4B00A36113 /* CookBookie */,
 				F53286092CC2664F00A36113 /* GoogleService-Info.plist */,
 				F53285E12CC25D3B00A36113 /* Products */,
@@ -90,9 +117,11 @@
 		F53285F62CC25D4B00A36113 /* CookBookie */ = {
 			isa = PBXGroup;
 			children = (
+				F55F34CA2CD511C600A9FC68 /* JSON */,
 				F53285F32CC25D4B00A36113 /* Assets.xcassets */,
 				F53285F52CC25D4B00A36113 /* CookBookieApp.swift */,
 				F53286182CC27A6600A36113 /* API */,
+				F55F34B42CD25BA600A9FC68 /* Repositories */,
 				F53285FC2CC25FE900A36113 /* Models */,
 				F53285FD2CC25FF600A36113 /* ViewModels */,
 				F53285FB2CC25FC400A36113 /* Views */,
@@ -120,7 +149,8 @@
 		F53285FC2CC25FE900A36113 /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				F53286192CC27CF600A36113 /* FireUser.swift */,
+				F55F34B52CD25C4500A9FC68 /* Firebase */,
+				F55F34B62CD25C5000A9FC68 /* API */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -129,6 +159,8 @@
 			isa = PBXGroup;
 			children = (
 				F53286212CC27DB300A36113 /* User */,
+				F55F34B92CD25D3600A9FC68 /* RecipeViewModel */,
+				F55F34BA2CD25D5C00A9FC68 /* FavoritesViewModel */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -136,7 +168,7 @@
 		F53285FE2CC2600000A36113 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
-				F532862D2CC2967500A36113 /* Tab.swift */,
+				F55F34A92CD2400F00A9FC68 /* Enums */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -178,6 +210,7 @@
 			isa = PBXGroup;
 			children = (
 				F53286302CC2999D00A36113 /* HomeView.swift */,
+				F55F34C52CD40F2100A9FC68 /* SubViews */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -186,6 +219,8 @@
 			isa = PBXGroup;
 			children = (
 				F53286392CC29A1D00A36113 /* AccountView.swift */,
+				F55F34C32CD3B87B00A9FC68 /* ProfileView.swift */,
+				F55F34CF2CD525C200A9FC68 /* SubViews */,
 			);
 			path = Account;
 			sourceTree = "<group>";
@@ -210,8 +245,84 @@
 			isa = PBXGroup;
 			children = (
 				F55BAC952CD0DD3400DE81AD /* PrimaryButton.swift */,
+				F55F34C82CD4FB7D00A9FC68 /* CardView.swift */,
+				F55F34CD2CD5209800A9FC68 /* CardPicHomeScreen.swift */,
+				F55F34D82CD527FD00A9FC68 /* TextFieldView.swift */,
 			);
 			path = Components;
+			sourceTree = "<group>";
+		};
+		F55F34A92CD2400F00A9FC68 /* Enums */ = {
+			isa = PBXGroup;
+			children = (
+				F532862D2CC2967500A36113 /* Tab.swift */,
+				F55F34B72CD25CA900A9FC68 /* HTTPError.swift */,
+			);
+			path = Enums;
+			sourceTree = "<group>";
+		};
+		F55F34B42CD25BA600A9FC68 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				F55F34BD2CD2745600A9FC68 /* RandomRecipeRepo.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		F55F34B52CD25C4500A9FC68 /* Firebase */ = {
+			isa = PBXGroup;
+			children = (
+				F53286192CC27CF600A36113 /* FireUser.swift */,
+				F55F34C12CD38F5E00A9FC68 /* FireRecipe.swift */,
+			);
+			path = Firebase;
+			sourceTree = "<group>";
+		};
+		F55F34B62CD25C5000A9FC68 /* API */ = {
+			isa = PBXGroup;
+			children = (
+				F55F34BB2CD2648F00A9FC68 /* RandomRecipe.swift */,
+			);
+			path = API;
+			sourceTree = "<group>";
+		};
+		F55F34B92CD25D3600A9FC68 /* RecipeViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				F55F34BF2CD27BCD00A9FC68 /* RandomRecipeViewModel.swift */,
+			);
+			path = RecipeViewModel;
+			sourceTree = "<group>";
+		};
+		F55F34BA2CD25D5C00A9FC68 /* FavoritesViewModel */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = FavoritesViewModel;
+			sourceTree = "<group>";
+		};
+		F55F34C52CD40F2100A9FC68 /* SubViews */ = {
+			isa = PBXGroup;
+			children = (
+				F55F34C62CD40F8E00A9FC68 /* RecipeListView.swift */,
+			);
+			path = SubViews;
+			sourceTree = "<group>";
+		};
+		F55F34CA2CD511C600A9FC68 /* JSON */ = {
+			isa = PBXGroup;
+			children = (
+				F55F34CB2CD511E300A9FC68 /* RecipeJSON.json */,
+			);
+			path = JSON;
+			sourceTree = "<group>";
+		};
+		F55F34CF2CD525C200A9FC68 /* SubViews */ = {
+			isa = PBXGroup;
+			children = (
+				F55F34D02CD5261900A9FC68 /* ProfileEditView.swift */,
+			);
+			path = SubViews;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -224,6 +335,7 @@
 				F53285DC2CC25D3B00A36113 /* Sources */,
 				F53285DD2CC25D3B00A36113 /* Frameworks */,
 				F53285DE2CC25D3B00A36113 /* Resources */,
+				F5BC38A32CD2250600D1068E /* SwiftLint */,
 			);
 			buildRules = (
 			);
@@ -280,13 +392,37 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F5BC38A52CD22DB400D1068E /* .swiftlint.yml in Resources */,
 				F53285F92CC25D4B00A36113 /* Preview Assets.xcassets in Resources */,
 				F53285FA2CC25D4B00A36113 /* Assets.xcassets in Resources */,
+				F55F34CC2CD511E300A9FC68 /* RecipeJSON.json in Resources */,
 				F532860A2CC2664F00A36113 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F5BC38A32CD2250600D1068E /* SwiftLint */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = SwiftLint;
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\nalias swiftlint=\"/opt/homebrew/bin/swiftlint\"\n\nif test -d \"/opt/homebrew/bin/\"; then\n  PATH=\"/opt/homebrew/bin/:${PATH}\"\nfi\n\nexport PATH\n\nif which swiftlint >/dev/null; then\n  swiftlint\nelse\n  echo \"warning: SwiftLint not installed, download from https://github.com/realm/SwiftLint\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		F53285DC2CC25D3B00A36113 /* Sources */ = {
@@ -294,18 +430,29 @@
 			buildActionMask = 2147483647;
 			files = (
 				F53286382CC29A0700A36113 /* ShoppingListView.swift in Sources */,
+				F55F34C02CD27BCD00A9FC68 /* RandomRecipeViewModel.swift in Sources */,
+				F55F34BE2CD2745600A9FC68 /* RandomRecipeRepo.swift in Sources */,
 				F53286362CC299E600A36113 /* FavoritesView.swift in Sources */,
 				F53286272CC27E8100A36113 /* FirebaseManager.swift in Sources */,
 				F532862A2CC27F6A00A36113 /* LoginView.swift in Sources */,
 				F55BAC962CD0DD3400DE81AD /* PrimaryButton.swift in Sources */,
 				F53286172CC27A1A00A36113 /* APIKeys.swift in Sources */,
+				F55F34BC2CD2648F00A9FC68 /* RandomRecipe.swift in Sources */,
 				F53286312CC2999D00A36113 /* HomeView.swift in Sources */,
+				F55F34D12CD5261900A9FC68 /* ProfileEditView.swift in Sources */,
+				F55F34D92CD527FD00A9FC68 /* TextFieldView.swift in Sources */,
 				F53286002CC260AD00A36113 /* NavigatorView.swift in Sources */,
+				F55F34CE2CD5209800A9FC68 /* CardPicHomeScreen.swift in Sources */,
 				F532861A2CC27CF600A36113 /* FireUser.swift in Sources */,
+				F55F34C42CD3B87B00A9FC68 /* ProfileView.swift in Sources */,
 				F532862C2CC27F7B00A36113 /* RegisterView.swift in Sources */,
 				F532862E2CC2967500A36113 /* Tab.swift in Sources */,
+				F55F34C72CD40F8E00A9FC68 /* RecipeListView.swift in Sources */,
+				F55F34C22CD38F5E00A9FC68 /* FireRecipe.swift in Sources */,
 				F53286232CC27DC400A36113 /* UserViewModel.swift in Sources */,
 				F532863A2CC29A1D00A36113 /* AccountView.swift in Sources */,
+				F55F34B82CD25CA900A9FC68 /* HTTPError.swift in Sources */,
+				F55F34C92CD4FB7D00A9FC68 /* CardView.swift in Sources */,
 				F53285F82CC25D4B00A36113 /* CookBookieApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -441,6 +588,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"CookBookie/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -474,6 +622,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"CookBookie/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

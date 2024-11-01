@@ -12,6 +12,7 @@ struct FireUser: Codable {
     let id: String
     let email: String?
     var name: String?
+    var userName: String?
     let registeredOn: Date
-     
+    
 }

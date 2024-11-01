@@ -8,11 +8,44 @@
 import SwiftUI
 
 struct HomeView: View {
+    
+    // MARK: - Properties
+    
+    @EnvironmentObject var userViewModel: UserViewModel
+//    @EnvironmentObject var recipeViewModel: RandomRecipeViewModel
+    
+    var gradient = Gradient(colors: [.customRed, .primaryOrange])
+    
+    // MARK: - Body
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack {
+            ZStack {
+                Color.primaryBackground
+                    .ignoresSafeArea()
+                VStack(spacing: 100) {
+                    Text("Hello, \(userViewModel.user?.userName ?? "")")
+                        .font(.system(size: 24))
+                        .foregroundStyle(.white)
+                        .bold()
+                    
+                    NavigationLink {
+                        RecipeListView()
+                    } label: {
+                        CardView(image: homeCardImage, text: "Recipe Finder")
+                    }
+                    
+                    
+                    Spacer()
+                }
+            }
+        }
+        .tint(.primaryOrange)
     }
 }
 
 #Preview {
     HomeView()
+//        .environmentObject(RandomRecipeViewModel())
+        .environmentObject(UserViewModel())
 }

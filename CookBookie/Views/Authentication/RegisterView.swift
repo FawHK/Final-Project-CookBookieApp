@@ -16,7 +16,9 @@ struct RegisterView: View {
     @State private var email: String = ""
     @State private var password: String = ""
     @State private var name: String = ""
+    @State private var userName: String = ""
     
+    @FocusState private var isEditing: Bool
     
     
     // MARK: - Body
@@ -30,42 +32,17 @@ struct RegisterView: View {
                 
                 VStack {
                     Text("SIGN UP")
-                        .font(.largeTitle)
+                        .font(.system(size: 24))
                         .foregroundStyle(.white)
                         .fontDesign(.rounded)
                         .bold()
                         .padding(.bottom, 50)
                     
+                    TextFieldView(header: "Name", title: "Name", input: $name)
                     
-                    Text("Email")
-                        .padding(.leading, 36)
-                        .font(.system(size: 14))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    TextFieldView(header: "Email", title: "Email", input: $email)
                     
-                    TextField("Email", text: $email)
-                        .padding()
-                        .foregroundStyle(.white)
-                        .frame(width: 360, height: 50)
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 16)
-                                .stroke(.white.opacity(0.5))
-                        }
-                    
-                    Text("Name")
-                        .padding(.leading, 36)
-                        .font(.system(size: 14))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    
-                    TextField("Name", text: $name)
-                        .padding()
-                        .foregroundStyle(.white)
-                        .frame(width: 360, height: 50)
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 16)
-                                .stroke(.white.opacity(0.5))
-                        }
+                    TextFieldView(header: "User Name", title: "User Name", input: $userName)
 
                     Text("Password")
                         .padding(.leading, 36)
@@ -79,8 +56,9 @@ struct RegisterView: View {
                         .frame(width: 360, height: 50)
                         .overlay {
                             RoundedRectangle(cornerRadius: 16)
-                                .stroke(.white.opacity(0.5))
+                                .stroke(isEditing ? .primaryOrange : .white.opacity(0.5))
                         }
+                        .focused($isEditing)
                     
                     Spacer()
                     
@@ -95,7 +73,7 @@ struct RegisterView: View {
     // MARK: - Functions
     
     private func register() {
-        userViewModel.register(email: email, password: password, name: name)
+        userViewModel.register(email: email, password: password, name: name, userName: userName)
     }
 }
 
