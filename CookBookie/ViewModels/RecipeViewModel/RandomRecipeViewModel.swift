@@ -28,7 +28,6 @@ class RandomRecipeViewModel: ObservableObject {
     
     // MARK: - Functions
     
-   
     func fetchRandomRecipe() {
         guard randomRecipes.isEmpty else {
             return
@@ -37,7 +36,6 @@ class RandomRecipeViewModel: ObservableObject {
             do {
                 let response = try await randomRecipeRepo.getRandomRecipe()
                 randomRecipes.append(contentsOf: response.recipes)
-//                print("\(response.recipes.count)")
             } catch {
                 print(error)
             }

@@ -32,9 +32,8 @@ struct HomeView: View {
                     NavigationLink {
                         RecipeListView()
                     } label: {
-                        CardView(image: homeCardImage, text: "Recipe Finder")
+                        CardView(image: "https://static.seekingalpha.com/cdn/s3/uploads/getty_images/1125612329/image_1125612329.jpg?io=getty-c-crop-16-9", text: "Recipe Finder")
                     }
-                    
                     
                     Spacer()
                 }

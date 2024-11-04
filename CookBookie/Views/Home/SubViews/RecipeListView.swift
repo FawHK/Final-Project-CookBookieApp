@@ -20,80 +20,39 @@ struct RecipeListView: View {
     // MARK: - Body
     
     var body: some View {
-        ZStack {
-            Color.primaryBackground
-                .ignoresSafeArea()
-            VStack {
-                ScrollView {
-                    ForEach(randomRecipes) { recipe in
-                        VStack {
-                            Text("More Details")
-                                .font(.caption)
-                                .foregroundStyle(.primaryOrange)
-                                .padding(.horizontal, 28)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            
-                            CardView(image: recipe.image ?? "", text: recipe.title)
-                            
-                            AsyncImage(url: URL(string: recipe.image ?? "")) { image in
-                                image
-                                    .resizable()
-                                    .scaledToFill()
-                                    .frame(width: 360, height: 178)
-                                    .clipShape(UnevenRoundedRectangle(
-                                        topLeadingRadius: 16,
-                                        bottomLeadingRadius: 0,
-                                        bottomTrailingRadius: 0,
-                                        topTrailingRadius: 16))
+        NavigationStack {
+            ZStack {
+                Color.primaryBackground
+                    .ignoresSafeArea()
+                
+                VStack {
+                    ScrollView {
+                        ForEach(randomRecipes) { recipe in
+                            VStack {
+                                Text("More Details")
+                                    .font(.caption)
+                                    .foregroundStyle(.primaryOrange)
+                                    .padding(.horizontal, 28)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
                                 
-                            } placeholder: {
-                                ZStack {
-                                    Image(.noPic)
-                                        .resizable()
-                                        .scaledToFit()
-                                        .frame(width: 100, height: 240)
-                                        .opacity(0.2)
-                                    Text("No Image Found")
-                                        .font(.caption)
-                                        .fontDesign(.monospaced)
-                                        .opacity(0.5)
+                                NavigationLink(destination: RecipeDetailsView(recipe: recipe)) {
+                                    CardView(image: recipe.image ?? "", text: recipe.title)
                                 }
                             }
-                            
-                            UnevenRoundedRectangle(
-                                topLeadingRadius: 0,
-                                bottomLeadingRadius: 16,
-                                bottomTrailingRadius: 16,
-                                topTrailingRadius: 0)
-                            .padding(.top, -8)
-                            .frame(width: 360, height: 33)
-                            .foregroundStyle(LinearGradient(gradient: gradient, startPoint: .top, endPoint: .bottom))
-                            .overlay {
-                                Text(recipe.title).lineLimit(2).truncationMode(.tail)
-                                    .padding(.leading)
-                                    .padding(.bottom, 10)
-                                    .font(.caption)
-                                    .foregroundStyle(.white)
-                                    .bold()
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                            }
-                            
-
                         }
-                        .padding(.bottom, 16)
                     }
                 }
             }
-        }
-        .task {
-            fetchRecipesFromJSON()
+            .task {
+                fetchRecipesFromJSON()
+            }
         }
     }
     
     // MARK: - Functions
     
     
-    private func fetchRecipesFromJSON() {
+    func fetchRecipesFromJSON() {
         guard let path = Bundle.main.path(forResource: "RecipeJSON", ofType: "json") else {
             print("File doesn't exist")
             return

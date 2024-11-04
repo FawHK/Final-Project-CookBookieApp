@@ -32,7 +32,7 @@ struct CookBookieApp: App {
             ZStack {
                 Color.primaryBackground
                 if userViewModel.userIsLoggedIn {
-                    NavigatorView()
+                    NaviView()
                         .environmentObject(userViewModel)
                 } else {
                     LoginView()

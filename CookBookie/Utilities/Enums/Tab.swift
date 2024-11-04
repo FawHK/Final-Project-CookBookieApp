@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftUI
 
 
 enum Tab: String, Identifiable {
@@ -28,6 +29,17 @@ enum Tab: String, Identifiable {
         case .favorites: "heart.fill"
         case .shoppingLists: "list.bullet.rectangle.fill"
         case .account: "person.fill"
+        }
+    }
+    
+    var view: some View {
+        Group {
+            switch self {
+            case .home: HomeView()
+            case .favorites: FavoritesView()
+            case .shoppingLists: ShoppingListView()
+            case .account: AccountView()
+            }
         }
     }
 }

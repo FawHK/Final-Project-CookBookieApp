@@ -13,7 +13,20 @@ struct RecipeResponse: Codable {
 
 
 struct Recipe: Codable, Identifiable {
-    let vegetarian, vegan, glutenFree, dairyFree: Bool?
+    var mealType: String {
+        if vegetarian {
+            return "Vegetarian"
+        } else if vegan {
+            return "Vegan"
+        } else if glutenFree {
+            return "Gluten Free"
+        } else if dairyFree {
+            return "Dairy Free"
+        } else {
+            return "Other"
+        }
+    }
+    let vegetarian, vegan, glutenFree, dairyFree: Bool
     let veryHealthy, cheap, veryPopular, sustainable: Bool?
     let lowFodmap: Bool?
     let weightWatcherSmartPoints: Int?
@@ -26,7 +39,6 @@ struct Recipe: Codable, Identifiable {
     let readyInMinutes, servings: Int?
     let sourceURL: String?
     let image: String?
-    let imageType: String?
     let nutrition: Nutrition?
     let summary: String?
     let dishTypes, diets: [String]?
@@ -48,18 +60,25 @@ struct Step: Codable {
     let number: Int?
     let step: String?
     let ingredients: [StepIngredient]?
+    let equipment: [Equipment]?
 }
 
 // MARK: - StepIngredient
 struct StepIngredient: Codable, Identifiable {
+    let id: Int
+    let name, image: String?
+}
+
+// MARK: - StepIngredient
+struct Equipment: Codable, Identifiable {
     let id: Int?
-    let name, localizedName, image: String?
+    let name, image: String?
 }
 
 // MARK: - ExtendedIngredient
-struct ExtendedIngredient: Codable, Identifiable {
-    let id: Int?
-    let aisle, image, consistency, name: String?
+struct ExtendedIngredient: Codable {
+    let id: Int
+    let aisle, image, name: String?
     let nameClean, original, originalName: String?
     let amount: Double?
     let unit: String?
@@ -79,7 +98,6 @@ struct Metric: Codable {
 
 // MARK: - Nutrition
 struct Nutrition: Codable {
-    let nutrients, properties, flavonoids: [Flavonoid]?
     let ingredients: [NutritionIngredient]?
     let caloricBreakdown: CaloricBreakdown?
     let weightPerServing: WeightPerServing?
@@ -100,11 +118,10 @@ struct Flavonoid: Codable {
 
 // MARK: - NutritionIngredient
 struct NutritionIngredient: Codable, Identifiable {
-    let id: Int?
+    let id: Int
     let name: String?
     let amount: Double?
     let unit: String?
-    let nutrients: [Flavonoid]?
 }
 
 // MARK: - WeightPerServing

@@ -20,7 +20,7 @@ struct ProfileEditView: View {
     @Binding var showSheet: Bool
     
     
-    
+
     // MARK: - Body
     
     var body: some View {
@@ -56,7 +56,7 @@ struct ProfileEditView: View {
                 }
             }
             .navigationTitle("Edit Profile")
-         
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
     

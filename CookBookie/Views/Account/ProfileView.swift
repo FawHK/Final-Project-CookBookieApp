@@ -17,14 +17,8 @@ struct ProfileView: View {
     
     
 
-    // MARK: - init
-    
-    init() {
-        UINavigationBar.appearance().largeTitleTextAttributes = [.foregroundColor: UIColor.white]
-    }
     
     // MARK: - Body
-    
     
     var body: some View {
        

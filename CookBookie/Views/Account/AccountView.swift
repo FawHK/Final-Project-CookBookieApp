@@ -15,11 +15,6 @@ struct AccountView: View {
     
 
 
-    // MARK: - init
-    
-    init() {
-        UINavigationBar.appearance().largeTitleTextAttributes = [.foregroundColor: UIColor.white]
-    }
     
     // MARK: - Body
     
