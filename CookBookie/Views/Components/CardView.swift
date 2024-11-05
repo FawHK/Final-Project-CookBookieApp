@@ -32,10 +32,10 @@ struct CardView: View {
                     .scaledToFill()
                     .frame(width: 360, height: 178)
                     .clipShape(UnevenRoundedRectangle(
-                        topLeadingRadius: 16,
+                        topLeadingRadius: Values.cornerRadius,
                         bottomLeadingRadius: 0,
                         bottomTrailingRadius: 0,
-                        topTrailingRadius: 16))
+                        topTrailingRadius: Values.cornerRadius))
                 
             } placeholder: {
                 ZStack {
@@ -53,8 +53,8 @@ struct CardView: View {
             
             UnevenRoundedRectangle(
                 topLeadingRadius: 0,
-                bottomLeadingRadius: 16,
-                bottomTrailingRadius: 16,
+                bottomLeadingRadius: Values.cornerRadius,
+                bottomTrailingRadius: Values.cornerRadius,
                 topTrailingRadius: 0)
             .padding(.top, -8)
             .frame(width: 360, height: 33)
@@ -69,7 +69,7 @@ struct CardView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .padding(.bottom, 16)
+        .padding(.bottom, Values.minorPadding)
     }
 }
 

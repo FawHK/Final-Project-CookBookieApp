@@ -16,7 +16,8 @@ class RandomRecipeViewModel: ObservableObject {
     private let randomRecipeRepo: RandomRecipeRepo
     
     @Published var randomRecipes: [Recipe] = []
-    @Published var favorites: [Recipe] = []
+    
+    
     
     // MARK: - init
     
@@ -41,5 +42,4 @@ class RandomRecipeViewModel: ObservableObject {
             }
         }
     }
-
 }

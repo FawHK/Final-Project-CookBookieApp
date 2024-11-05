@@ -12,11 +12,13 @@ struct NaviView: View {
     // MARK: - Properties
     
     @EnvironmentObject private var userViewModel: UserViewModel
+    @StateObject private var favoritesViewModel = FavoritesViewModel()
+    
     @State private var selectedTab = 0
     
     
     
-    // MARK: - init
+    // MARK: - Init
     
     init() {
         UINavigationBar.appearance().largeTitleTextAttributes = [.foregroundColor: UIColor.white]
@@ -46,12 +48,14 @@ struct NaviView: View {
                     selectedTab = 0
                 }
                 .environmentObject(userViewModel)
+                .environmentObject(favoritesViewModel)
                 
                 Spacer()
                 
                 TabBarView(icon: Tab.favorites.icon, title: Tab.favorites.title, isSelected: selectedTab == 1) {
                     selectedTab = 1
                 }
+                .environmentObject(favoritesViewModel)
                 
                 Spacer()
                 
@@ -69,10 +73,10 @@ struct NaviView: View {
             .padding(.bottom, 30)
             .padding(.horizontal, 30)
             .background(
-                RoundedRectangle(cornerRadius: 20)
+                RoundedRectangle(cornerRadius: Values.minorPadding)
                     .fill(.secondaryBackground)
                     .frame(height: 120)
-                    .shadow(radius: 10)   
+                    .shadow(radius: 10)
             )
         }
         .ignoresSafeArea(edges: .bottom)
@@ -82,4 +86,5 @@ struct NaviView: View {
 #Preview {
     NaviView()
         .environmentObject(UserViewModel())
+        .environmentObject(FavoritesViewModel())
 }

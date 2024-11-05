@@ -11,11 +11,12 @@ struct RecipeListView: View {
     
     // MARK: - Properties
     
-//    @EnvironmentObject var recipeViewModel: RandomRecipeViewModel
+    @EnvironmentObject private var randomRecipeViewModel: RandomRecipeViewModel
+    @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
     
-    @State private var randomRecipes: [Recipe] = []
+//    @State private var randomRecipes: [Recipe] = []
     
-    var gradient = Gradient(colors: [.customRed, .primaryOrange])
+//    var gradient = Gradient(colors: [.customRed, .primaryOrange])
     
     // MARK: - Body
     
@@ -27,7 +28,7 @@ struct RecipeListView: View {
                 
                 VStack {
                     ScrollView {
-                        ForEach(randomRecipes) { recipe in
+                        ForEach(randomRecipeViewModel.randomRecipes) { recipe in
                             VStack {
                                 Text("More Details")
                                     .font(.caption)
@@ -43,33 +44,37 @@ struct RecipeListView: View {
                     }
                 }
             }
-            .task {
-                fetchRecipesFromJSON()
-            }
+          
+//            .task {
+//                fetchRecipesFromJSON()
+//            }
         }
+        .environmentObject(randomRecipeViewModel)
+        .environmentObject(favoritesViewModel)
     }
     
     // MARK: - Functions
     
-    
-    func fetchRecipesFromJSON() {
-        guard let path = Bundle.main.path(forResource: "RecipeJSON", ofType: "json") else {
-            print("File doesn't exist")
-            return
-        }
-        do {
-            let data = try Data(contentsOf: URL(filePath: path))
-            let recipes = try JSONDecoder().decode(RecipeResponse.self, from: data)
-
-            self.randomRecipes = recipes.recipes
-        } catch {
-            print("Error \(error)")
-            return
-        }
-    }
+//    func fetchRecipesFromJSON() {
+//        guard let path = Bundle.main.path(forResource: "RecipeJSON", ofType: "json") else {
+//            print("File doesn't exist")
+//            return
+//        }
+//        do {
+//            let data = try Data(contentsOf: URL(filePath: path))
+//            let recipes = try JSONDecoder().decode(RecipeResponse.self, from: data)
+//
+//            self.randomRecipes = recipes.recipes
+//        } catch {
+//            print("Error \(error)")
+//            return
+//        }
+//    }
 }
 
 #Preview {
     RecipeListView()
-//        .environmentObject(RandomRecipeViewModel())
+        .environmentObject(RandomRecipeViewModel())
+        .environmentObject(FavoritesViewModel())
+    
 }

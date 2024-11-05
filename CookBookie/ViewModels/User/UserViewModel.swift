@@ -40,6 +40,7 @@ class UserViewModel: ObservableObject {
     func loginAnonymously() {
         FirebaseManager.shared.auth.signInAnonymously { authResult, error in
             if let error {
+                self.handleError(error)
                 print("Error signing in anonymously", error)
                 return
             }
@@ -55,13 +56,12 @@ class UserViewModel: ObservableObject {
     
     func register(email: String, password: String, name: String, userName: String) {
         FirebaseManager.shared.auth.createUser(withEmail: email, password: password) { authResult, error in
-            if let error {
-                self.handleError(error)
+            if error != nil {
+                self.handleError(AuthErrorCode.emailAlreadyInUse)
                 return
             }
             
             guard let authResult, let email = authResult.user.email else { return }
-
             
             print("User with email '\(email)' is registered with id '\(authResult.user.uid)'")
             self.createUser(withId: authResult.user.uid, email: authResult.user.email, name: name, userName: userName)
@@ -71,7 +71,7 @@ class UserViewModel: ObservableObject {
     func login(email: String, password: String) {
         FirebaseManager.shared.auth.signIn(withEmail: email, password: password) { authResult, error in
             if let error {
-                self.handleError(error)
+                self.handleError(AuthErrorCode.invalidEmail)
                 print("Login failed: ", error.localizedDescription)
                 return
             }
@@ -93,14 +93,13 @@ class UserViewModel: ObservableObject {
     }
     
     func editUserDetails(withId id: String, name: String, userName: String) {
-        FirebaseManager.shared.database.collection("Users").document(id).updateData(["name": name, "username": userName]) { error in
+        FirebaseManager.shared.database.collection("Users").document(id).updateData(["name": name, "userName": userName]) { error in
             if error != nil {
                 print("Details update Failed")
                 return
             }
             print("Details updated")
         }
-   
     }
 
     
@@ -112,7 +111,9 @@ class UserViewModel: ObservableObject {
         case AuthErrorCode.weakPassword:
             errorMessage = "The Password is too weak/short"
         case AuthErrorCode.invalidEmail:
-            errorMessage = "The email is not valid"
+            errorMessage = "Invalid email or password, please try again"
+        case AuthErrorCode.userNotFound:
+            errorMessage = "You have successfully logged out"
         default:
             errorMessage = "Unknown Error occured"
         }

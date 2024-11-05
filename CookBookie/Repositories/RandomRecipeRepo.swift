@@ -9,7 +9,7 @@ import Foundation
 
 class RandomRecipeRepo {
     func getRandomRecipe() async throws -> RecipeResponse {
-        let urlString = "https://api.spoonacular.com/recipes/random?number=1&apiKey=\(apiKey)"
+        let urlString = "https://api.spoonacular.com/recipes/random?number=2&apiKey=\(apiKey)"
         
         guard let url = URL(string: urlString) else {
             throw HTTPError.invalidURL

@@ -11,7 +11,8 @@ struct RecipeDetailsView: View {
     
     // MARK: - Properties
     
-    //    @EnvironmentObject var randomRecipeViewModel: RandomRecipeViewModel
+    @EnvironmentObject private var randomRecipeViewModel: RandomRecipeViewModel
+    @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
     
     let recipe: Recipe
     
@@ -33,32 +34,21 @@ struct RecipeDetailsView: View {
                         .bold()
                         .padding(.bottom, 50)
                     
-                    AsyncImage(url: URL(string: "https://img.spoonacular.com/recipes/651437-556x370.jpg")) { image in
-                        image
-                            .resizable()
-                            .scaledToFill()
-                            .frame(maxWidth: .infinity, maxHeight: 225)
-                        
-                        
-                    } placeholder: {
-                        ZStack {
-                            Image(.noPic)
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 100, height: 240)
-                                .opacity(0.2)
-                            Text("No Image Found")
-                                .font(.caption)
-                                .fontDesign(.monospaced)
-                                .opacity(0.5)
-                        }
-                    }
+                    ImageView(image: recipe.image ?? "")
+                        .overlay(
+                            HStack {
+                                    CircleButton(icon: favoritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart", action: favoriseRecipe)
+                                        .padding(.trailing, 10)
+                            }
+                                .padding(.top, -6),
+                            alignment: .topTrailing
+                        )
                     
                     Text(recipe.title)
                         .font(.title2)
                         .bold()
                         .foregroundStyle(.white)
-                        .padding(.horizontal, 16)
+                        .padding(.horizontal, Values.minorPadding)
                         .padding(.top, 20)
                         .multilineTextAlignment(.center)
                     
@@ -98,31 +88,38 @@ struct RecipeDetailsView: View {
                 }
             }
         }
-        .task {
-            fetchRecipesFromJSON()
-        }
+        .environmentObject(RandomRecipeViewModel())
+        .environmentObject(FavoritesViewModel())
+        //        .task {
+        //            fetchRecipesFromJSON()
+        //        }
     }
     
     // MARK: - Functions
     
+    //    func fetchRecipesFromJSON() {
+    //        guard let path = Bundle.main.path(forResource: "RecipeJSON", ofType: "json") else {
+    //            print("File doesn't exist")
+    //            return
+    //        }
+    //        do {
+    //            _ = try Data(contentsOf: URL(filePath: path))
+    //            //            let recipes = try JSONDecoder().decode(RecipeResponse.self, from: data).recipes
+    //
+    //            //            self.randomRecipes = recipes.recipes
+    //        } catch {
+    //            print("Error \(error)")
+    //            return
+    //        }
+    //    }
     
-    func fetchRecipesFromJSON() {
-        guard let path = Bundle.main.path(forResource: "RecipeJSON", ofType: "json") else {
-            print("File doesn't exist")
-            return
-        }
-        do {
-            let data = try Data(contentsOf: URL(filePath: path))
-            //            let recipes = try JSONDecoder().decode(RecipeResponse.self, from: data).recipes
-            
-            //            self.randomRecipes = recipes.recipes
-        } catch {
-            print("Error \(error)")
-            return
-        }
+    private func favoriseRecipe() {
+        favoritesViewModel.addRecipeAsFav(recipe)
     }
 }
 
 #Preview {
     RecipeDetailsView(recipe: Recipe(vegetarian: false, vegan: false, glutenFree: false, dairyFree: false, veryHealthy: false, cheap: false, veryPopular: false, sustainable: false, lowFodmap: false, weightWatcherSmartPoints: 1, gaps: "", aggregateLikes: 2, healthScore: 3, pricePerServing: 2.3, extendedIngredients: [ExtendedIngredient(id: 1, aisle: "sdsd", image: "https://img.spoonacular.com/recipes/651437-556x370.jpg", name: "sdsd", nameClean: "sdasd", original: "sdasd", originalName: "sdsd", amount: 2.3, unit: "sdsd", measures: Measures(us: Metric(amount: 2.3, unitShort: "sdsd", unitLong: "sds"), metric: Metric(amount: 2.3, unitShort: "sdsd", unitLong: "sdsd")))], id: 2, title: "sdsd", readyInMinutes: 23, servings: 23, sourceURL: "sdsd", image: "sdsd", nutrition: Nutrition(ingredients: [NutritionIngredient(id: 2, name: "sdsd", amount: 2.3, unit: "sdsd")], caloricBreakdown: CaloricBreakdown(percentProtein: 2.3, percentFat: 4.2, percentCarbs: 4.2), weightPerServing: WeightPerServing(amount: 2, unit: "g")), summary: "sdsd", dishTypes: ["sds"], diets: ["sdsd"], instructions: "sdsd", analyzedInstructions: [AnalyzedInstruction(name: "sds", steps: [Step(number: 2, step: "sdsd", ingredients: [StepIngredient(id: 1, name: "sdsd", image: "sdsd")], equipment: [Equipment(id: 2, name: "sdsd", image: "sdsd")])])], spoonacularScore: 2.3, spoonacularSourceURL: "sdsdsd"))
+        .environmentObject(RandomRecipeViewModel())
+        .environmentObject(FavoritesViewModel())
 }

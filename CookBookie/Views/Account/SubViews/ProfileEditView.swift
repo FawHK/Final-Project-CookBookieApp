@@ -30,7 +30,6 @@ struct ProfileEditView: View {
                     .ignoresSafeArea()
                 
                 VStack {
-                    
                     TextFieldView(header: "Name", title: "Name", input: $name)
                     
                     TextFieldView(header: "User Name", title: "Username", input: $userName)

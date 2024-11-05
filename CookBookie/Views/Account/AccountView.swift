@@ -15,7 +15,6 @@ struct AccountView: View {
     
 
 
-    
     // MARK: - Body
     
     var body: some View {

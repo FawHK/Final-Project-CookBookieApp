@@ -11,10 +11,12 @@ struct LoginView: View {
     
     // MARK: - Properties
     
-    @EnvironmentObject var userViewModel: UserViewModel
+    @EnvironmentObject private var userViewModel: UserViewModel
     
     @State private var email: String = ""
     @State private var password: String = ""
+    @State private var isSecured: Bool = true
+//    @State private var errorMessage: String?
     
     @FocusState private var isEditing: Bool
     
@@ -30,7 +32,7 @@ struct LoginView: View {
                 
                 VStack {
                     Text("LOG IN")
-                        .font(.system(size: 24))
+                        .font(.system(size: Values.mediumTextSize))
                         .foregroundStyle(.white)
                         .fontDesign(.rounded)
                         .bold()
@@ -38,22 +40,18 @@ struct LoginView: View {
                     
                     TextFieldView(header: "Email", title: "Email", input: $email)
                     
-                    Text("Password")
-                        .padding(.leading, 36)
-                        .font(.system(size: 14))
-                        .bold()
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, alignment: .leading)
                     
-                    SecureField("Password", text: $password)
-                        .padding()
-                        .foregroundStyle(.white)
-                        .frame(width: 360, height: 50)
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 16)
-                                .stroke(isEditing ? .primaryOrange : .white.opacity(0.5))
+                    SecureFieldView(header: "Password", title: "Password", input: $password)
+                    
+                    
+                    if let errorMessage = userViewModel.errorMessage {
+                        Text(errorMessage)
+                            .padding(.leading, 32)
+                            .font(.system(size: Values.minimumTextSize))
+                            .foregroundStyle(.red)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        .focused($isEditing)
+                    
                     
                     Spacer()
                     
@@ -87,6 +85,10 @@ struct LoginView: View {
     
     private func login() {
         userViewModel.login(email: email, password: password)
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+            userViewModel.errorMessage = nil
+        }
     }
     
     private func anonymousLogin() {

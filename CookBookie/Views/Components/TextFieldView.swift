@@ -25,20 +25,35 @@ struct TextFieldView: View {
         VStack {
             Text(header)
                 .padding(.leading, 36)
-                .font(.system(size: 14))
+                .font(.system(size: Values.minimumTextSize))
                 .bold()
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity, alignment: .leading)
             
-            TextField(title, text: $input)
-                .padding()
-                .foregroundStyle(.white)
-                .frame(width: 360, height: 50)
-                .overlay {
-                    RoundedRectangle(cornerRadius: 16)
-                        .stroke(isEditing ? .primaryOrange : .white.opacity(0.5))
+            HStack {
+                TextField(title, text: $input)
+                    .padding()
+                    .foregroundStyle(.white)
+                    .frame(height: 50)
+                   
+                if !input.isEmpty {
+                    Button {
+                        input = ""
+                    } label: {
+                        Image(systemName: "xmark.circle")
+                            .resizable()
+                            .frame(width: 16, height: 16)
+                            .foregroundStyle(.white)
+                            .padding(.trailing)
+                    }
                 }
-                .focused($isEditing)
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: Values.cornerRadius)
+                    .stroke(isEditing ? .primaryOrange : .white.opacity(0.5))
+            }
+            .focused($isEditing)
+            .frame(width: 360, height: 50)
 
                
         }

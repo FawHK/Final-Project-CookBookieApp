@@ -11,10 +11,12 @@ struct HomeView: View {
     
     // MARK: - Properties
     
-    @EnvironmentObject var userViewModel: UserViewModel
-//    @EnvironmentObject var recipeViewModel: RandomRecipeViewModel
+    @StateObject private var randomRecipeViewModel = RandomRecipeViewModel()
     
-    var gradient = Gradient(colors: [.customRed, .primaryOrange])
+    @EnvironmentObject private var userViewModel: UserViewModel
+    @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
+    
+    
     
     // MARK: - Body
     
@@ -38,13 +40,17 @@ struct HomeView: View {
                     Spacer()
                 }
             }
+           
         }
         .tint(.primaryOrange)
+        .environmentObject(FavoritesViewModel())
+        .environmentObject(RandomRecipeViewModel())
     }
 }
 
 #Preview {
     HomeView()
-//        .environmentObject(RandomRecipeViewModel())
+        .environmentObject(RandomRecipeViewModel())
         .environmentObject(UserViewModel())
+        .environmentObject(FavoritesViewModel())
 }

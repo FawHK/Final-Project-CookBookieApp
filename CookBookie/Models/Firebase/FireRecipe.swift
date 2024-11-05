@@ -10,9 +10,21 @@ import FirebaseFirestore
 
 struct FireRecipe: Codable, Identifiable {
     
+    // MARK: - Properties
+    
     @DocumentID var id: String?
     
-    var title: String
-    var addedOn: Date
     var userId: String
+    let title: String
+    let recipe: Recipe
+    var addedOn: Date
+    
+    // MARK: - Init
+    init(userId: String, recipe: Recipe) {
+        self.userId = userId
+        self.title = recipe.title
+        self.recipe = recipe
+        self.addedOn = Date()
+    }
+    
 }

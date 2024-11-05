@@ -11,7 +11,7 @@ struct RegisterView: View {
     
     // MARK: - Properties
     
-    @EnvironmentObject var userViewModel: UserViewModel
+    @EnvironmentObject private var userViewModel: UserViewModel
     
     @State private var email: String = ""
     @State private var password: String = ""
@@ -32,7 +32,7 @@ struct RegisterView: View {
                 
                 VStack {
                     Text("SIGN UP")
-                        .font(.system(size: 24))
+                        .font(.system(size: Values.mediumTextSize))
                         .foregroundStyle(.white)
                         .fontDesign(.rounded)
                         .bold()
@@ -43,23 +43,9 @@ struct RegisterView: View {
                     TextFieldView(header: "Email", title: "Email", input: $email)
                     
                     TextFieldView(header: "User Name", title: "User Name", input: $userName)
+                    
+                    SecureFieldView(header: "Password", title: "Password", input: $password)
 
-                    Text("Password")
-                        .padding(.leading, 36)
-                        .font(.system(size: 14))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    
-                    SecureField("Password", text: $password)
-                        .padding()
-                        .foregroundStyle(.white)
-                        .frame(width: 360, height: 50)
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 16)
-                                .stroke(isEditing ? .primaryOrange : .white.opacity(0.5))
-                        }
-                        .focused($isEditing)
-                    
                     Spacer()
                     
                     PrimaryButton(title: "Sign Up", action: register)

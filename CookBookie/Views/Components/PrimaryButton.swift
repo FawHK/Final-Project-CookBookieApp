@@ -28,7 +28,7 @@ struct PrimaryButton: View {
                 .foregroundStyle(foregroundColor)
                 .frame(maxWidth: 360, alignment: .center)
                 .background(backgroundColor)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .clipShape(RoundedRectangle(cornerRadius: Values.cornerRadius))
         }
     }
 }
