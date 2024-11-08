@@ -11,12 +11,12 @@ struct HomeView: View {
     
     // MARK: - Properties
     
-    @StateObject private var randomRecipeViewModel = RandomRecipeViewModel()
     
+    @EnvironmentObject private var randomRecipeViewModel: RandomRecipeViewModel
     @EnvironmentObject private var userViewModel: UserViewModel
     @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
     
-    
+    var gradient = Gradient(colors: [.customRed, .primaryOrange])
     
     // MARK: - Body
     
@@ -25,26 +25,32 @@ struct HomeView: View {
             ZStack {
                 Color.primaryBackground
                     .ignoresSafeArea()
-                VStack(spacing: 100) {
+                VStack {
                     Text("Hello, \(userViewModel.user?.userName ?? "")")
                         .font(.system(size: 24))
                         .foregroundStyle(.white)
                         .bold()
+                        .padding(.bottom, 50)
                     
                     NavigationLink {
                         RecipeListView()
                     } label: {
                         CardView(image: "https://static.seekingalpha.com/cdn/s3/uploads/getty_images/1125612329/image_1125612329.jpg?io=getty-c-crop-16-9", text: "Recipe Finder")
                     }
-                    
                     Spacer()
                 }
             }
-           
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("Cook Bookie")
+                        .font(.system(size: 24))
+                        .fontWeight(.heavy)
+                        .foregroundStyle(LinearGradient(gradient: gradient, startPoint: .top, endPoint: .bottom))
+                }
+            }
+            
         }
         .tint(.primaryOrange)
-        .environmentObject(FavoritesViewModel())
-        .environmentObject(RandomRecipeViewModel())
     }
 }
 

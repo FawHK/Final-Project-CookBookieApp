@@ -31,6 +31,7 @@ struct CookBookieApp: App {
         WindowGroup {
             ZStack {
                 Color.primaryBackground
+                    .ignoresSafeArea()
                 if userViewModel.userIsLoggedIn {
                     NaviView()
                         .environmentObject(userViewModel)
@@ -39,7 +40,6 @@ struct CookBookieApp: App {
                         .environmentObject(userViewModel)
                 }
             }
-            .ignoresSafeArea()
         } 
     }
 }

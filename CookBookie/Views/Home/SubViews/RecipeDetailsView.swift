@@ -37,10 +37,11 @@ struct RecipeDetailsView: View {
                     ImageView(image: recipe.image ?? "")
                         .overlay(
                             HStack {
-                                    CircleButton(icon: favoritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart", action: favoriseRecipe)
-                                        .padding(.trailing, 10)
+                                
+                                CircleButton(icon: favoritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart", action: favoriseRecipe)
                             }
-                                .padding(.top, -6),
+                                .padding(.trailing, 10)
+                                .padding(.top, 10),
                             alignment: .topTrailing
                         )
                     
@@ -76,8 +77,9 @@ struct RecipeDetailsView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                         
                         if let ingredients = recipe.extendedIngredients {
-                            ForEach(ingredients, id: \.name) { ingredient in
-                                Text("· \(ingredient.name?.capitalized ?? "")")
+                            let uniqueIngredients = Dictionary(grouping: ingredients, by: { $0.id }).compactMap { $0.value.first }
+                            ForEach(Array(uniqueIngredients.enumerated()), id: \.offset) { _, ingredient in
+                                Text("• \(ingredient.name?.capitalized ?? "")")
                                     .font(.callout)
                                     .foregroundStyle(.white)
                                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -88,8 +90,6 @@ struct RecipeDetailsView: View {
                 }
             }
         }
-        .environmentObject(RandomRecipeViewModel())
-        .environmentObject(FavoritesViewModel())
         //        .task {
         //            fetchRecipesFromJSON()
         //        }

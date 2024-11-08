@@ -16,7 +16,6 @@ struct LoginView: View {
     @State private var email: String = ""
     @State private var password: String = ""
     @State private var isSecured: Bool = true
-//    @State private var errorMessage: String?
     
     @FocusState private var isEditing: Bool
     
@@ -31,28 +30,22 @@ struct LoginView: View {
                     .ignoresSafeArea()
                 
                 VStack {
-                    Text("LOG IN")
-                        .font(.system(size: Values.mediumTextSize))
-                        .foregroundStyle(.white)
-                        .fontDesign(.rounded)
-                        .bold()
-                        .padding(.bottom, 50)
-                    
-                    TextFieldView(header: "Email", title: "Email", input: $email)
-                    
-                    
-                    SecureFieldView(header: "Password", title: "Password", input: $password)
-                    
-                    
-                    if let errorMessage = userViewModel.errorMessage {
-                        Text(errorMessage)
-                            .padding(.leading, 32)
-                            .font(.system(size: Values.minimumTextSize))
-                            .foregroundStyle(.red)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                    GeometryReader { _ in
+                        VStack {
+                            TextFieldView(header: "Email", title: "Email", input: $email)
+                            
+                            SecureFieldView(header: "Password", title: "Password", input: $password)
+                            
+                            if let errorMessage = userViewModel.errorMessage {
+                                Text(errorMessage)
+                                    .padding(.leading, 32)
+                                    .font(.system(size: Values.minimumTextSize))
+                                    .foregroundStyle(.red)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                }
                         }
-                    
-                    
+                    }
+                         
                     Spacer()
                     
                     PrimaryButton(title: "Log in", action: login)
@@ -75,9 +68,18 @@ struct LoginView: View {
                     .padding(.top)
                 }
             }
-            .statusBarHidden()
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("LOG IN")
+                        .font(.system(size: 28))
+                        .bold()
+                        .foregroundStyle(.white)
+                }
+            }
+            
         }
         .tint(.primaryOrange)
+        .statusBarHidden()
         .environmentObject(userViewModel)
     }
     

@@ -45,6 +45,9 @@
 		F55F34D92CD527FD00A9FC68 /* TextFieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34D82CD527FD00A9FC68 /* TextFieldView.swift */; };
 		F55F34DF2CD58E4D00A9FC68 /* NaviView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34DE2CD58E4D00A9FC68 /* NaviView.swift */; };
 		F55F34E12CD58EF200A9FC68 /* TabBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34E02CD58EF200A9FC68 /* TabBarView.swift */; };
+		F59F11652CDD4B2C00B544F3 /* FavoriteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59F11642CDD4B2C00B544F3 /* FavoriteView.swift */; };
+		F59F116F2CDE39BA00B544F3 /* PlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59F116E2CDE39BA00B544F3 /* PlaceholderView.swift */; };
+		F59F11712CDE401400B544F3 /* NavigationTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59F11702CDE401400B544F3 /* NavigationTitleView.swift */; };
 		F5BC38A52CD22DB400D1068E /* .swiftlint.yml in Resources */ = {isa = PBXBuildFile; fileRef = F5BC38A42CD22DB400D1068E /* .swiftlint.yml */; };
 /* End PBXBuildFile section */
 
@@ -86,6 +89,9 @@
 		F55F34D82CD527FD00A9FC68 /* TextFieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldView.swift; sourceTree = "<group>"; };
 		F55F34DE2CD58E4D00A9FC68 /* NaviView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NaviView.swift; sourceTree = "<group>"; };
 		F55F34E02CD58EF200A9FC68 /* TabBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarView.swift; sourceTree = "<group>"; };
+		F59F11642CDD4B2C00B544F3 /* FavoriteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteView.swift; sourceTree = "<group>"; };
+		F59F116E2CDE39BA00B544F3 /* PlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderView.swift; sourceTree = "<group>"; };
+		F59F11702CDE401400B544F3 /* NavigationTitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationTitleView.swift; sourceTree = "<group>"; };
 		F5BC38A42CD22DB400D1068E /* .swiftlint.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = .swiftlint.yml; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -192,7 +198,6 @@
 		F53286182CC27A6600A36113 /* API-Access */ = {
 			isa = PBXGroup;
 			children = (
-				F53286162CC27A1A00A36113 /* APIKeys.swift */,
 			);
 			path = "API-Access";
 			sourceTree = "<group>";
@@ -245,6 +250,7 @@
 			isa = PBXGroup;
 			children = (
 				F53286352CC299E600A36113 /* FavoritesView.swift */,
+				F59F11632CDD4B1000B544F3 /* SubViews */,
 			);
 			path = Favorites;
 			sourceTree = "<group>";
@@ -267,6 +273,8 @@
 				F55F34E02CD58EF200A9FC68 /* TabBarView.swift */,
 				F559A8BB2CD91E4D0077205B /* ImageView.swift */,
 				F559A8C52CDA31AD0077205B /* SecureFieldView.swift */,
+				F59F116E2CDE39BA00B544F3 /* PlaceholderView.swift */,
+				F59F11702CDE401400B544F3 /* NavigationTitleView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -300,6 +308,7 @@
 		F55F34B62CD25C5000A9FC68 /* API */ = {
 			isa = PBXGroup;
 			children = (
+				F53286162CC27A1A00A36113 /* APIKeys.swift */,
 				F55F34BB2CD2648F00A9FC68 /* RandomRecipe.swift */,
 			);
 			path = API;
@@ -342,6 +351,14 @@
 			isa = PBXGroup;
 			children = (
 				F55F34D02CD5261900A9FC68 /* ProfileEditView.swift */,
+			);
+			path = SubViews;
+			sourceTree = "<group>";
+		};
+		F59F11632CDD4B1000B544F3 /* SubViews */ = {
+			isa = PBXGroup;
+			children = (
+				F59F11642CDD4B2C00B544F3 /* FavoriteView.swift */,
 			);
 			path = SubViews;
 			sourceTree = "<group>";
@@ -456,16 +473,19 @@
 				F559A8B62CD907D80077205B /* CircleButton.swift in Sources */,
 				F55F34C02CD27BCD00A9FC68 /* RandomRecipeViewModel.swift in Sources */,
 				F55F34BE2CD2745600A9FC68 /* RandomRecipeRepo.swift in Sources */,
+				F59F116F2CDE39BA00B544F3 /* PlaceholderView.swift in Sources */,
 				F53286362CC299E600A36113 /* FavoritesView.swift in Sources */,
 				F53286272CC27E8100A36113 /* FirebaseManager.swift in Sources */,
 				F532862A2CC27F6A00A36113 /* LoginView.swift in Sources */,
 				F55F34DF2CD58E4D00A9FC68 /* NaviView.swift in Sources */,
 				F55BAC962CD0DD3400DE81AD /* PrimaryButton.swift in Sources */,
+				F59F11712CDE401400B544F3 /* NavigationTitleView.swift in Sources */,
 				F53286172CC27A1A00A36113 /* APIKeys.swift in Sources */,
 				F55F34BC2CD2648F00A9FC68 /* RandomRecipe.swift in Sources */,
 				F53286312CC2999D00A36113 /* HomeView.swift in Sources */,
 				F55F34D12CD5261900A9FC68 /* ProfileEditView.swift in Sources */,
 				F55F34D92CD527FD00A9FC68 /* TextFieldView.swift in Sources */,
+				F59F11652CDD4B2C00B544F3 /* FavoriteView.swift in Sources */,
 				F559A8BE2CDA122D0077205B /* FavoritesViewModel.swift in Sources */,
 				F53286002CC260AD00A36113 /* NavigatorView.swift in Sources */,
 				F532861A2CC27CF600A36113 /* FireUser.swift in Sources */,

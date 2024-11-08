@@ -20,11 +20,6 @@ struct CardView: View {
     
     var body: some View {
         VStack {
-//            Text("More Details")
-//                .font(.caption)
-//                .foregroundStyle(.primaryOrange)
-//                .padding(.horizontal, 28)
-//                .frame(maxWidth: .infinity, alignment: .leading)
             
             AsyncImage(url: URL(string: image)) { image in
                 image

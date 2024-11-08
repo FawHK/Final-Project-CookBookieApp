@@ -33,11 +33,9 @@ class FavoritesViewModel: ObservableObject {
         if isRecipeFavrorised(recipe) {
             deleteRecipe(with: recipe.title)
             
-            if let userId = FirebaseManager.shared.userId {
                 if let removeRecipe = self.favorites.firstIndex(where: { $0.title == recipe.title }) {
                     favorites.remove(at: removeRecipe)
                 }
-            }
         } else {
             addRecipe(recipe)
         }
@@ -57,10 +55,9 @@ class FavoritesViewModel: ObservableObject {
         } catch let error {
             print("Error saving Recipe", error)
         }
-        
     }
     
-    private func deleteRecipe(with title: String?) {
+    func deleteRecipe(with title: String?) {
         guard let title, let id = favorites.first(where: { $0.title == title })?.id else { return }
         
         FirebaseManager.shared.database.collection("Recipes").document(id).delete() { error in
@@ -93,4 +90,5 @@ class FavoritesViewModel: ObservableObject {
                 }
             }
     }
+
 }

@@ -25,14 +25,13 @@ struct CircleButton: View {
             Image(systemName: icon)
                 .font(.title2)
                 .padding(Values.minorPadding)
-                .frame(minWidth: 48, minHeight: 48)
+                .frame(width: 48, height: 48)
                 .background(gradient)
                 .foregroundStyle(foregroundColor)
                 .clipShape(Circle())
         }
         .buttonStyle(.plain)
     }
-    
 }
 
 

@@ -12,7 +12,6 @@ struct ImageView: View {
     // MARK: - Properties
     
     let image: String
-//    let action: () -> Void
     
     
     
@@ -23,7 +22,7 @@ struct ImageView: View {
             image
                 .resizable()
                 .scaledToFill()
-                .frame(maxWidth: .infinity, maxHeight: 225)
+                .frame(maxWidth: .infinity, maxHeight: 300)
             
             
         } placeholder: {
@@ -31,10 +30,11 @@ struct ImageView: View {
                 Image(.noPic)
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 100, height: 240)
+                    .frame(maxWidth: .infinity, maxHeight: 300)
                     .opacity(0.2)
+                
                 Text("No Image Found")
-                    .font(.caption)
+                    .font(.subheadline)
                     .fontDesign(.monospaced)
                     .opacity(0.5)
             }
@@ -43,5 +43,5 @@ struct ImageView: View {
 }
 
 #Preview {
-    ImageView(image: "https://img.spoonacular.com/recipes/651437-556x370.jpg")
+    ImageView(image: "")
 }

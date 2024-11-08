@@ -5,11 +5,11 @@
 //  Created by Fawwaz Hajj Khalid on 18.10.24.
 //
 
-//import SwiftUI
+// import SwiftUI
 //
 //
-//struct NavigatorView: View {
-//    
+// struct NavigatorView: View {
+//
 //    // MARK: - Properties
 //    
 //    @EnvironmentObject private var userViewModel: UserViewModel
@@ -65,9 +65,9 @@
 //        .tint(.primaryOrange)
 //        //            .environmentObject(userViewModel)
 //    }
-//}
+// }
 //
-//#Preview {
+// #Preview {
 //    NavigatorView()
 //        .environmentObject(UserViewModel())
-//}
+// }

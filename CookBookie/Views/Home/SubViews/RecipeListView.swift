@@ -16,7 +16,7 @@ struct RecipeListView: View {
     
 //    @State private var randomRecipes: [Recipe] = []
     
-//    var gradient = Gradient(colors: [.customRed, .primaryOrange])
+    
     
     // MARK: - Body
     
@@ -27,7 +27,7 @@ struct RecipeListView: View {
                     .ignoresSafeArea()
                 
                 VStack {
-                    ScrollView {
+                    ScrollView(showsIndicators: false) {
                         ForEach(randomRecipeViewModel.randomRecipes) { recipe in
                             VStack {
                                 Text("More Details")
@@ -44,13 +44,10 @@ struct RecipeListView: View {
                     }
                 }
             }
-          
 //            .task {
 //                fetchRecipesFromJSON()
 //            }
         }
-        .environmentObject(randomRecipeViewModel)
-        .environmentObject(favoritesViewModel)
     }
     
     // MARK: - Functions

@@ -76,7 +76,7 @@ struct Equipment: Codable, Identifiable {
 }
 
 // MARK: - ExtendedIngredient
-struct ExtendedIngredient: Codable {
+struct ExtendedIngredient: Codable, Identifiable {
     let id: Int
     let aisle, image, name: String?
     let nameClean, original, originalName: String?

@@ -86,9 +86,8 @@ class UserViewModel: ObservableObject {
         do {
             try FirebaseManager.shared.auth.signOut()
             self.user = nil
-            print("You have successfully logged out")
         } catch {
-            print("Error signing out: ", error.localizedDescription)
+            self.handleError(error)
         }
     }
     
@@ -98,24 +97,8 @@ class UserViewModel: ObservableObject {
                 print("Details update Failed")
                 return
             }
-            print("Details updated")
-        }
-    }
-
-    
-    private func handleError(_ error: Error) {
         
-        switch error {
-        case AuthErrorCode.emailAlreadyInUse:
-            errorMessage = "The email is already in use"
-        case AuthErrorCode.weakPassword:
-            errorMessage = "The Password is too weak/short"
-        case AuthErrorCode.invalidEmail:
-            errorMessage = "Invalid email or password, please try again"
-        case AuthErrorCode.userNotFound:
-            errorMessage = "You have successfully logged out"
-        default:
-            errorMessage = "Unknown Error occured"
+            print("Details updated")
         }
     }
     
@@ -147,5 +130,28 @@ class UserViewModel: ObservableObject {
             }
         }
     }
+}
 
+
+// MARK: - Extension
+
+// Error Handling
+
+extension UserViewModel {
+    
+    private func handleError(_ error: Error) {
+        
+        switch error {
+        case AuthErrorCode.emailAlreadyInUse:
+            errorMessage = "The email is already in use"
+        case AuthErrorCode.weakPassword:
+            errorMessage = "The Password is too weak/short"
+        case AuthErrorCode.invalidEmail:
+            errorMessage = "Invalid email or password, please try again"
+        case AuthErrorCode.userNotFound:
+            errorMessage = "You have successfully logged out"
+        default:
+            errorMessage = "Unknown Error occured"
+        }
+    }
 }

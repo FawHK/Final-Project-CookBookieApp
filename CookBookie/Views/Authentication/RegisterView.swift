@@ -31,29 +31,33 @@ struct RegisterView: View {
                     .ignoresSafeArea()
                 
                 VStack {
-                    Text("SIGN UP")
-                        .font(.system(size: Values.mediumTextSize))
-                        .foregroundStyle(.white)
-                        .fontDesign(.rounded)
-                        .bold()
-                        .padding(.bottom, 50)
+                    GeometryReader { _ in
+                        VStack {
+                            TextFieldView(header: "Name", title: "Name", input: $name)
+                            
+                            TextFieldView(header: "Email", title: "Email", input: $email)
+                            
+                            TextFieldView(header: "User Name", title: "User Name", input: $userName)
+                            
+                            SecureFieldView(header: "Password", title: "Password", input: $password)
+                        }
+                    }
                     
-                    TextFieldView(header: "Name", title: "Name", input: $name)
-                    
-                    TextFieldView(header: "Email", title: "Email", input: $email)
-                    
-                    TextFieldView(header: "User Name", title: "User Name", input: $userName)
-                    
-                    SecureFieldView(header: "Password", title: "Password", input: $password)
-
                     Spacer()
                     
                     PrimaryButton(title: "Sign Up", action: register)
                 }
             }
-            .statusBarHidden()
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("SIGN UP")
+                        .font(.system(size: 28))
+                        .bold()
+                        .foregroundStyle(.white)
+                }
+            }
         }
-        .environmentObject(userViewModel)
+        .statusBarHidden()
     }
     
     // MARK: - Functions

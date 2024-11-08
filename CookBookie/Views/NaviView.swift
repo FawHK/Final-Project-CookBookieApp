@@ -12,7 +12,9 @@ struct NaviView: View {
     // MARK: - Properties
     
     @EnvironmentObject private var userViewModel: UserViewModel
+    
     @StateObject private var favoritesViewModel = FavoritesViewModel()
+    @StateObject private var randomRecipeViewModel = RandomRecipeViewModel()
     
     @State private var selectedTab = 0
     
@@ -42,20 +44,20 @@ struct NaviView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .environmentObject(userViewModel)
+            .environmentObject(favoritesViewModel)
+            .environmentObject(randomRecipeViewModel)
             
             HStack {
                 TabBarView(icon: Tab.home.icon, title: Tab.home.title, isSelected: selectedTab == 0) {
                     selectedTab = 0
                 }
-                .environmentObject(userViewModel)
-                .environmentObject(favoritesViewModel)
                 
                 Spacer()
                 
                 TabBarView(icon: Tab.favorites.icon, title: Tab.favorites.title, isSelected: selectedTab == 1) {
                     selectedTab = 1
                 }
-                .environmentObject(favoritesViewModel)
                 
                 Spacer()
                 
@@ -68,7 +70,6 @@ struct NaviView: View {
                 TabBarView(icon: Tab.account.icon, title: Tab.account.title, isSelected: selectedTab == 3) {
                     selectedTab = 3
                 }
-                .environmentObject(userViewModel)
             }
             .padding(.bottom, 30)
             .padding(.horizontal, 30)
@@ -87,4 +88,5 @@ struct NaviView: View {
     NaviView()
         .environmentObject(UserViewModel())
         .environmentObject(FavoritesViewModel())
+        .environmentObject(RandomRecipeViewModel())
 }
