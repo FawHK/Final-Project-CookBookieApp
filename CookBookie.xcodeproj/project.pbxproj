@@ -51,6 +51,7 @@
 		F59F11732CDE6E5800B544F3 /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59F11722CDE6E5800B544F3 /* MenuView.swift */; };
 		F5BC38A52CD22DB400D1068E /* .swiftlint.yml in Resources */ = {isa = PBXBuildFile; fileRef = F5BC38A42CD22DB400D1068E /* .swiftlint.yml */; };
 		F5CED7B42CE214CC0007202F /* TabBarVisibilty .swift in Sources */ = {isa = PBXBuildFile; fileRef = F5CED7B32CE214CC0007202F /* TabBarVisibilty .swift */; };
+		F5CED7B82CE292DE0007202F /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5CED7B72CE292DE0007202F /* Settings.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -97,6 +98,7 @@
 		F59F11722CDE6E5800B544F3 /* MenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
 		F5BC38A42CD22DB400D1068E /* .swiftlint.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = .swiftlint.yml; sourceTree = "<group>"; };
 		F5CED7B32CE214CC0007202F /* TabBarVisibilty .swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TabBarVisibilty .swift"; sourceTree = "<group>"; };
+		F5CED7B72CE292DE0007202F /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -289,6 +291,7 @@
 			children = (
 				F532862D2CC2967500A36113 /* Tab.swift */,
 				F55F34B72CD25CA900A9FC68 /* HTTPError.swift */,
+				F5CED7B72CE292DE0007202F /* Settings.swift */,
 			);
 			path = Enums;
 			sourceTree = "<group>";
@@ -491,6 +494,7 @@
 				F55F34BC2CD2648F00A9FC68 /* RandomRecipe.swift in Sources */,
 				F53286312CC2999D00A36113 /* HomeView.swift in Sources */,
 				F55F34D12CD5261900A9FC68 /* ProfileEditView.swift in Sources */,
+				F5CED7B82CE292DE0007202F /* Settings.swift in Sources */,
 				F5CED7B42CE214CC0007202F /* TabBarVisibilty .swift in Sources */,
 				F55F34D92CD527FD00A9FC68 /* TextFieldView.swift in Sources */,
 				F59F11652CDD4B2C00B544F3 /* FavoriteView.swift in Sources */,

@@ -102,6 +102,28 @@ class UserViewModel: ObservableObject {
         }
     }
     
+    func deleteUser(with id: String) {
+        guard let currentUser = FirebaseManager.shared.auth.currentUser else {
+            print("No User")
+            return
+        }
+        
+        FirebaseManager.shared.database.collection("Users").document(id).delete() { error in
+            if let error {
+                self.handleError(error)
+            }
+        }
+        
+        currentUser.delete() { authError in
+            if let authError = authError {
+                self.handleError(authError)
+            }
+        }
+//        self.user = nil
+        self.logout()
+        print("User successfully deleted")
+    }
+    
     private func createUser(withId id: String, email: String?, name: String?, userName: String?) {
         let newUser = FireUser(id: id, email: email, name: name, userName: userName, registeredOn: Date())
          

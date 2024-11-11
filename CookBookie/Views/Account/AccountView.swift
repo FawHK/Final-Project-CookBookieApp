@@ -13,8 +13,11 @@ struct AccountView: View {
     
     @EnvironmentObject var userViewModel: UserViewModel
     
-
-
+    @State private var logOutAlert: Bool = false
+    @State private var selectedSetting: Settings?
+    @State private var deleteAlert: Bool = false
+    
+    
     // MARK: - Body
     
     var body: some View {
@@ -25,17 +28,78 @@ struct AccountView: View {
                 
                 VStack {
                     ProfileView()
+                        .padding(.bottom, 20)
                     
-                    PrimaryButton(title: "Logout", backgroundColor: .primaryOrange, action: logout)
+                    ForEach(Settings.allCases) { setting in
+                        HStack {
+                            Image(systemName: setting.icon)
+                                .resizable()
+                                .frame(width: 24, height: 24)
+                                .foregroundStyle(setting == .deleteAccount ? .customRed : .primaryOrange)
+                                .padding(.trailing)
+                            
+                            Text(setting.title)
+                                .font(.title3)
+                                .bold()
+                                .foregroundStyle(setting == .deleteAccount ? .customRed : .white)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            
+                            Image("arrow")
+                                .padding(.trailing, -2)
+                                .colorMultiply(setting == .deleteAccount ? .customRed : .white)
+                                .frame(maxWidth: .infinity, alignment: .trailing)
+                            
+                        }
+                        .padding()
+                        .frame(height: 60)
+                        .background(.secondaryBackground)
+                        .clipShape(RoundedRectangle(cornerRadius: Values.cornerRadius))
+                        .onTapGesture {
+                            selectedSetting = setting
+                            logOutAlert = (setting == .logOut)
+                            deleteAlert = (setting == .deleteAccount)
+                        }
+                    }
+                    .padding(.horizontal)
+                    
+                    Spacer()
                 }
+            }
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text(Tab.account.title)
+                        .font(.system(size: 28))
+                        .bold()
+                        .foregroundStyle(.white)
+                }
+            }
+            .alert("Logging Out ?", isPresented: $logOutAlert) {
+                Button(role: .destructive, action: logOut) {
+                    Text("Yes")
+                }
+            } message: {
+                Text("Are you sure you want to log out ?")
+            }
+            .alert("Account Delete!", isPresented: $deleteAlert) {
+                Button(role: .destructive, action: deleteAccount) {
+                    Text("Delete")
+                }
+            } message: {
+                Text("Are you sure you want to delete your Account, all data will be lost ?")
             }
         }
     }
     
     // MARK: - Functions
     
-    private func logout() {
+    private func logOut() {
         userViewModel.logout()
+    }
+    
+    private func deleteAccount() {
+        if let userId = userViewModel.user?.id {
+            userViewModel.deleteUser(with: userId)
+        }
     }
 }
 
