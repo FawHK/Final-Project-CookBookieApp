@@ -16,7 +16,8 @@ struct NaviView: View {
     @StateObject private var favoritesViewModel = FavoritesViewModel()
     @StateObject private var randomRecipeViewModel = RandomRecipeViewModel()
     
-    @State private var selectedTab = 0
+    @State private var selectedTab: Int = 0
+    @State private var isTabBarHidden: Bool = false
     
     
     
@@ -47,40 +48,47 @@ struct NaviView: View {
             .environmentObject(userViewModel)
             .environmentObject(favoritesViewModel)
             .environmentObject(randomRecipeViewModel)
+            .environment(\.isTabBarHidden, $isTabBarHidden)
             
-            HStack {
-                TabBarView(icon: Tab.home.icon, title: Tab.home.title, isSelected: selectedTab == 0) {
-                    selectedTab = 0
+            
+            if !isTabBarHidden {
+                HStack {
+                    TabBarView(icon: Tab.home.icon, title: Tab.home.title, isSelected: selectedTab == 0) {
+                        selectedTab = 0
+                    }
+                    
+                    Spacer()
+                    
+                    TabBarView(icon: Tab.favorites.icon, title: Tab.favorites.title, isSelected: selectedTab == 1) {
+                        selectedTab = 1
+                    }
+                    
+                    Spacer()
+                    
+                    TabBarView(icon: Tab.shoppingLists.icon, title: Tab.shoppingLists.title, isSelected: selectedTab == 2) {
+                        selectedTab = 2
+                    }
+                    
+                    Spacer()
+                    
+                    TabBarView(icon: Tab.account.icon, title: Tab.account.title, isSelected: selectedTab == 3) {
+                        selectedTab = 3
+                    }
                 }
-                
-                Spacer()
-                
-                TabBarView(icon: Tab.favorites.icon, title: Tab.favorites.title, isSelected: selectedTab == 1) {
-                    selectedTab = 1
-                }
-                
-                Spacer()
-                
-                TabBarView(icon: Tab.shoppingLists.icon, title: Tab.shoppingLists.title, isSelected: selectedTab == 2) {
-                    selectedTab = 2
-                }
-                
-                Spacer()
-                
-                TabBarView(icon: Tab.account.icon, title: Tab.account.title, isSelected: selectedTab == 3) {
-                    selectedTab = 3
-                }
+                .padding(.bottom, 30)
+                .padding(.horizontal, 30)
+                .background(
+                    RoundedRectangle(cornerRadius: Values.minorPadding)
+                        .fill(.secondaryBackground)
+                        .frame(height: 120)
+                        .shadow(radius: 10)
+                )
+                .transition(.move(edge: .bottom))
+                .animation(.smooth(duration: 0.2), value: isTabBarHidden)
             }
-            .padding(.bottom, 30)
-            .padding(.horizontal, 30)
-            .background(
-                RoundedRectangle(cornerRadius: Values.minorPadding)
-                    .fill(.secondaryBackground)
-                    .frame(height: 120)
-                    .shadow(radius: 10)
-            )
         }
         .ignoresSafeArea(edges: .bottom)
+        
     }
 }
 

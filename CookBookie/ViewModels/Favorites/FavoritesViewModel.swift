@@ -12,6 +12,7 @@ class FavoritesViewModel: ObservableObject {
     // MARK: - Properties
     
     @Published var favorites: [FireRecipe] = []
+    @Published var selectedRecipes: [String: Bool] = [:]
     
     
     
@@ -33,9 +34,9 @@ class FavoritesViewModel: ObservableObject {
         if isRecipeFavrorised(recipe) {
             deleteRecipe(with: recipe.title)
             
-                if let removeRecipe = self.favorites.firstIndex(where: { $0.title == recipe.title }) {
-                    favorites.remove(at: removeRecipe)
-                }
+            if let removeRecipe = self.favorites.firstIndex(where: { $0.title == recipe.title }) {
+                favorites.remove(at: removeRecipe)
+            }
         } else {
             addRecipe(recipe)
         }
@@ -90,5 +91,36 @@ class FavoritesViewModel: ObservableObject {
                 }
             }
     }
-
+    
+    func toggleSelection(for recipe: FireRecipe) {
+        let recipeId = recipe.id ?? ""
+        if selectedRecipes[recipeId] == true {
+            selectedRecipes[recipeId] = false
+        } else {
+            selectedRecipes[recipeId] = true
+        }
+    }
+    
+    func isRecipeSelected(_ recipe: FireRecipe) -> Bool {
+        selectedRecipes[recipe.id ?? ""] ?? false
+    }
+    
+    func deleteSelectedRecipes() {
+        let selectedRecipesIds = favorites.filter { recipe in
+            let recipeId = recipe.id ?? ""
+            return selectedRecipes[recipeId] == true
+        }
+        
+        for recipe in selectedRecipesIds {
+            deleteRecipe(with: recipe.title)
+            
+            if let removeRecipe = self.favorites.firstIndex(where: { $0.title == recipe.title }) {
+                favorites.remove(at: removeRecipe)
+            }
+            
+            if let recipeId = recipe.id {
+                selectedRecipes[recipeId] = false
+            }
+        }
+    }
 }

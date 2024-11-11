@@ -16,8 +16,8 @@ struct RecipeListView: View {
     
 //    @State private var randomRecipes: [Recipe] = []
     
-    
-    
+    @State private var showNavigationBar: Bool = true
+ 
     // MARK: - Body
     
     var body: some View {
@@ -44,10 +44,19 @@ struct RecipeListView: View {
                     }
                 }
             }
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("Recipes")
+                        .font(.system(size: 28))
+                        .bold()
+                        .foregroundStyle(.white)
+                }
+            }
 //            .task {
 //                fetchRecipesFromJSON()
 //            }
         }
+        .tint(.primaryOrange)
     }
     
     // MARK: - Functions

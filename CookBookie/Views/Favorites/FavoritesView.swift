@@ -15,6 +15,8 @@ struct FavoritesView: View {
     
     var gradient = Gradient(colors: [.customRed, .primaryOrange])
     
+    @State private var isDeleteing: Bool = false
+    @State private var showAlert: Bool = false
     
     
     // MARK: - Body
@@ -26,26 +28,33 @@ struct FavoritesView: View {
                     .ignoresSafeArea()
                 
                 VStack {
-//                    Text("Favorites")
-//                        .font(.system(size: Values.mediumTextSize))
-//                        .foregroundStyle(.white)
-//                        .fontDesign(.rounded)
-//                        .bold()
-//                        .padding(.bottom, 50)
-                    
                     if !favoritesViewModel.favorites.isEmpty {
                         ScrollView(showsIndicators: false) {
-                            ForEach(favoritesViewModel.favorites) { recipe in
+                            ForEach($favoritesViewModel.favorites) { $recipe in
                                 NavigationLink {
                                     RecipeDetailsView(recipe: recipe.recipe)
                                 } label: {
-                                    FavoriteView(recipe: recipe.recipe)
+                                    FavoriteView(recipe: recipe.recipe, selectedRecipe: $recipe, isDeleting: $isDeleteing)
                                 }
                             }
                             .padding(16)
                         }
                     } else {
                         PlaceholderView(icon: "heart.slash", title: "No Favorites", foregroundStyle: .gray.opacity(0.3))
+                    }
+                    
+                    
+                    if isDeleteing {
+                        HStack {
+                            PrimaryButton(title: "Cancel", backgroundColor: .primaryOrange, action: cancelDelete)
+                                .padding(.bottom, 80)
+                            PrimaryButton(title: "Delete", backgroundColor: .customRed) {
+                                showAlert.toggle()
+                            }
+                                .padding(.bottom, 80)
+                        }
+                        .padding(.horizontal)
+                        
                     }
                 }
             }
@@ -57,19 +66,31 @@ struct FavoritesView: View {
                         .foregroundStyle(.white)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button {
-                        
-                    } label: {
-                        Image(systemName: "ellipsis.circle")
-                            .tint(.primaryOrange)
-                    }
+                    MenuView(isDeleting: $isDeleteing)
                 }
+               
             }
+            .alert("Delete", isPresented: $showAlert) {
+                Button(role: .destructive, action: deleteSelectedRecipe) {
+                    Text("Delete")
+                }
+            } message: {
+                Text("Do you really want delete the selected recipe/s? Your recipe/s will be permanently deleted!")
+            }  
         }
+        .tint(.primaryOrange)
     }
     
     // MARK: - Functions
     
+    private func deleteSelectedRecipe() {
+        favoritesViewModel.deleteSelectedRecipes()
+        isDeleteing = false
+    }
+    
+    private func cancelDelete() {
+        isDeleteing = false
+    }
     
 }
 

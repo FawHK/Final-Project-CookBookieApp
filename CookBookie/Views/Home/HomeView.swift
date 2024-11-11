@@ -27,7 +27,7 @@ struct HomeView: View {
                     .ignoresSafeArea()
                 VStack {
                     Text("Hello, \(userViewModel.user?.userName ?? "")")
-                        .font(.system(size: 24))
+                        .font(.system(size: Values.mediumTextSize))
                         .foregroundStyle(.white)
                         .bold()
                         .padding(.bottom, 50)
@@ -42,13 +42,14 @@ struct HomeView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Text("Cook Bookie")
-                        .font(.system(size: 24))
-                        .fontWeight(.heavy)
-                        .foregroundStyle(LinearGradient(gradient: gradient, startPoint: .top, endPoint: .bottom))
+                    VStack {
+                        Text("Cook Bookie")
+                            .font(.system(size: 18))
+                            .fontWeight(.heavy)
+                            .foregroundStyle(LinearGradient(gradient: gradient, startPoint: .top, endPoint: .bottom))
+                    }
                 }
             }
-            
         }
         .tint(.primaryOrange)
     }

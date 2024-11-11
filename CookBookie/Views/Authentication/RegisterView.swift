@@ -45,7 +45,7 @@ struct RegisterView: View {
                     
                     Spacer()
                     
-                    PrimaryButton(title: "Sign Up", action: register)
+                    PrimaryButton(title: "Sign Up", backgroundColor: .primaryOrange, action: register)
                 }
             }
             .toolbar {

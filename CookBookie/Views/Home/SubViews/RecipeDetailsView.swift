@@ -16,78 +16,89 @@ struct RecipeDetailsView: View {
     
     let recipe: Recipe
     
-    
+    @Environment(\.isTabBarHidden) private var isTabBarHidden: Binding<Bool>?
+
     
     // MARK: - Body
     
     var body: some View {
-        ZStack {
-            Color.primaryBackground
-                .ignoresSafeArea()
-            
-            ScrollView {
-                VStack {
-                    Text("Details")
-                        .font(.system(size: 24))
-                        .foregroundStyle(.white)
-                        .fontDesign(.rounded)
-                        .bold()
-                        .padding(.bottom, 50)
-                    
-                    ImageView(image: recipe.image ?? "")
-                        .overlay(
-                            HStack {
-                                
-                                CircleButton(icon: favoritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart", action: favoriseRecipe)
-                            }
-                                .padding(.trailing, 10)
-                                .padding(.top, 10),
-                            alignment: .topTrailing
-                        )
-                    
-                    Text(recipe.title)
-                        .font(.title2)
-                        .bold()
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, Values.minorPadding)
-                        .padding(.top, 20)
-                        .multilineTextAlignment(.center)
-                    
-                    HStack {
-                        Text("Meal Type: ")
-                            .font(.title3)
+        NavigationStack {
+            ZStack {
+                Color.primaryBackground
+                    .ignoresSafeArea()
+                
+                ScrollView {
+                    VStack {
+                        ImageView(image: recipe.image ?? "")
+                            .overlay(
+                                HStack {
+                                    CircleButton(icon: favoritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart", action: favoriseRecipe)
+                                }
+                                    .padding(.trailing, 10)
+                                    .padding(.top, 10),
+                                alignment: .topTrailing
+                            )
+                        
+                        Text(recipe.title)
+                            .font(.title2)
                             .bold()
                             .foregroundStyle(.white)
+                            .padding(.horizontal, Values.minorPadding)
+                            .padding(.top, 20)
+                            .multilineTextAlignment(.center)
+                        
+                        HStack {
+                            Text("Meal Type: ")
+                                .font(.title3)
+                                .bold()
+                                .foregroundStyle(.white)
+                            
+                            VStack {
+                                Text(recipe.mealType)
+                                    .font(.title3)
+                                    .foregroundStyle(.white)
+                            }
+                        }
+                        .padding()
+                        .padding(.top)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                         
                         VStack {
-                            Text(recipe.mealType)
+                            Text("Ingredients: ")
                                 .font(.title3)
+                                .bold()
                                 .foregroundStyle(.white)
-                        }
-                    }
-                    .padding()
-                    .padding(.top)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    
-                    VStack {
-                        Text("Ingredients: ")
-                            .font(.title3)
-                            .bold()
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        
-                        if let ingredients = recipe.extendedIngredients {
-                            let uniqueIngredients = Dictionary(grouping: ingredients, by: { $0.id }).compactMap { $0.value.first }
-                            ForEach(Array(uniqueIngredients.enumerated()), id: \.offset) { _, ingredient in
-                                Text("• \(ingredient.name?.capitalized ?? "")")
-                                    .font(.callout)
-                                    .foregroundStyle(.white)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            
+                            if let ingredients = recipe.extendedIngredients {
+                                let uniqueIngredients = Dictionary(grouping: ingredients, by: { $0.id }).compactMap { $0.value.first }
+                                ForEach(Array(uniqueIngredients.enumerated()), id: \.offset) { _, ingredient in
+                                    Text("• \(ingredient.name?.capitalized ?? "")")
+                                        .font(.callout)
+                                        .foregroundStyle(.white)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                }
                             }
                         }
+                        .padding()
                     }
-                    .padding()
                 }
+            }
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("Details")
+                        .font(.system(size: 28))
+                        .bold()
+                        .foregroundStyle(.white)
+                }
+            }
+        }
+        .onAppear {
+            isTabBarHidden?.wrappedValue = true
+        }
+        .onDisappear {
+            withAnimation(.easeOut(duration: 0.2)) {
+                isTabBarHidden?.wrappedValue = false
             }
         }
         //        .task {

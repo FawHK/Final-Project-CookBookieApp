@@ -48,9 +48,9 @@ struct LoginView: View {
                          
                     Spacer()
                     
-                    PrimaryButton(title: "Log in", action: login)
+                    PrimaryButton(title: "Log in", backgroundColor: .primaryOrange, action: login)
                     
-                    PrimaryButton(title: "As a Guest", action: anonymousLogin)
+                    PrimaryButton(title: "As a Guest", backgroundColor: .primaryOrange, action: anonymousLogin)
                     
                     HStack {
                         Text("Don't have an account ? ")

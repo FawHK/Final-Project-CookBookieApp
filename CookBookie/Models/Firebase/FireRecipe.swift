@@ -26,5 +26,4 @@ struct FireRecipe: Codable, Identifiable {
         self.recipe = recipe
         self.addedOn = Date()
     }
-    
 }

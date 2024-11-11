@@ -13,7 +13,7 @@ struct PrimaryButton: View {
     
     let title: String
     let foregroundColor: Color = .white
-    let backgroundColor: Color = .primaryOrange
+    let backgroundColor: Color
     let action: () -> Void
     
     
@@ -34,5 +34,5 @@ struct PrimaryButton: View {
 }
 
 #Preview {
-    PrimaryButton(title: "button") { }
+    PrimaryButton(title: "button", backgroundColor: .primaryOrange) { }
 }

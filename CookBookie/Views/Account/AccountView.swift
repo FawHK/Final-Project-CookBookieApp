@@ -26,7 +26,7 @@ struct AccountView: View {
                 VStack {
                     ProfileView()
                     
-                    PrimaryButton(title: "Logout", action: logout)
+                    PrimaryButton(title: "Logout", backgroundColor: .primaryOrange, action: logout)
                 }
             }
         }

@@ -36,7 +36,7 @@ struct ProfileEditView: View {
                     
                     Spacer()
                     
-                    PrimaryButton(title: "Save", action: editProfile)
+                    PrimaryButton(title: "Save", backgroundColor: .primaryOrange, action: editProfile)
                     
                 }
                 .toolbar {
