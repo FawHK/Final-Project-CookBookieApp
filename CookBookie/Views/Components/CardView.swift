@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SDWebImageSwiftUI
 
 struct CardView: View {
     
@@ -21,7 +22,7 @@ struct CardView: View {
     var body: some View {
         VStack {
             
-            AsyncImage(url: URL(string: image)) { image in
+            WebImage(url: URL(string: image)) { image in
                 image
                     .resizable()
                     .scaledToFill()

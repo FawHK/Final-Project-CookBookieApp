@@ -92,6 +92,9 @@ class FavoritesViewModel: ObservableObject {
             }
     }
     
+    // MARK: - Recipe Selecting & Deleting
+    
+    
     func toggleSelection(for recipe: FireRecipe) {
         let recipeId = recipe.id ?? ""
         if selectedRecipes[recipeId] == true {

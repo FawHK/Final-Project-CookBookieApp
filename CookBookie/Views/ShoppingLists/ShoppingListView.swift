@@ -8,11 +8,123 @@
 import SwiftUI
 
 struct ShoppingListView: View {
+    
+    // MARK: - Properties
+    
+    @EnvironmentObject private var userViewModel: UserViewModel
+    @EnvironmentObject private var shoppingListViewModel: ShoppingListViewModel
+    
+    @State private var isDeleting: Bool = false
+    @State private var showAlert: Bool = false
+    
+    
+    
+    // MARK: - Body
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack {
+            ZStack {
+                Color.primaryBackground
+                    .ignoresSafeArea()
+                
+                VStack {
+                    if userViewModel.user?.email == nil {
+                        PlaceholderView(icon: "checklist.rtl", title: "Want to unlock this feature? Sign up for a free account and enjoy all the benefits!", foregroundStyle: .gray)
+                        
+                        NavigationLink(destination: RegisterView()) {
+                            Text("Sign Up")
+                                .font(.largeTitle)
+                                .bold()
+                                .underline()
+                                .foregroundStyle(.primaryOrange)
+                                .padding(.bottom, 80)
+                        }
+                    } else {
+                        if !shoppingListViewModel.lists.isEmpty {
+                            ScrollView(showsIndicators: false) {
+                                ForEach(shoppingListViewModel.lists) { list in
+                                    NavigationLink(destination: ShoppingListDetailsView(list: list)) {
+                                        HStack {
+                                            Image(systemName: "list.bullet.rectangle.portrait")
+                                                .padding(.leading)
+                                            
+                                            Text(list.title ?? "No Title")
+                                                .font(.headline)
+                                                .foregroundStyle(.white)
+                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                                .lineLimit(1)
+                                                .padding()
+                                            
+                                            if !isDeleting {
+                                                Image("arrow")
+                                            } else {
+                                                Image(systemName: shoppingListViewModel.isListSelected(list) ? "checkmark.square.fill" : "square")
+                                                    .tint(shoppingListViewModel.isListSelected(list) ? .primaryOrange : .white)
+                                                    .onTapGesture {
+                                                        shoppingListViewModel.toggleSelection(for: list)
+                                                    }
+                                            }
+                                        }
+                                        .padding(.trailing)
+                                        .background(.secondaryBackground)
+                                        .clipShape(RoundedRectangle(cornerRadius: Values.cornerRadius))
+                                        .padding(.horizontal)
+                                    }
+                                }
+                            }
+                        } else {
+                            PlaceholderView(icon: "list.bullet.rectangle.portrait", title: "No Lists", foregroundStyle: .gray)
+                        }
+                    }
+                    if isDeleting {
+                        HStack {
+                            PrimaryButton(title: "Cancel", backgroundColor: .primaryOrange, action: cancelDelete)
+                                .padding(.bottom, 80)
+                            PrimaryButton(title: "Delete", backgroundColor: .customRed) {
+                                showAlert.toggle()
+                            }
+                            .padding(.bottom, 80)
+                        }
+                        .padding(.horizontal)
+                    }
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text(Tab.shoppingLists.title)
+                        .font(.system(size: 28))
+                        .bold()
+                        .foregroundStyle(.white)
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    MenuView(isDeleting: $isDeleting)
+                }
+            }
+            .alert("Delete", isPresented: $showAlert) {
+                Button(role: .destructive, action: deleteSelectedList) {
+                    Text("Delete")
+                }
+            } message: {
+                Text("Do you really want delete the selected recipe/s? Your recipe/s will be permanently deleted!")
+            }
+        }
+        .tint(.primaryOrange)
+    }
+    
+    // MARK: - Functions
+    
+    private func cancelDelete() {
+        isDeleting = false
+    }
+    
+    private func deleteSelectedList() {
+        shoppingListViewModel.deleteSelectedList()
+        isDeleting = false
     }
 }
 
 #Preview {
     ShoppingListView()
+        .environmentObject(UserViewModel())
+        .environmentObject(ShoppingListViewModel())
 }

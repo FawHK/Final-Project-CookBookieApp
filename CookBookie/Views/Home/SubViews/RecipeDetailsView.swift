@@ -11,13 +11,17 @@ struct RecipeDetailsView: View {
     
     // MARK: - Properties
     
-    @EnvironmentObject private var randomRecipeViewModel: RandomRecipeViewModel
     @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
+    @EnvironmentObject private var shoppingListViewModel: ShoppingListViewModel
+    @EnvironmentObject private var userViewModel: UserViewModel
+    
+    @Environment(\.isTabBarHidden) private var isTabBarHidden: Binding<Bool>?
     
     let recipe: Recipe
     
-    @Environment(\.isTabBarHidden) private var isTabBarHidden: Binding<Bool>?
-
+    @State private var showSheet: Bool = false
+    
+    
     
     // MARK: - Body
     
@@ -27,12 +31,18 @@ struct RecipeDetailsView: View {
                 Color.primaryBackground
                     .ignoresSafeArea()
                 
-                ScrollView {
+                ScrollView(showsIndicators: false) {
                     VStack {
                         ImageView(image: recipe.image ?? "")
                             .overlay(
                                 HStack {
-                                    CircleButton(icon: favoritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart", action: favoriseRecipe)
+                                    if userViewModel.user?.email == nil {
+                                        CircleButton(icon: favoritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart", action: favoriseRecipe)
+                                    } else {
+                                        CircleButton(icon: "checklist.rtl") { showSheet.toggle() }
+                                        
+                                        CircleButton(icon: favoritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart", action: favoriseRecipe)
+                                    }
                                 }
                                     .padding(.trailing, 10)
                                     .padding(.top, 10),
@@ -72,7 +82,7 @@ struct RecipeDetailsView: View {
                             
                             if let ingredients = recipe.extendedIngredients {
                                 let uniqueIngredients = Dictionary(grouping: ingredients, by: { $0.id }).compactMap { $0.value.first }
-                                ForEach(Array(uniqueIngredients.enumerated()), id: \.offset) { _, ingredient in
+                                ForEach(Array(uniqueIngredients.enumerated()).sorted(by: { $0.element.name ?? "" < $1.element.name ?? "" }), id: \.offset) { _, ingredient in
                                     Text("• \(ingredient.name?.capitalized ?? "")")
                                         .font(.callout)
                                         .foregroundStyle(.white)
@@ -92,6 +102,10 @@ struct RecipeDetailsView: View {
                         .foregroundStyle(.white)
                 }
             }
+            .sheet(isPresented: $showSheet) {
+                ListSheetView(recipe: recipe, showSheet: $showSheet)
+                    .presentationDetents([.medium, .large])
+            }
         }
         .onAppear {
             isTabBarHidden?.wrappedValue = true
@@ -101,6 +115,7 @@ struct RecipeDetailsView: View {
                 isTabBarHidden?.wrappedValue = false
             }
         }
+        
         //        .task {
         //            fetchRecipesFromJSON()
         //        }
@@ -127,10 +142,15 @@ struct RecipeDetailsView: View {
     private func favoriseRecipe() {
         favoritesViewModel.addRecipeAsFav(recipe)
     }
+    
+    private func saveList() {
+        shoppingListViewModel.setList(recipe)
+    }
 }
 
 #Preview {
     RecipeDetailsView(recipe: Recipe(vegetarian: false, vegan: false, glutenFree: false, dairyFree: false, veryHealthy: false, cheap: false, veryPopular: false, sustainable: false, lowFodmap: false, weightWatcherSmartPoints: 1, gaps: "", aggregateLikes: 2, healthScore: 3, pricePerServing: 2.3, extendedIngredients: [ExtendedIngredient(id: 1, aisle: "sdsd", image: "https://img.spoonacular.com/recipes/651437-556x370.jpg", name: "sdsd", nameClean: "sdasd", original: "sdasd", originalName: "sdsd", amount: 2.3, unit: "sdsd", measures: Measures(us: Metric(amount: 2.3, unitShort: "sdsd", unitLong: "sds"), metric: Metric(amount: 2.3, unitShort: "sdsd", unitLong: "sdsd")))], id: 2, title: "sdsd", readyInMinutes: 23, servings: 23, sourceURL: "sdsd", image: "sdsd", nutrition: Nutrition(ingredients: [NutritionIngredient(id: 2, name: "sdsd", amount: 2.3, unit: "sdsd")], caloricBreakdown: CaloricBreakdown(percentProtein: 2.3, percentFat: 4.2, percentCarbs: 4.2), weightPerServing: WeightPerServing(amount: 2, unit: "g")), summary: "sdsd", dishTypes: ["sds"], diets: ["sdsd"], instructions: "sdsd", analyzedInstructions: [AnalyzedInstruction(name: "sds", steps: [Step(number: 2, step: "sdsd", ingredients: [StepIngredient(id: 1, name: "sdsd", image: "sdsd")], equipment: [Equipment(id: 2, name: "sdsd", image: "sdsd")])])], spoonacularScore: 2.3, spoonacularSourceURL: "sdsdsd"))
-        .environmentObject(RandomRecipeViewModel())
         .environmentObject(FavoritesViewModel())
+        .environmentObject(ShoppingListViewModel())
+        .environmentObject(UserViewModel())
 }

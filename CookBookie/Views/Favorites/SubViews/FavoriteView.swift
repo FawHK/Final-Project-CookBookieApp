@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SDWebImageSwiftUI
 
 struct FavoriteView: View {
     
@@ -17,44 +18,19 @@ struct FavoriteView: View {
     
     @Binding var selectedRecipe: FireRecipe
     @Binding var isDeleting: Bool
-   
+    
     
     // MARK: - Body
     
     var body: some View {
         HStack {
-            AsyncImage(url: URL(string: recipe.image ?? "")) { image in
-                image
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 80, height: 80)
-                    .clipShape(RoundedRectangle(cornerRadius: Values.cornerRadius))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: Values.cornerRadius)
-                            .stroke(.primaryOrange)
-                    }
-            } placeholder: {
-                ZStack {
-                    Image(.noPic)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 48, height: 48)
-                        .opacity(0.2)
-                        .padding()
-                        .overlay {
-                            RoundedRectangle(cornerRadius: Values.cornerRadius)
-                                .stroke(.primaryOrange.opacity(0.5))
-                        }
-                }
-            }
+            FavoriteImageView(image: recipe.image ?? "")
             
             HStack {
-                Text(recipe.title)
+                Text(shortenTitle(recipe.title, length: 20))
                     .padding()
                     .font(.system(size: Values.minimumTextSize))
                     .bold()
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .frame(height: 80)

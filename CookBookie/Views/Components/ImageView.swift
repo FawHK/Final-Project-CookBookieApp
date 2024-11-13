@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import SDWebImageSwiftUI
+
 
 struct ImageView: View {
     
@@ -18,7 +20,7 @@ struct ImageView: View {
     // MARK: - Body
     
     var body: some View {
-        AsyncImage(url: URL(string: image)) { image in
+        WebImage(url: URL(string: image)) { image in
             image
                 .resizable()
                 .scaledToFill()

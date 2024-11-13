@@ -25,7 +25,7 @@ class RandomRecipeViewModel: ObservableObject {
         self.randomRecipeRepo = repository
         fetchRandomRecipe()
     }
-
+    
     
     // MARK: - Functions
     

@@ -43,7 +43,6 @@ struct FavoritesView: View {
                         PlaceholderView(icon: "heart.slash", title: "No Favorites", foregroundStyle: .gray.opacity(0.3))
                     }
                     
-                    
                     if isDeleteing {
                         HStack {
                             PrimaryButton(title: "Cancel", backgroundColor: .primaryOrange, action: cancelDelete)
@@ -51,7 +50,7 @@ struct FavoritesView: View {
                             PrimaryButton(title: "Delete", backgroundColor: .customRed) {
                                 showAlert.toggle()
                             }
-                                .padding(.bottom, 80)
+                            .padding(.bottom, 80)
                         }
                         .padding(.horizontal)
                         
@@ -68,7 +67,7 @@ struct FavoritesView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     MenuView(isDeleting: $isDeleteing)
                 }
-               
+                
             }
             .alert("Delete", isPresented: $showAlert) {
                 Button(role: .destructive, action: deleteSelectedRecipe) {
@@ -76,7 +75,7 @@ struct FavoritesView: View {
                 }
             } message: {
                 Text("Do you really want delete the selected recipe/s? Your recipe/s will be permanently deleted!")
-            }  
+            }
         }
         .tint(.primaryOrange)
     }
@@ -91,7 +90,6 @@ struct FavoritesView: View {
     private func cancelDelete() {
         isDeleteing = false
     }
-    
 }
 
 #Preview {

@@ -26,7 +26,7 @@ struct TabBarView: View {
                     .resizable()
                     .frame(width: 24, height: 24)
                     .foregroundStyle(isSelected ? .primaryOrange : .text)
-                    
+                
                 Text(title)
                     .font(.footnote)
                     .foregroundStyle(isSelected ? .primaryOrange : .text)

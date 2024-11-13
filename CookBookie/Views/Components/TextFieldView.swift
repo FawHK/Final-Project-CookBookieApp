@@ -21,7 +21,7 @@ struct TextFieldView: View {
     // MARK: - Body
     
     var body: some View {
-    
+        
         VStack {
             Text(header)
                 .padding(.leading, 36)
@@ -35,7 +35,7 @@ struct TextFieldView: View {
                     .padding()
                     .foregroundStyle(.white)
                     .frame(height: 50)
-                   
+                
                 if !input.isEmpty {
                     Button {
                         input = ""
@@ -54,8 +54,6 @@ struct TextFieldView: View {
             }
             .focused($isEditing)
             .frame(width: 360, height: 50)
-
-               
         }
     }
 }

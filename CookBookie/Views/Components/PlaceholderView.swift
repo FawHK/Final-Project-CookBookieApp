@@ -13,6 +13,7 @@ struct PlaceholderView: View {
     
     let icon: String
     let title: String
+    var subtitle: String = ""
     let foregroundStyle: Color
     
     
@@ -25,12 +26,19 @@ struct PlaceholderView: View {
             
             Image(systemName: icon)
                 .font(.system(size: 150))
-                
+                .foregroundStyle(foregroundStyle.opacity(0.3))
+            
             VStack(spacing: 0) {
                 Text(title)
                     .font(.title2)
                     .fontWeight(.bold)
+                    .multilineTextAlignment(.center)
                 
+                if !subtitle.isEmpty {
+                    Text(subtitle)
+                        .font(.largeTitle)
+                        .fontWeight(.heavy)
+                }
             }
             
             Spacer()
@@ -40,5 +48,5 @@ struct PlaceholderView: View {
 }
 
 #Preview {
-    PlaceholderView(icon: "heart", title: "Favorites", foregroundStyle: .gray.opacity(0.3))
+    PlaceholderView(icon: "heart", title: "Favorites", subtitle: "", foregroundStyle: .gray.opacity(0.3))
 }

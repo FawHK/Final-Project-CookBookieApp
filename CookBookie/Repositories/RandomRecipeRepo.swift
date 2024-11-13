@@ -104,7 +104,7 @@ struct MockRandomRecipeRepo: RandomRecipeRepoProtocol {
             weightPerServing: WeightPerServing(amount: 200, unit: "g")
         )
     }
-
+    
     // Helper function for a mock nutrition ingredient
     private func makeMockNutritionIngredient() -> NutritionIngredient {
         return NutritionIngredient(id: Int.random(in: 1...100), name: "Protein", amount: 10.0, unit: "g")

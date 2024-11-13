@@ -11,11 +11,8 @@ struct MenuView: View {
     
     // MARK: - Properties
     
-    //    @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
-    //
-    //    var recipe: Recipe?
-    
     @Binding var isDeleting: Bool
+    
     
     
     // MARK: - Body

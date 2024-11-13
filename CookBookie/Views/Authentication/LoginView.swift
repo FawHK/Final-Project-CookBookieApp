@@ -42,10 +42,10 @@ struct LoginView: View {
                                     .font(.system(size: Values.minimumTextSize))
                                     .foregroundStyle(.red)
                                     .frame(maxWidth: .infinity, alignment: .leading)
-                                }
+                            }
                         }
                     }
-                         
+                    
                     Spacer()
                     
                     PrimaryButton(title: "Log in", backgroundColor: .primaryOrange, action: login)

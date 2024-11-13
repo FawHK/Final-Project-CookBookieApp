@@ -97,7 +97,7 @@ class UserViewModel: ObservableObject {
                 print("Details update Failed")
                 return
             }
-        
+            
             print("Details updated")
         }
     }
@@ -119,14 +119,14 @@ class UserViewModel: ObservableObject {
                 self.handleError(authError)
             }
         }
-//        self.user = nil
+        //        self.user = nil
         self.logout()
         print("User successfully deleted")
     }
     
     private func createUser(withId id: String, email: String?, name: String?, userName: String?) {
         let newUser = FireUser(id: id, email: email, name: name, userName: userName, registeredOn: Date())
-         
+        
         do {
             try FirebaseManager.shared.database.collection("Users").document(id).setData(from: newUser)
             self.fetchUser(with: id)

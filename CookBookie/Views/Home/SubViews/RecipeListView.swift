@@ -14,10 +14,10 @@ struct RecipeListView: View {
     @EnvironmentObject private var randomRecipeViewModel: RandomRecipeViewModel
     @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
     
-//    @State private var randomRecipes: [Recipe] = []
+    //    @State private var randomRecipes: [Recipe] = []
     
     @State private var showNavigationBar: Bool = true
- 
+    
     // MARK: - Body
     
     var body: some View {
@@ -52,30 +52,30 @@ struct RecipeListView: View {
                         .foregroundStyle(.white)
                 }
             }
-//            .task {
-//                fetchRecipesFromJSON()
-//            }
+            //            .task {
+            //                fetchRecipesFromJSON()
+            //            }
         }
         .tint(.primaryOrange)
     }
     
     // MARK: - Functions
     
-//    func fetchRecipesFromJSON() {
-//        guard let path = Bundle.main.path(forResource: "RecipeJSON", ofType: "json") else {
-//            print("File doesn't exist")
-//            return
-//        }
-//        do {
-//            let data = try Data(contentsOf: URL(filePath: path))
-//            let recipes = try JSONDecoder().decode(RecipeResponse.self, from: data)
-//
-//            self.randomRecipes = recipes.recipes
-//        } catch {
-//            print("Error \(error)")
-//            return
-//        }
-//    }
+    //    func fetchRecipesFromJSON() {
+    //        guard let path = Bundle.main.path(forResource: "RecipeJSON", ofType: "json") else {
+    //            print("File doesn't exist")
+    //            return
+    //        }
+    //        do {
+    //            let data = try Data(contentsOf: URL(filePath: path))
+    //            let recipes = try JSONDecoder().decode(RecipeResponse.self, from: data)
+    //
+    //            self.randomRecipes = recipes.recipes
+    //        } catch {
+    //            print("Error \(error)")
+    //            return
+    //        }
+    //    }
 }
 
 #Preview {

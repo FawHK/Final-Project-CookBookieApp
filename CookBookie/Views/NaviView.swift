@@ -15,6 +15,7 @@ struct NaviView: View {
     
     @StateObject private var favoritesViewModel = FavoritesViewModel()
     @StateObject private var randomRecipeViewModel = RandomRecipeViewModel()
+    @StateObject private var shoppingListViewModel = ShoppingListViewModel()
     
     @State private var selectedTab: Int = 0
     @State private var isTabBarHidden: Bool = false
@@ -48,6 +49,7 @@ struct NaviView: View {
             .environmentObject(userViewModel)
             .environmentObject(favoritesViewModel)
             .environmentObject(randomRecipeViewModel)
+            .environmentObject(shoppingListViewModel)
             .environment(\.isTabBarHidden, $isTabBarHidden)
             
             
@@ -87,8 +89,7 @@ struct NaviView: View {
                 .animation(.smooth(duration: 0.2), value: isTabBarHidden)
             }
         }
-        .ignoresSafeArea(edges: .bottom)
-        
+        .ignoresSafeArea(edges: .bottom)  
     }
 }
 

@@ -8,6 +8,7 @@
 import SwiftUI
 import Firebase
 import FirebaseAuth
+import SDWebImage
 
 @main
 struct CookBookieApp: App {
@@ -40,6 +41,6 @@ struct CookBookieApp: App {
                         .environmentObject(userViewModel)
                 }
             }
-        } 
+        }
     }
 }

@@ -10,9 +10,8 @@ import Foundation
 struct FireUser: Codable {
     
     let id: String
-    let email: String?
+    var email: String?
     var name: String?
     var userName: String?
     let registeredOn: Date
-    
 }
