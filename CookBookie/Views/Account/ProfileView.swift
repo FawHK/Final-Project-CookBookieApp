@@ -24,12 +24,11 @@ struct ProfileView: View {
         HStack {
             VStack(alignment: .leading, spacing: 20 ) {
                 Text(userViewModel.user?.userName ?? "No Name")
-                    .font(.system(size: 24))
-                    .bold()
-                    .fontDesign(.rounded)
+                    .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize))
                     .foregroundStyle(.white)
                 
                 Text(userViewModel.user?.email ?? "No Email")
+                    .font(.custom(CustomFont.clashRegular, size: Values.minimumTextSize + 6))
                     .foregroundStyle(.white)
             }
             

@@ -35,9 +35,10 @@ struct ListSheetView: View {
                             let uniqueIngredients = Dictionary(grouping: list, by: { $0.id }).compactMap { $0.value.first }
                             ForEach(Array(uniqueIngredients.enumerated()).sorted(by: { $0.element.name ?? "" < $1.element.name ?? "" }), id: \.offset) { _, ingredient in
                                 Text("• \(ingredient.name?.capitalized ?? "")")
+                                    .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 4))
                                     .foregroundStyle(.white)
                                     .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding(.bottom, 10)
+                                    .padding(.bottom, Values.minorPadding - 6)
                             }
                         }
                     }
@@ -64,13 +65,16 @@ struct ListSheetView: View {
                                 .tint(.red)
                         }
                     }
+                    ToolbarItem(placement: .principal) { // Center in the navigation bar
+                        Text("Recipe List")
+                            .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
+                            .foregroundStyle(.white)
+                    }
                 }
                 .onAppear {
                     input = recipe.title
                 }
             }
-            .navigationTitle("Shopping List")
-            .navigationBarTitleDisplayMode(.inline)
         }
     }
     

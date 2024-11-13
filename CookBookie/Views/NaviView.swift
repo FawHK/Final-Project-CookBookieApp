@@ -77,13 +77,13 @@ struct NaviView: View {
                         selectedTab = 3
                     }
                 }
-                .padding(.bottom, 30)
-                .padding(.horizontal, 30)
+                .padding(.bottom, Values.middlePadding + 6)
+                .padding(.horizontal, Values.middlePadding + 6)
                 .background(
                     RoundedRectangle(cornerRadius: Values.minorPadding)
                         .fill(.secondaryBackground)
                         .frame(height: 120)
-                        .shadow(radius: 10)
+                        .shadow(radius: Values.cornerRadius - 6)
                 )
                 .transition(.move(edge: .bottom))
                 .animation(.smooth(duration: 0.2), value: isTabBarHidden)

@@ -21,7 +21,7 @@ struct PlaceholderView: View {
     // MARK: - Body
     
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Values.minorPadding) {
             Spacer()
             
             Image(systemName: icon)
@@ -30,14 +30,12 @@ struct PlaceholderView: View {
             
             VStack(spacing: 0) {
                 Text(title)
-                    .font(.title2)
-                    .fontWeight(.bold)
+                    .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize + 4))
                     .multilineTextAlignment(.center)
                 
                 if !subtitle.isEmpty {
                     Text(subtitle)
-                        .font(.largeTitle)
-                        .fontWeight(.heavy)
+                        .font(.custom(CustomFont.clashMedium, size: Values.mediumTextSize + 4))
                 }
             }
             

@@ -35,15 +35,13 @@ struct ShoppingListDetailsView: View {
                             HStack {
                                 if !shoppingListViewModel.isIngredientSelected(ingredient) {
                                     Text(ingredient.name?.capitalized ?? "")
-                                        .font(.title3)
-                                        .bold()
+                                        .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 4))
                                         .foregroundStyle(.white)
                                         .padding(.bottom)
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                 } else {
                                     Text(ingredient.name?.capitalized ?? "")
-                                        .font(.title3)
-                                        .bold()
+                                        .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 4))
                                         .strikethrough()
                                         .foregroundStyle(.customRed)
                                         .padding(.bottom)
@@ -72,9 +70,14 @@ struct ShoppingListDetailsView: View {
                 }
                 .padding()
                 .padding(.bottom, 80)
+                .toolbar {
+                    ToolbarItem(placement: .principal) {
+                        Text(list.title ?? "")
+                            .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize + 4))
+                            .foregroundStyle(.white)
+                    }
+                }
             }
-            .navigationTitle(list.title ?? "")
-            .navigationBarTitleDisplayMode(.inline)
         }
     }
 }

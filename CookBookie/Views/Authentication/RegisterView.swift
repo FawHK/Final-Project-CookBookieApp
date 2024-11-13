@@ -33,13 +33,13 @@ struct RegisterView: View {
                 VStack {
                     GeometryReader { _ in
                         VStack {
-                            TextFieldView(header: "Name", title: "Name", input: $name)
+                            TextFieldView(header: "Name", title: "", input: $name)
                             
-                            TextFieldView(header: "Email", title: "Email", input: $email)
+                            TextFieldView(header: "Email", title: "", input: $email)
                             
-                            TextFieldView(header: "User Name", title: "User Name", input: $userName)
+                            TextFieldView(header: "User Name", title: "", input: $userName)
                             
-                            SecureFieldView(header: "Password", title: "Password", input: $password)
+                            SecureFieldView(header: "Password", title: "", input: $password)
                         }
                     }
                     
@@ -51,8 +51,7 @@ struct RegisterView: View {
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     Text("SIGN UP")
-                        .font(.system(size: 28))
-                        .bold()
+                        .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize + 4))
                         .foregroundStyle(.white)
                 }
             }

@@ -28,7 +28,7 @@ struct AccountView: View {
                 
                 VStack {
                     ProfileView()
-                        .padding(.bottom, 20)
+                        .padding(.bottom, Values.minorPadding + 4)
                     
                     ForEach(Settings.allCases) { setting in
                         HStack {
@@ -39,15 +39,14 @@ struct AccountView: View {
                                 .padding(.trailing)
                             
                             Text(setting.title)
-                                .font(.title3)
-                                .bold()
+                                .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
                                 .foregroundStyle(setting == .deleteAccount ? .customRed : .white)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             
                             Image("arrow")
                                 .padding(.trailing, -2)
                                 .colorMultiply(setting == .deleteAccount ? .customRed : .white)
-                                .frame(maxWidth: .infinity, alignment: .trailing)
+                                .frame(alignment: .trailing)
                             
                         }
                         .padding()
@@ -68,8 +67,7 @@ struct AccountView: View {
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     Text(Tab.account.title)
-                        .font(.system(size: 28))
-                        .bold()
+                        .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize + 4))
                         .foregroundStyle(.white)
                 }
             }

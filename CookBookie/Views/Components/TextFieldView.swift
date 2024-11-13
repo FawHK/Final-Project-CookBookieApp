@@ -25,8 +25,7 @@ struct TextFieldView: View {
         VStack {
             Text(header)
                 .padding(.leading, 36)
-                .font(.system(size: Values.minimumTextSize))
-                .bold()
+                .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize))
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity, alignment: .leading)
             

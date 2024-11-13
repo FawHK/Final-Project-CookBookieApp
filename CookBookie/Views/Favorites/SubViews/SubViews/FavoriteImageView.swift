@@ -14,6 +14,8 @@ struct FavoriteImageView: View {
     
     let image: String
     
+    
+    
     // MARK: - Body
     
     var body: some View {

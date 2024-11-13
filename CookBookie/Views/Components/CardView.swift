@@ -58,10 +58,9 @@ struct CardView: View {
             .overlay {
                 Text(text).lineLimit(2).truncationMode(.tail)
                     .padding(.leading)
-                    .padding(.bottom, 10)
-                    .font(.caption)
+                    .padding(.bottom, Values.minorPadding - 6)
+                    .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 2))
                     .foregroundStyle(.white)
-                    .bold()
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }

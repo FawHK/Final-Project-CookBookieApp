@@ -37,7 +37,7 @@ struct FavoritesView: View {
                                     FavoriteView(recipe: recipe.recipe, selectedRecipe: $recipe, isDeleting: $isDeleteing)
                                 }
                             }
-                            .padding(16)
+                            .padding(Values.minorPadding)
                         }
                     } else {
                         PlaceholderView(icon: "heart.slash", title: "No Favorites", foregroundStyle: .gray.opacity(0.3))
@@ -60,8 +60,7 @@ struct FavoritesView: View {
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     Text(Tab.favorites.title)
-                        .font(.system(size: 28))
-                        .bold()
+                        .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize + 4))
                         .foregroundStyle(.white)
                 }
                 ToolbarItem(placement: .confirmationAction) {

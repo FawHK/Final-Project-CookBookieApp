@@ -44,30 +44,26 @@ struct RecipeDetailsView: View {
                                         CircleButton(icon: favoritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart", action: favoriseRecipe)
                                     }
                                 }
-                                    .padding(.trailing, 10)
-                                    .padding(.top, 10),
+                                    .padding(.trailing, Values.minorPadding - 6)
+                                    .padding(.top, Values.minorPadding - 6),
                                 alignment: .topTrailing
                             )
                         
                         Text(recipe.title)
-                            .font(.title2)
-                            .bold()
+                            .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize + 4))
                             .foregroundStyle(.white)
                             .padding(.horizontal, Values.minorPadding)
-                            .padding(.top, 20)
+                            .padding(.top, Values.minorPadding + 4)
                             .multilineTextAlignment(.center)
                         
                         HStack {
                             Text("Meal Type: ")
-                                .font(.title3)
-                                .bold()
+                                .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
                                 .foregroundStyle(.white)
                             
-                            VStack {
                                 Text(recipe.mealType)
-                                    .font(.title3)
+                                    .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 6))
                                     .foregroundStyle(.white)
-                            }
                         }
                         .padding()
                         .padding(.top)
@@ -75,8 +71,7 @@ struct RecipeDetailsView: View {
                         
                         VStack {
                             Text("Ingredients: ")
-                                .font(.title3)
-                                .bold()
+                                .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
                                 .foregroundStyle(.white)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             
@@ -84,7 +79,7 @@ struct RecipeDetailsView: View {
                                 let uniqueIngredients = Dictionary(grouping: ingredients, by: { $0.id }).compactMap { $0.value.first }
                                 ForEach(Array(uniqueIngredients.enumerated()).sorted(by: { $0.element.name ?? "" < $1.element.name ?? "" }), id: \.offset) { _, ingredient in
                                     Text("• \(ingredient.name?.capitalized ?? "")")
-                                        .font(.callout)
+                                        .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize))
                                         .foregroundStyle(.white)
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                 }
@@ -97,8 +92,7 @@ struct RecipeDetailsView: View {
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     Text("Details")
-                        .font(.system(size: 28))
-                        .bold()
+                        .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize + 4))
                         .foregroundStyle(.white)
                 }
             }

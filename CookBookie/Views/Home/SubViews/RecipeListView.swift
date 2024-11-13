@@ -33,7 +33,7 @@ struct RecipeListView: View {
                                 Text("More Details")
                                     .font(.caption)
                                     .foregroundStyle(.primaryOrange)
-                                    .padding(.horizontal, 28)
+                                    .padding(.horizontal, Values.middlePadding + 4)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                 
                                 NavigationLink(destination: RecipeDetailsView(recipe: recipe)) {
@@ -47,8 +47,7 @@ struct RecipeListView: View {
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     Text("Recipes")
-                        .font(.system(size: 28))
-                        .bold()
+                        .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize + 4))
                         .foregroundStyle(.white)
                 }
             }

@@ -32,14 +32,14 @@ struct LoginView: View {
                 VStack {
                     GeometryReader { _ in
                         VStack {
-                            TextFieldView(header: "Email", title: "Email", input: $email)
+                            TextFieldView(header: "Email", title: "", input: $email)
                             
-                            SecureFieldView(header: "Password", title: "Password", input: $password)
+                            SecureFieldView(header: "Password", title: "", input: $password)
                             
                             if let errorMessage = userViewModel.errorMessage {
                                 Text(errorMessage)
-                                    .padding(.leading, 32)
-                                    .font(.system(size: Values.minimumTextSize))
+                                    .padding(.leading, Values.minorPadding * 2)
+                                    .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 2))
                                     .foregroundStyle(.red)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                             }
@@ -54,14 +54,12 @@ struct LoginView: View {
                     
                     HStack {
                         Text("Don't have an account ? ")
-                            .font(.subheadline)
-                            .bold()
+                            .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 2))
                             .foregroundStyle(.white)
                         
                         NavigationLink(destination: RegisterView()) {
                             Text("Sign Up")
-                                .font(.subheadline)
-                                .bold()
+                                .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 2))
                                 .foregroundStyle(.primaryOrange)
                         }
                     }
@@ -71,8 +69,7 @@ struct LoginView: View {
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     Text("LOG IN")
-                        .font(.system(size: 28))
-                        .bold()
+                        .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize + 4))
                         .foregroundStyle(.white)
                 }
             }

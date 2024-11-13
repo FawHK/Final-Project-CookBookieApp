@@ -23,7 +23,7 @@ struct PrimaryButton: View {
     var body: some View {
         Button(action: action ) {
             Text(title)
-                .bold()
+                .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 4))
                 .padding()
                 .foregroundStyle(foregroundColor)
                 .frame(maxWidth: 360, alignment: .center)

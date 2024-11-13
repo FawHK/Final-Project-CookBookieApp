@@ -10,20 +10,16 @@ import SwiftUI
 struct NavigationTitleView: View {
     
     let title: String
-    
+
     var body: some View {
         NavigationStack {
-            VStack {
-            }
-//            .navigationTitle(
-//                Text(title)
-//                    .font(.system(size: Values.minimumTextSize))
-//                    .frame(maxWidth: .infinity, alignment: .center)
-//            )
+
+            
+            
         }
     }
 }
 
-#Preview {
+ #Preview {
     NavigationTitleView(title: "")
-}
+ }

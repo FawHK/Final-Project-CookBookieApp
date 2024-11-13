@@ -30,9 +30,9 @@ struct ProfileEditView: View {
                     .ignoresSafeArea()
                 
                 VStack {
-                    TextFieldView(header: "Name", title: "Name", input: $name)
+                    TextFieldView(header: "Name", title: "", input: $name)
                     
-                    TextFieldView(header: "User Name", title: "Username", input: $userName)
+                    TextFieldView(header: "User Name", title: "", input: $userName)
                     
                     Spacer()
                     
@@ -48,14 +48,17 @@ struct ProfileEditView: View {
                                 .tint(.red)
                         }
                     }
+                    ToolbarItem(placement: .principal) {
+                        Text("Edit Profile")
+                            .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
+                            .foregroundStyle(.white)
+                    }
                 }
                 .onAppear {
                     name = userViewModel.user?.name ?? ""
                     userName = userViewModel.user?.userName ?? ""
                 }
             }
-            .navigationTitle("Edit Profile")
-            .navigationBarTitleDisplayMode(.inline)
         }
     }
     

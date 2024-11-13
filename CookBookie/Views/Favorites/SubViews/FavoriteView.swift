@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import SDWebImageSwiftUI
 
 struct FavoriteView: View {
     
@@ -29,8 +28,7 @@ struct FavoriteView: View {
             HStack {
                 Text(shortenTitle(recipe.title, length: 20))
                     .padding()
-                    .font(.system(size: Values.minimumTextSize))
-                    .bold()
+                    .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize))
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .frame(height: 80)

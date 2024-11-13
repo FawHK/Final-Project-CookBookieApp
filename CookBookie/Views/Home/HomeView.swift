@@ -27,9 +27,8 @@ struct HomeView: View {
                     .ignoresSafeArea()
                 VStack {
                     Text("Hello, \(userViewModel.user?.userName ?? "")")
-                        .font(.system(size: Values.mediumTextSize))
+                        .font(.custom(CustomFont.clashMedium, size: Values.mediumTextSize))
                         .foregroundStyle(.white)
-                        .bold()
                         .padding(.bottom, 50)
                     
                     NavigationLink {
@@ -44,7 +43,7 @@ struct HomeView: View {
                 ToolbarItem(placement: .principal) {
                     VStack {
                         Text("Cook Bookie")
-                            .font(.system(size: 18))
+                            .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize - 4))
                             .fontWeight(.heavy)
                             .foregroundStyle(LinearGradient(gradient: gradient, startPoint: .top, endPoint: .bottom))
                     }

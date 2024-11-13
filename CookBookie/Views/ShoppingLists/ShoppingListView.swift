@@ -33,8 +33,7 @@ struct ShoppingListView: View {
                         
                         NavigationLink(destination: RegisterView()) {
                             Text("Sign Up")
-                                .font(.largeTitle)
-                                .bold()
+                                .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize + 10))
                                 .underline()
                                 .foregroundStyle(.primaryOrange)
                                 .padding(.bottom, 80)
@@ -49,7 +48,7 @@ struct ShoppingListView: View {
                                                 .padding(.leading)
                                             
                                             Text(list.title ?? "No Title")
-                                                .font(.headline)
+                                                .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 2))
                                                 .foregroundStyle(.white)
                                                 .frame(maxWidth: .infinity, alignment: .leading)
                                                 .lineLimit(1)
@@ -92,8 +91,7 @@ struct ShoppingListView: View {
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     Text(Tab.shoppingLists.title)
-                        .font(.system(size: 28))
-                        .bold()
+                        .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize + 4))
                         .foregroundStyle(.white)
                 }
                 ToolbarItem(placement: .confirmationAction) {
