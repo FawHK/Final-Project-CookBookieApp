@@ -30,9 +30,9 @@ struct ProfileEditView: View {
                     .ignoresSafeArea()
                 
                 VStack {
-                    TextFieldView(header: "Name", title: "", input: $name)
+                    TextFieldView(header: "Name", title: "", showMagnifier: false, magnifierAction: {}, input: $name)
                     
-                    TextFieldView(header: "User Name", title: "", input: $userName)
+                    TextFieldView(header: "User Name", title: "", showMagnifier: false, magnifierAction: {}, input: $userName)
                     
                     Spacer()
                     

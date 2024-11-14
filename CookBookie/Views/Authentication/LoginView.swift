@@ -32,7 +32,7 @@ struct LoginView: View {
                 VStack {
                     GeometryReader { _ in
                         VStack {
-                            TextFieldView(header: "Email", title: "", input: $email)
+                            TextFieldView(header: "Email", title: "", showMagnifier: false, magnifierAction: {}, input: $email)
                             
                             SecureFieldView(header: "Password", title: "", input: $password)
                             

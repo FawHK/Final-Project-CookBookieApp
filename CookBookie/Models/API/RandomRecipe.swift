@@ -9,6 +9,11 @@ import Foundation
 
 struct RecipeResponse: Codable {
     let recipes: [Recipe]
+    
+}
+
+struct SearchRecipeResponse: Codable {
+    let results: [Recipe]
 }
 
 

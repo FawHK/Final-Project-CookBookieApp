@@ -12,7 +12,7 @@ struct HomeView: View {
     // MARK: - Properties
     
     
-    @EnvironmentObject private var randomRecipeViewModel: RandomRecipeViewModel
+    @EnvironmentObject private var randomRecipeViewModel: RecipeViewModel
     @EnvironmentObject private var userViewModel: UserViewModel
     @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
     
@@ -56,7 +56,7 @@ struct HomeView: View {
 
 #Preview {
     HomeView()
-        .environmentObject(RandomRecipeViewModel())
+        .environmentObject(RecipeViewModel())
         .environmentObject(UserViewModel())
         .environmentObject(FavoritesViewModel())
 }

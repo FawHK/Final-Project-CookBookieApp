@@ -13,6 +13,8 @@ struct TextFieldView: View {
     
     let header: String
     let title: String
+    let showMagnifier: Bool
+    let magnifierAction: (() -> Void)?
     
     @FocusState private var isEditing: Bool
     
@@ -35,6 +37,7 @@ struct TextFieldView: View {
                     .foregroundStyle(.white)
                     .frame(height: 50)
                 
+            
                 if !input.isEmpty {
                     Button {
                         input = ""
@@ -43,6 +46,16 @@ struct TextFieldView: View {
                             .resizable()
                             .frame(width: 16, height: 16)
                             .foregroundStyle(.white)
+                            .padding(.trailing)
+                    }
+                }
+                
+                if showMagnifier {
+                    Button {
+                        magnifierAction?()
+                    } label: {
+                        Image(systemName: "magnifyingglass")
+                            .foregroundStyle(.primaryOrange)
                             .padding(.trailing)
                     }
                 }
@@ -58,5 +71,5 @@ struct TextFieldView: View {
 }
 
 #Preview {
-    TextFieldView(header: "", title: "", input: .constant(""))
+    TextFieldView(header: "", title: "", showMagnifier: true, magnifierAction: {}, input: .constant(""))
 }

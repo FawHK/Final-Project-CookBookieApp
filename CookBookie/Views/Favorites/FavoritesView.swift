@@ -94,4 +94,6 @@ struct FavoritesView: View {
 #Preview {
     FavoritesView()
         .environmentObject(FavoritesViewModel())
+        .environmentObject(ShoppingListViewModel())
+        .environmentObject(UserViewModel())
 }

@@ -11,7 +11,7 @@ struct RecipeListView: View {
     
     // MARK: - Properties
     
-    @EnvironmentObject private var randomRecipeViewModel: RandomRecipeViewModel
+    @EnvironmentObject private var randomRecipeViewModel: RecipeViewModel
     @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
     
     //    @State private var randomRecipes: [Recipe] = []
@@ -27,8 +27,11 @@ struct RecipeListView: View {
                     .ignoresSafeArea()
                 
                 VStack {
+                    TextFieldView(header: "Search", title: "Recipe, Meal Type, Cuisines ....", showMagnifier: true, magnifierAction: fetch, input: $randomRecipeViewModel.searchInput)
+                        .padding(.bottom, 30)
+                    
                     ScrollView(showsIndicators: false) {
-                        ForEach(randomRecipeViewModel.randomRecipes) { recipe in
+                        ForEach(randomRecipeViewModel.recipes) { recipe in
                             VStack {
                                 Text("More Details")
                                     .font(.caption)
@@ -42,6 +45,9 @@ struct RecipeListView: View {
                             }
                         }
                     }
+                }
+                .refreshable {
+                    fetch()
                 }
             }
             .toolbar {
@@ -60,6 +66,9 @@ struct RecipeListView: View {
     
     // MARK: - Functions
     
+    private func fetch() {
+        randomRecipeViewModel.fetchRecipe()
+    }
     //    func fetchRecipesFromJSON() {
     //        guard let path = Bundle.main.path(forResource: "RecipeJSON", ofType: "json") else {
     //            print("File doesn't exist")
@@ -79,7 +88,8 @@ struct RecipeListView: View {
 
 #Preview {
     RecipeListView()
-        .environmentObject(RandomRecipeViewModel())
+        .environmentObject(RecipeViewModel())
         .environmentObject(FavoritesViewModel())
-    
+        .environmentObject(UserViewModel())
+        .environmentObject(ShoppingListViewModel())
 }

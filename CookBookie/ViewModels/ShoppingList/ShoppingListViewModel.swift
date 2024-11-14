@@ -93,7 +93,6 @@ class ShoppingListViewModel: ObservableObject {
     }
     
     // MARK: - List Selection & Deleting
-    // TO WORK ON - IMPORTANT
     
     func toggleSelection(for list: FireList) {
         let listId = list.id ?? ""

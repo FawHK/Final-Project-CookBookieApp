@@ -33,11 +33,11 @@ struct RegisterView: View {
                 VStack {
                     GeometryReader { _ in
                         VStack {
-                            TextFieldView(header: "Name", title: "", input: $name)
+                            TextFieldView(header: "Name", title: "", showMagnifier: false, magnifierAction: {}, input: $name)
                             
-                            TextFieldView(header: "Email", title: "", input: $email)
+                            TextFieldView(header: "Email", title: "", showMagnifier: false, magnifierAction: {}, input: $email)
                             
-                            TextFieldView(header: "User Name", title: "", input: $userName)
+                            TextFieldView(header: "User Name", title: "", showMagnifier: false, magnifierAction: {}, input: $userName)
                             
                             SecureFieldView(header: "Password", title: "", input: $password)
                         }

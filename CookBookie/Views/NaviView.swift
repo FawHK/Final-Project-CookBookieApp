@@ -14,7 +14,7 @@ struct NaviView: View {
     @EnvironmentObject private var userViewModel: UserViewModel
     
     @StateObject private var favoritesViewModel = FavoritesViewModel()
-    @StateObject private var randomRecipeViewModel = RandomRecipeViewModel()
+    @StateObject private var randomRecipeViewModel = RecipeViewModel()
     @StateObject private var shoppingListViewModel = ShoppingListViewModel()
     
     @State private var selectedTab: Int = 0
@@ -97,5 +97,5 @@ struct NaviView: View {
     NaviView()
         .environmentObject(UserViewModel())
         .environmentObject(FavoritesViewModel())
-        .environmentObject(RandomRecipeViewModel())
+        .environmentObject(RecipeViewModel())
 }
