@@ -68,8 +68,17 @@ struct ShoppingListView: View {
                                         .background(.secondaryBackground)
                                         .clipShape(RoundedRectangle(cornerRadius: Values.cornerRadius))
                                         .padding(.horizontal)
+                                        .onLongPressGesture(minimumDuration: 1.5) {
+                                            withAnimation(.spring) {
+                                                isDeleting.toggle()
+                                            }
+                                        }
                                     }
                                 }
+                            }
+                            .padding(.top)
+                            .safeAreaInset(edge: .bottom, spacing: 10) {
+                                Color.clear.frame(height: 50)
                             }
                         } else {
                             PlaceholderView(icon: "list.bullet.rectangle.portrait", title: "No Lists", foregroundStyle: .gray)
@@ -78,13 +87,13 @@ struct ShoppingListView: View {
                     if isDeleting {
                         HStack {
                             PrimaryButton(title: "Cancel", backgroundColor: .primaryOrange, action: cancelDelete)
-                                .padding(.bottom, 80)
+                            
                             PrimaryButton(title: "Delete", backgroundColor: .customRed) {
                                 showAlert.toggle()
                             }
-                            .padding(.bottom, 80)
                         }
                         .padding(.horizontal)
+                        .padding(.bottom, 80)
                     }
                 }
             }
@@ -105,8 +114,10 @@ struct ShoppingListView: View {
             } message: {
                 Text("Do you really want delete the selected recipe/s? Your recipe/s will be permanently deleted!")
             }
+            .navigationBarTitleDisplayMode(.inline)
         }
         .tint(.primaryOrange)
+        
     }
     
     // MARK: - Functions

@@ -109,7 +109,7 @@ struct RecipeDetailsView: View {
                 isTabBarHidden?.wrappedValue = false
             }
         }
-        
+        .navigationBarTitleDisplayMode(.inline)
         //        .task {
         //            fetchRecipesFromJSON()
         //        }

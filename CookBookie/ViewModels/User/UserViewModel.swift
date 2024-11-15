@@ -119,7 +119,6 @@ class UserViewModel: ObservableObject {
                 self.handleError(authError)
             }
         }
-        //        self.user = nil
         self.logout()
         print("User successfully deleted")
     }

@@ -39,6 +39,9 @@ struct FavoritesView: View {
                             }
                             .padding(Values.minorPadding)
                         }
+                        .safeAreaInset(edge: .bottom, spacing: 10) {
+                            Color.clear.frame(height: 50)
+                        }
                     } else {
                         PlaceholderView(icon: "heart.slash", title: "No Favorites", foregroundStyle: .gray.opacity(0.3))
                     }
@@ -52,8 +55,8 @@ struct FavoritesView: View {
                             }
                             .padding(.bottom, 80)
                         }
-                        .padding(.horizontal)
                         
+                        .padding(.horizontal)
                     }
                 }
             }
@@ -75,8 +78,10 @@ struct FavoritesView: View {
             } message: {
                 Text("Do you really want delete the selected recipe/s? Your recipe/s will be permanently deleted!")
             }
+            .navigationBarTitleDisplayMode(.inline)
         }
         .tint(.primaryOrange)
+        
     }
     
     // MARK: - Functions

@@ -53,6 +53,9 @@
 		F5643DC62CE5F6C200575706 /* Fonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5643DC52CE5F6C200575706 /* Fonts.swift */; };
 		F5643DC82CE62BC700575706 /* SearchRecipeRepo.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5643DC72CE62BC700575706 /* SearchRecipeRepo.swift */; };
 		F569FD942CE550ED0074A1C5 /* ClashGrotesk-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F569FD932CE550ED0074A1C5 /* ClashGrotesk-Variable.ttf */; };
+		F57191A72CE750B900318C7B /* SearchFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57191A62CE750B900318C7B /* SearchFilter.swift */; };
+		F57191A92CE7638200318C7B /* FilterPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57191A82CE7638200318C7B /* FilterPickerView.swift */; };
+		F57191B02CE7D7D600318C7B /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57191AF2CE7D7D600318C7B /* WelcomeView.swift */; };
 		F59F11652CDD4B2C00B544F3 /* FavoriteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59F11642CDD4B2C00B544F3 /* FavoriteView.swift */; };
 		F59F116F2CDE39BA00B544F3 /* PlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59F116E2CDE39BA00B544F3 /* PlaceholderView.swift */; };
 		F59F11712CDE401400B544F3 /* NavigationTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59F11702CDE401400B544F3 /* NavigationTitleView.swift */; };
@@ -109,6 +112,9 @@
 		F5643DC52CE5F6C200575706 /* Fonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fonts.swift; sourceTree = "<group>"; };
 		F5643DC72CE62BC700575706 /* SearchRecipeRepo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchRecipeRepo.swift; sourceTree = "<group>"; };
 		F569FD932CE550ED0074A1C5 /* ClashGrotesk-Variable.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ClashGrotesk-Variable.ttf"; sourceTree = "<group>"; };
+		F57191A62CE750B900318C7B /* SearchFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchFilter.swift; sourceTree = "<group>"; };
+		F57191A82CE7638200318C7B /* FilterPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterPickerView.swift; sourceTree = "<group>"; };
+		F57191AF2CE7D7D600318C7B /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
 		F59F11642CDD4B2C00B544F3 /* FavoriteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteView.swift; sourceTree = "<group>"; };
 		F59F116E2CDE39BA00B544F3 /* PlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderView.swift; sourceTree = "<group>"; };
 		F59F11702CDE401400B544F3 /* NavigationTitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationTitleView.swift; sourceTree = "<group>"; };
@@ -187,6 +193,7 @@
 			children = (
 				F55F34DE2CD58E4D00A9FC68 /* NaviView.swift */,
 				F53285FF2CC260AD00A36113 /* NavigatorView.swift */,
+				F57191AE2CE7D79900318C7B /* WelcomeView */,
 				F53286282CC27F1C00A36113 /* Authentication */,
 				F532862F2CC2997800A36113 /* Home */,
 				F55F34C52CD40F2100A9FC68 /* Recipe */,
@@ -344,6 +351,7 @@
 				F532862D2CC2967500A36113 /* Tab.swift */,
 				F55F34B72CD25CA900A9FC68 /* HTTPError.swift */,
 				F5CED7B72CE292DE0007202F /* Settings.swift */,
+				F57191A62CE750B900318C7B /* SearchFilter.swift */,
 			);
 			path = Enums;
 			sourceTree = "<group>";
@@ -396,7 +404,7 @@
 			isa = PBXGroup;
 			children = (
 				F55F34C62CD40F8E00A9FC68 /* RecipeListView.swift */,
-				F5CED7CE2CE3AA8B0007202F /* SubView */,
+				F5CED7CE2CE3AA8B0007202F /* SubViews */,
 			);
 			path = Recipe;
 			sourceTree = "<group>";
@@ -417,6 +425,14 @@
 			path = SubViews;
 			sourceTree = "<group>";
 		};
+		F57191AE2CE7D79900318C7B /* WelcomeView */ = {
+			isa = PBXGroup;
+			children = (
+				F57191AF2CE7D7D600318C7B /* WelcomeView.swift */,
+			);
+			path = WelcomeView;
+			sourceTree = "<group>";
+		};
 		F59F11632CDD4B1000B544F3 /* SubViews */ = {
 			isa = PBXGroup;
 			children = (
@@ -435,13 +451,14 @@
 			path = ShoppingList;
 			sourceTree = "<group>";
 		};
-		F5CED7CE2CE3AA8B0007202F /* SubView */ = {
+		F5CED7CE2CE3AA8B0007202F /* SubViews */ = {
 			isa = PBXGroup;
 			children = (
 				F559A8A12CD7CECE0077205B /* RecipeDetailsView.swift */,
 				F5CED7CF2CE3AAAD0007202F /* ListSheetView.swift */,
+				F57191A82CE7638200318C7B /* FilterPickerView.swift */,
 			);
-			path = SubView;
+			path = SubViews;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -557,6 +574,7 @@
 				F5CED7BA2CE38AB20007202F /* FireList.swift in Sources */,
 				F559A8BC2CD91E4D0077205B /* ImageView.swift in Sources */,
 				F53286382CC29A0700A36113 /* ShoppingListView.swift in Sources */,
+				F57191A92CE7638200318C7B /* FilterPickerView.swift in Sources */,
 				F55F34E12CD58EF200A9FC68 /* TabBarView.swift in Sources */,
 				F559A8B62CD907D80077205B /* CircleButton.swift in Sources */,
 				F55F34C02CD27BCD00A9FC68 /* RecipeViewModel.swift in Sources */,
@@ -572,6 +590,7 @@
 				F5CED7CB2CE38E980007202F /* ShoppingListViewModel.swift in Sources */,
 				F59F11732CDE6E5800B544F3 /* MenuView.swift in Sources */,
 				F53286172CC27A1A00A36113 /* APIKeys.swift in Sources */,
+				F57191B02CE7D7D600318C7B /* WelcomeView.swift in Sources */,
 				F55F34BC2CD2648F00A9FC68 /* RandomRecipe.swift in Sources */,
 				F53286312CC2999D00A36113 /* HomeView.swift in Sources */,
 				F55F34D12CD5261900A9FC68 /* ProfileEditView.swift in Sources */,
@@ -593,6 +612,7 @@
 				F55F34C22CD38F5E00A9FC68 /* FireRecipe.swift in Sources */,
 				F53286232CC27DC400A36113 /* UserViewModel.swift in Sources */,
 				F559A8A22CD7CECE0077205B /* RecipeDetailsView.swift in Sources */,
+				F57191A72CE750B900318C7B /* SearchFilter.swift in Sources */,
 				F559A8B82CD908680077205B /* Values.swift in Sources */,
 				F532863A2CC29A1D00A36113 /* AccountView.swift in Sources */,
 				F55F34B82CD25CA900A9FC68 /* HTTPError.swift in Sources */,

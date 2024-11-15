@@ -75,6 +75,7 @@ struct LoginView: View {
             }
             
         }
+        .navigationBarTitleDisplayMode(.inline)
         .tint(.primaryOrange)
         .statusBarHidden()
         .environmentObject(userViewModel)

@@ -9,8 +9,8 @@ import Foundation
 
 
 class SearchRecipeRepo {
-    func getSearchedRecipe(query: String) async throws -> SearchRecipeResponse {
-        let urlString = "https://api.spoonacular.com/recipes/complexSearch?query=\(query)&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=5&apiKey=\(apiKey)"
+    func getSearchedRecipe(query: String, filter: SearchFilter) async throws -> SearchRecipeResponse {
+        let urlString = filter.url.replacingOccurrences(of: "{query}", with: query)
         
         guard let url = URL(string: urlString) else {
             throw HTTPError.invalidURL

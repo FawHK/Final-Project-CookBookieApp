@@ -41,14 +41,13 @@ struct HomeView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    VStack {
-                        Text("Cook Bookie")
-                            .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize - 4))
-                            .fontWeight(.heavy)
-                            .foregroundStyle(LinearGradient(gradient: gradient, startPoint: .top, endPoint: .bottom))
-                    }
+                    Text("Cook Bookie")
+                        .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize))
+                        .fontWeight(.heavy)
+                        .foregroundStyle(LinearGradient(gradient: gradient, startPoint: .top, endPoint: .bottom))
                 }
             }
+            .navigationBarTitleDisplayMode(.inline)
         }
         .tint(.primaryOrange)
     }

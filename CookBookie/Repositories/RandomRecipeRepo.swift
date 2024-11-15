@@ -44,7 +44,7 @@ struct MockRandomRecipeRepo: RandomRecipeRepoProtocol {
     
     // Function to create a mock Recipe
     private func makeMockRecipe() -> Recipe {
-        return Recipe(
+        Recipe(
             vegetarian: true,
             vegan: false,
             glutenFree: true,
@@ -79,7 +79,7 @@ struct MockRandomRecipeRepo: RandomRecipeRepoProtocol {
     
     // Helper function for a mock ingredient
     private func makeMockIngredient() -> ExtendedIngredient {
-        return ExtendedIngredient(
+        ExtendedIngredient(
             id: Int.random(in: 1...100),
             aisle: "Produce",
             image: "ingredient.png",
@@ -98,7 +98,7 @@ struct MockRandomRecipeRepo: RandomRecipeRepoProtocol {
     
     // Helper function for mock nutrition data
     private func makeMockNutrition() -> Nutrition {
-        return Nutrition(
+        Nutrition(
             ingredients: [makeMockNutritionIngredient()],
             caloricBreakdown: CaloricBreakdown(percentProtein: 20, percentFat: 30, percentCarbs: 50),
             weightPerServing: WeightPerServing(amount: 200, unit: "g")
@@ -107,12 +107,12 @@ struct MockRandomRecipeRepo: RandomRecipeRepoProtocol {
     
     // Helper function for a mock nutrition ingredient
     private func makeMockNutritionIngredient() -> NutritionIngredient {
-        return NutritionIngredient(id: Int.random(in: 1...100), name: "Protein", amount: 10.0, unit: "g")
+        NutritionIngredient(id: Int.random(in: 1...100), name: "Protein", amount: 10.0, unit: "g")
     }
     
     // Helper function for a mock analyzed instruction
     private func makeMockAnalyzedInstruction() -> AnalyzedInstruction {
-        return AnalyzedInstruction(
+        AnalyzedInstruction(
             name: "Main Steps",
             steps: [
                 Step(number: 1, step: "Dice the tomatoes.", ingredients: [StepIngredient(id: 1, name: "Tomato", image: "tomato.png")], equipment: nil),

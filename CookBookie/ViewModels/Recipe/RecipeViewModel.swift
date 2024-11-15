@@ -17,7 +17,8 @@ class RecipeViewModel: ObservableObject {
     private let searchRecipeRepo: SearchRecipeRepo
     
     @Published var recipes: [Recipe] = []
-    @Published var searchInput: String = "" 
+    @Published var searchInput: String = ""
+    @Published var filter: SearchFilter = .all
     
     
     // MARK: - init
@@ -26,13 +27,13 @@ class RecipeViewModel: ObservableObject {
          searchRepo: SearchRecipeRepo = SearchRecipeRepo()) {
         self.randomRecipeRepo = randomRepo
         self.searchRecipeRepo = searchRepo
-        fetchRecipe()
+        fetchRecipes()
     }
     
     
     // MARK: - Functions
     
-    func fetchRecipe() {
+    func fetchRecipes() {
         recipes.removeAll()
         Task {
             do {
@@ -42,11 +43,11 @@ class RecipeViewModel: ObservableObject {
                     randomResponse = try await randomRecipeRepo.getRandomRecipe()
                     recipes.append(contentsOf: randomResponse.recipes)
                 } else {
-                    searchResponse = try await searchRecipeRepo.getSearchedRecipe(query: searchInput)
+                    searchResponse = try await searchRecipeRepo.getSearchedRecipe(query: searchInput, filter: filter)
                     recipes.append(contentsOf: searchResponse.results)
                 }
             } catch {
-                print("Error fetching recipes:", error)
+                print(HTTPError.fetchFailed.message)
             }
         }
     }

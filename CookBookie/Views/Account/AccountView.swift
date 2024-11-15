@@ -85,6 +85,7 @@ struct AccountView: View {
             } message: {
                 Text("Are you sure you want to delete your Account, all data will be lost ?")
             }
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
     

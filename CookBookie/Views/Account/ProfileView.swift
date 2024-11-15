@@ -20,7 +20,6 @@ struct ProfileView: View {
     // MARK: - Body
     
     var body: some View {
-        
         HStack {
             VStack(alignment: .leading, spacing: 20 ) {
                 Text(userViewModel.user?.userName ?? "No Name")
@@ -49,7 +48,6 @@ struct ProfileView: View {
             ProfileEditView(showSheet: $showSheet)
                 .presentationDetents([.medium, .large])
         }
-        .environmentObject(userViewModel)
     }
 }
 

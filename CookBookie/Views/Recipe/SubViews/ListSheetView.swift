@@ -65,7 +65,7 @@ struct ListSheetView: View {
                                 .tint(.red)
                         }
                     }
-                    ToolbarItem(placement: .principal) { // Center in the navigation bar
+                    ToolbarItem(placement: .principal) {
                         Text("Recipe List")
                             .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
                             .foregroundStyle(.white)
@@ -75,6 +75,7 @@ struct ListSheetView: View {
                     input = recipe.title
                 }
             }
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
     

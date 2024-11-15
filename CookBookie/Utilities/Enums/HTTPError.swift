@@ -8,5 +8,12 @@
 import Foundation
 
 enum HTTPError: Error {
-    case invalidURL
+    case invalidURL, fetchFailed
+    
+    var message: String {
+        switch self {
+        case .invalidURL: "Invalid URL"
+        case .fetchFailed: "Loading Failed, Please try again later"
+        }
+    }
 }

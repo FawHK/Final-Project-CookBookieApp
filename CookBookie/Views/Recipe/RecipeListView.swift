@@ -11,12 +11,14 @@ struct RecipeListView: View {
     
     // MARK: - Properties
     
-    @EnvironmentObject private var randomRecipeViewModel: RecipeViewModel
+    @EnvironmentObject private var recipeViewModel: RecipeViewModel
     @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
     
     //    @State private var randomRecipes: [Recipe] = []
     
     @State private var showNavigationBar: Bool = true
+    
+    
     
     // MARK: - Body
     
@@ -27,21 +29,25 @@ struct RecipeListView: View {
                     .ignoresSafeArea()
                 
                 VStack {
-                    TextFieldView(header: "Search", title: "Recipe, Meal Type, Cuisines ....", showMagnifier: true, magnifierAction: fetch, input: $randomRecipeViewModel.searchInput)
-                        .padding(.bottom, 30)
+                    TextFieldView(header: "", title: "Recipe, Meal Type, Cuisines ....", showMagnifier: true, magnifierAction: fetch, input: $recipeViewModel.searchInput)
+                    
+                    FilterPickerView(selectedFilter: $recipeViewModel.filter)
                     
                     ScrollView(showsIndicators: false) {
-                        ForEach(randomRecipeViewModel.recipes) { recipe in
-                            VStack {
-                                Text("More Details")
-                                    .font(.caption)
-                                    .foregroundStyle(.primaryOrange)
-                                    .padding(.horizontal, Values.middlePadding + 4)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                
-                                NavigationLink(destination: RecipeDetailsView(recipe: recipe)) {
-                                    CardView(image: recipe.image ?? "", text: recipe.title)
-                                }
+                        ForEach(recipeViewModel.recipes) { recipe in
+                            NavigationLink(destination: RecipeDetailsView(recipe: recipe)) {
+                                CardView(image: recipe.image ?? "", text: recipe.title)
+                                    .overlay(
+                                        HStack {
+                                            CircleButton(icon: favoritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart") {
+                                                favoritesViewModel.addRecipeAsFav(recipe)
+                                            }
+                                            
+                                        }
+                                            .padding(.trailing, Values.minorPadding - 6)
+                                            .padding(.top, Values.minorPadding - 6),
+                                        alignment: .topTrailing
+                                    )
                             }
                         }
                     }
@@ -57,6 +63,7 @@ struct RecipeListView: View {
                         .foregroundStyle(.white)
                 }
             }
+            .navigationBarTitleDisplayMode(.inline)
             //            .task {
             //                fetchRecipesFromJSON()
             //            }
@@ -67,8 +74,9 @@ struct RecipeListView: View {
     // MARK: - Functions
     
     private func fetch() {
-        randomRecipeViewModel.fetchRecipe()
+        recipeViewModel.fetchRecipes()
     }
+
     //    func fetchRecipesFromJSON() {
     //        guard let path = Bundle.main.path(forResource: "RecipeJSON", ofType: "json") else {
     //            print("File doesn't exist")

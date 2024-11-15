@@ -19,6 +19,7 @@ struct FavoriteView: View {
     @Binding var isDeleting: Bool
     
     
+    
     // MARK: - Body
     
     var body: some View {
@@ -47,6 +48,11 @@ struct FavoriteView: View {
             }
             .background(.secondaryBackground)
             .clipShape(RoundedRectangle(cornerRadius: Values.cornerRadius))
+            .onLongPressGesture(minimumDuration: 1.5) {
+                withAnimation(.spring) {
+                    isDeleting.toggle()
+                }
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

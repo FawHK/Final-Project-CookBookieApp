@@ -42,7 +42,6 @@ struct RegisterView: View {
                             SecureFieldView(header: "Password", title: "", input: $password)
                         }
                     }
-                    
                     Spacer()
                     
                     PrimaryButton(title: "Sign Up", backgroundColor: .primaryOrange, action: register)
@@ -57,6 +56,7 @@ struct RegisterView: View {
             }
         }
         .statusBarHidden()
+        .navigationBarTitleDisplayMode(.inline)
     }
     
     // MARK: - Functions
