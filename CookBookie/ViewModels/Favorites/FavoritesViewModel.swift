@@ -6,13 +6,20 @@
 //
 
 import Foundation
+import FirebaseFirestore
+
 
 class FavoritesViewModel: ObservableObject {
     
     // MARK: - Properties
     
+    static let shared = FavoritesViewModel()
+    
     @Published var favorites: [FireRecipe] = []
     @Published var selectedRecipes: [String: Bool] = [:]
+    @Published var errorMessage: String?
+    
+    private var listener: ListenerRegistration?
     
     
     
@@ -25,6 +32,12 @@ class FavoritesViewModel: ObservableObject {
     
     
     // MARK: - Functions
+    
+    func clearData() {
+        favorites.removeAll()
+        selectedRecipes.removeAll()
+        listener?.remove()
+    }
     
     func isRecipeFavrorised(_ recipe: Recipe) -> Bool {
         favorites.contains { $0.title == recipe.title }
@@ -54,6 +67,7 @@ class FavoritesViewModel: ObservableObject {
             favorites.append(newRecipe)
             
         } catch let error {
+            self.errorMessage = "Error saving Recipe, try again later"
             print("Error saving Recipe", error)
         }
     }
@@ -69,10 +83,10 @@ class FavoritesViewModel: ObservableObject {
         }
     }
     
-    private func fetchFavorites() {
+    /*private*/ func fetchFavorites() {
         guard let userId = FirebaseManager.shared.userId else { return }
-        
-        FirebaseManager.shared.database.collection("Recipes")
+
+        listener = FirebaseManager.shared.database.collection("Recipes")
             .whereField("userId", isEqualTo: userId)
             .order(by: "addedOn", descending: false)
             .addSnapshotListener { querySnapshot, error in

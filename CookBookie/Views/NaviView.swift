@@ -12,10 +12,9 @@ struct NaviView: View {
     // MARK: - Properties
     
     @EnvironmentObject private var userViewModel: UserViewModel
-    
-    @StateObject private var favoritesViewModel = FavoritesViewModel()
-    @StateObject private var randomRecipeViewModel = RecipeViewModel()
-    @StateObject private var shoppingListViewModel = ShoppingListViewModel()
+    @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
+    @EnvironmentObject private var randomRecipeViewModel: RecipeViewModel
+    @EnvironmentObject private var shoppingListViewModel: ShoppingListViewModel
     
     @State private var selectedTab: Int = 0
     @State private var isTabBarHidden: Bool = false
@@ -89,7 +88,16 @@ struct NaviView: View {
                 .animation(.smooth(duration: 0.2), value: isTabBarHidden)
             }
         }
-        .ignoresSafeArea(edges: .bottom)  
+        .ignoresSafeArea(edges: .bottom)
+        .onAppear {
+            if userViewModel.user != nil {
+                favoritesViewModel.fetchFavorites()
+                shoppingListViewModel.fetchLists()
+            } else {
+                favoritesViewModel.clearData()
+                shoppingListViewModel.clearData()
+            }
+        }
     }
 }
 
@@ -98,4 +106,5 @@ struct NaviView: View {
         .environmentObject(UserViewModel())
         .environmentObject(FavoritesViewModel())
         .environmentObject(RecipeViewModel())
+        .environmentObject(ShoppingListViewModel())
 }

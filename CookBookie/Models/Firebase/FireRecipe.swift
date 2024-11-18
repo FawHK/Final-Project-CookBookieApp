@@ -19,6 +19,8 @@ struct FireRecipe: Codable, Identifiable {
     let recipe: Recipe
     var addedOn: Date
     
+    
+    
     // MARK: - Init
     init(userId: String, recipe: Recipe) {
         self.userId = userId

@@ -6,13 +6,18 @@
 //
 
 import Foundation
+import FirebaseFirestore
 
 class ShoppingListViewModel: ObservableObject {
     
     // MARK: - Propeties
     
+    static let shared = ShoppingListViewModel()
+    
     @Published var lists: [FireList] = []
     @Published var selectedIngredients: [String: Bool] = [:]
+    
+    private var listener: ListenerRegistration?
     
     
     
@@ -24,6 +29,11 @@ class ShoppingListViewModel: ObservableObject {
     
     
     // MARK: - Functions
+    func clearData() {
+        lists.removeAll()
+        selectedIngredients.removeAll()
+        listener?.remove()
+    }
     
     func isListAdded(_ recipe: Recipe) -> Bool {
         lists.contains { $0.title == recipe.title }
@@ -69,10 +79,10 @@ class ShoppingListViewModel: ObservableObject {
         }
     }
     
-    private func fetchLists() {
+    /*private*/ func fetchLists() {
         guard let userId = FirebaseManager.shared.userId else { return }
-        
-        FirebaseManager.shared.database.collection("Lists")
+
+        listener =  FirebaseManager.shared.database.collection("Lists")
             .whereField("userId", isEqualTo: userId)
             .order(by: "addedOn", descending: false)
             .addSnapshotListener { querySnapshot, error in

@@ -13,7 +13,7 @@ enum HTTPError: Error {
     var message: String {
         switch self {
         case .invalidURL: "Invalid URL"
-        case .fetchFailed: "Loading Failed, Please try again later"
+        case .fetchFailed: "Loading Failed, please try again later"
         }
     }
 }

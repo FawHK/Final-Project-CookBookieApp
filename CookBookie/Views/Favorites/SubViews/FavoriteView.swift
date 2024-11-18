@@ -46,7 +46,7 @@ struct FavoriteView: View {
                         }
                 }
             }
-            .background(.secondaryBackground)
+            .background(.primaryOrange.opacity(0.7))
             .clipShape(RoundedRectangle(cornerRadius: Values.cornerRadius))
             .onLongPressGesture(minimumDuration: 1.5) {
                 withAnimation(.spring) {

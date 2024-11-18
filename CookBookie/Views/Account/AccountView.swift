@@ -18,6 +18,7 @@ struct AccountView: View {
     @State private var deleteAlert: Bool = false
     
     
+    
     // MARK: - Body
     
     var body: some View {
@@ -86,6 +87,7 @@ struct AccountView: View {
                 Text("Are you sure you want to delete your Account, all data will be lost ?")
             }
             .navigationBarTitleDisplayMode(.inline)
+            .navigationBarBackButtonHidden(true)
         }
     }
     
@@ -93,6 +95,7 @@ struct AccountView: View {
     
     private func logOut() {
         userViewModel.logout()
+        print("your are logged out")
     }
     
     private func deleteAccount() {

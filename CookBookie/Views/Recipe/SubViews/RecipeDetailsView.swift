@@ -100,6 +100,7 @@ struct RecipeDetailsView: View {
                 ListSheetView(recipe: recipe, showSheet: $showSheet)
                     .presentationDetents([.medium, .large])
             }
+            
         }
         .onAppear {
             isTabBarHidden?.wrappedValue = true

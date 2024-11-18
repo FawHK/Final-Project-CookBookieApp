@@ -18,6 +18,8 @@ struct HomeView: View {
     
     var gradient = Gradient(colors: [.customRed, .primaryOrange])
     
+    
+    
     // MARK: - Body
     
     var body: some View {
@@ -41,7 +43,7 @@ struct HomeView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Text("Cook Bookie")
+                    Text("CookBookie")
                         .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize))
                         .fontWeight(.heavy)
                         .foregroundStyle(LinearGradient(gradient: gradient, startPoint: .top, endPoint: .bottom))
@@ -50,6 +52,7 @@ struct HomeView: View {
             .navigationBarTitleDisplayMode(.inline)
         }
         .tint(.primaryOrange)
+        .navigationBarBackButtonHidden(true)
     }
 }
 

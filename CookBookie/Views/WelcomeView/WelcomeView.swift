@@ -11,52 +11,97 @@ struct WelcomeView: View {
     
     // MARK: - Properties
     
+    @EnvironmentObject private var userViewModel: UserViewModel
+    @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
+    @EnvironmentObject private var recipeViewModel: RecipeViewModel
+    @EnvironmentObject private var shoppingListViewModel: ShoppingListViewModel
+    
     @State private var beginAnimation: Bool = false
+    @State private var startNavigation: Bool = false
     
     let customGradient = LinearGradient(gradient: Gradient(colors: [.customRed, .primaryOrange]), startPoint: .bottom, endPoint: .top)
+    
+    
     
     // MARK: - Body
     
     var body: some View {
-        ZStack {
-            Color.primaryBackground
-                .ignoresSafeArea()
-            
-            Circle()
-                .fill(customGradient)
-                .frame(width: 256, height: 256)
-                .blur(radius: 60)
-                .position(x: beginAnimation ? 320 : 84, y: 100)
-                .opacity(0.7)
-                .animation(.easeInOut(duration: 1), value: beginAnimation)
-            
-            Circle()
-                .fill(customGradient)
-                .frame(width: 256, height: 256)
-                .blur(radius: 60)
-                .position(x: beginAnimation ? 80 : 320, y: 650)
-                .opacity(0.7)
-                .animation(.easeInOut(duration: 1), value: beginAnimation)
-            
-            VStack {
-                Text("WELCOME")
-                    .font(.largeTitle)
-                    .fontWeight(.bold)
-                    .foregroundColor(.white)
-                    .padding()
-                Spacer()
+        NavigationStack {
+            ZStack {
+                Color.primaryBackground
+                    .ignoresSafeArea()
+                
+                Circle()
+                    .fill(customGradient)
+                    .frame(width: 256, height: 256)
+                    .blur(radius: 60)
+                    .position(x: beginAnimation ? 320 : 84, y: 100)
+                    .opacity(0.7)
+                    .animation(.easeInOut(duration: 1), value: beginAnimation)
+                Circle()
+                
+                    .fill(customGradient)
+                    .frame(width: 256, height: 256)
+                    .blur(radius: 120)
+                    .opacity(0.7)
+                    .animation(.easeInOut(duration: 1), value: beginAnimation)
+                
+                VStack {
+                    Image("logo")
+                        .resizable()
+                        .frame(width: 180, height: 200)
+                        .animation(.bouncy(duration: 1.5, extraBounce: 0.5), value: beginAnimation)
+                    Text("CookBookie")
+                        .font(.custom(CustomFont.clashBold, size: beginAnimation ? 40 : 50))
+                        .foregroundStyle(.primaryOrange)
+                        .animation(.bouncy(duration: 1.5, extraBounce: 0.5), value: beginAnimation)
+                }
+                
+                Circle()
+                    .fill(customGradient)
+                    .frame(width: 256, height: 256)
+                    .blur(radius: 60)
+                    .position(x: beginAnimation ? 80 : 320, y: 650)
+                    .opacity(0.7)
+                    .animation(.easeInOut(duration: 1), value: beginAnimation)
+                
+                VStack {
+                    Text("WELCOME TO")
+                        .font(.custom(CustomFont.clashSemiBold, size: 40))
+                        .foregroundColor(.white)
+                        .padding()
+                    Spacer()
+                }
             }
-        }
-        .onAppear {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            .onAppear {
                 withAnimation {
-                    beginAnimation.toggle()
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                        beginAnimation.toggle()
+                    }
+                }
+                
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+                    withAnimation {
+                        startNavigation = true
+                    }
+                }
+            }
+            .navigationDestination(isPresented: $startNavigation) {
+                if userViewModel.userIsLoggedIn {
+                    NaviView()
+                } else {
+                    LoginView()
                 }
             }
         }
+        .tint(.primaryOrange)
     }
 }
 
 #Preview {
     WelcomeView()
+        .environmentObject(UserViewModel())
+        .environmentObject(FavoritesViewModel())
+        .environmentObject(ShoppingListViewModel())
+        .environmentObject(RecipeViewModel())
 }

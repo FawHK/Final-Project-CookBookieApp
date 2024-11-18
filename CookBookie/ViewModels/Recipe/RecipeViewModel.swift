@@ -21,6 +21,7 @@ class RecipeViewModel: ObservableObject {
     @Published var filter: SearchFilter = .all
     
     
+    
     // MARK: - init
     
     init(randomRepo: RandomRecipeRepo = RandomRecipeRepo(),

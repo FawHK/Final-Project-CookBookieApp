@@ -19,6 +19,7 @@ struct FavoritesView: View {
     @State private var showAlert: Bool = false
     
     
+    
     // MARK: - Body
     
     var body: some View {
@@ -49,11 +50,11 @@ struct FavoritesView: View {
                     if isDeleteing {
                         HStack {
                             PrimaryButton(title: "Cancel", backgroundColor: .primaryOrange, action: cancelDelete)
-                                .padding(.bottom, 80)
+                                .padding(.bottom, 110)
                             PrimaryButton(title: "Delete", backgroundColor: .customRed) {
                                 showAlert.toggle()
                             }
-                            .padding(.bottom, 80)
+                            .padding(.bottom, 110)
                         }
                         
                         .padding(.horizontal)
@@ -79,9 +80,9 @@ struct FavoritesView: View {
                 Text("Do you really want delete the selected recipe/s? Your recipe/s will be permanently deleted!")
             }
             .navigationBarTitleDisplayMode(.inline)
+            .navigationBarBackButtonHidden(true)
         }
         .tint(.primaryOrange)
-        
     }
     
     // MARK: - Functions

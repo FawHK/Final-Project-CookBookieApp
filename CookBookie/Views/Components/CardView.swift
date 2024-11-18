@@ -17,6 +17,8 @@ struct CardView: View {
     let image: String
     let text: String
     
+    
+    
     // MARK: - Body
     
     var body: some View {

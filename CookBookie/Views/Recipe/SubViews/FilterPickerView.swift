@@ -15,6 +15,8 @@ struct FilterPickerView: View {
     
     @Binding var selectedFilter: SearchFilter
     
+    
+    
     // MARK: - Body
     
     var body: some View {

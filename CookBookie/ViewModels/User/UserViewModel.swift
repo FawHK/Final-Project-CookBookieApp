@@ -78,7 +78,8 @@ class UserViewModel: ObservableObject {
             guard let authResult, let email = authResult.user.email else { return }
             print("User with email '\(email)' is logged in with id ‘\(authResult.user.uid)'")
             self.fetchUser(with: authResult.user.uid)
-            
+            FavoritesViewModel.shared.fetchFavorites()
+            ShoppingListViewModel.shared.fetchLists()
         }
     }
     
@@ -86,18 +87,22 @@ class UserViewModel: ObservableObject {
         do {
             try FirebaseManager.shared.auth.signOut()
             self.user = nil
+            print("USER LOGGED OUT")
+            FavoritesViewModel.shared.clearData()
+            ShoppingListViewModel.shared.clearData()
         } catch {
             self.handleError(error)
+            print(error)
         }
     }
     
     func editUserDetails(withId id: String, name: String, userName: String) {
         FirebaseManager.shared.database.collection("Users").document(id).updateData(["name": name, "userName": userName]) { error in
             if error != nil {
+                self.errorMessage = "Details update Failed, please try again later"
                 print("Details update Failed")
                 return
             }
-            
             print("Details updated")
         }
     }
@@ -120,7 +125,6 @@ class UserViewModel: ObservableObject {
             }
         }
         self.logout()
-        print("User successfully deleted")
     }
     
     private func createUser(withId id: String, email: String?, name: String?, userName: String?) {
@@ -137,7 +141,8 @@ class UserViewModel: ObservableObject {
     private func fetchUser(with userId: String) {
         FirebaseManager.shared.database.collection("Users").document(userId).addSnapshotListener { document, error in
             if let error {
-                print(error)
+                self.errorMessage = error.localizedDescription
+                print(error.localizedDescription)
                 return
             }
             
@@ -156,15 +161,13 @@ class UserViewModel: ObservableObject {
 
 // MARK: - Extension
 
-// Error Handling
-
 extension UserViewModel {
     
     private func handleError(_ error: Error) {
         
         switch error {
         case AuthErrorCode.emailAlreadyInUse:
-            errorMessage = "The email is already in use"
+            errorMessage = "Email already exist"
         case AuthErrorCode.weakPassword:
             errorMessage = "The Password is too weak/short"
         case AuthErrorCode.invalidEmail:

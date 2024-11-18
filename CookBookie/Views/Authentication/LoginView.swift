@@ -73,8 +73,8 @@ struct LoginView: View {
                         .foregroundStyle(.white)
                 }
             }
-            
         }
+        .navigationBarBackButtonHidden(true)
         .navigationBarTitleDisplayMode(.inline)
         .tint(.primaryOrange)
         .statusBarHidden()

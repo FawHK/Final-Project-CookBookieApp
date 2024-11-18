@@ -16,7 +16,9 @@ struct CookBookieApp: App {
     // MARK: - Properties
     
     @StateObject private var userViewModel = UserViewModel()
-    
+    @StateObject private var favoritesViewModel = FavoritesViewModel()
+    @StateObject private var recipeViewModel = RecipeViewModel()
+    @StateObject private var shoppingListViewModel = ShoppingListViewModel()
     
     
     // MARK: - init
@@ -33,14 +35,24 @@ struct CookBookieApp: App {
             ZStack {
                 Color.primaryBackground
                     .ignoresSafeArea()
-                if userViewModel.userIsLoggedIn {
-                    NaviView()
-                        .environmentObject(userViewModel)
-                } else {
-                    LoginView()
-                        .environmentObject(userViewModel)
-                }
+
+                WelcomeView()
+                    .environmentObject(userViewModel)
+                    .environmentObject(favoritesViewModel)
+                    .environmentObject(recipeViewModel)
+                    .environmentObject(shoppingListViewModel)
             }
         }
     }
 }
+
+//                if userViewModel.userIsLoggedIn {
+//                    NaviView()
+//                        .environmentObject(userViewModel)
+//                        .environmentObject(favoritesViewModel)
+//                        .environmentObject(recipeViewModel)
+//                        .environmentObject(shoppingListViewModel)
+//                } else {
+//                    LoginView()
+//                        .environmentObject(userViewModel)
+//                }

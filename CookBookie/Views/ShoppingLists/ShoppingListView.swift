@@ -69,7 +69,7 @@ struct ShoppingListView: View {
                                         .clipShape(RoundedRectangle(cornerRadius: Values.cornerRadius))
                                         .padding(.horizontal)
                                         .onLongPressGesture(minimumDuration: 1.5) {
-                                            withAnimation(.spring) {
+                                            withAnimation(.easeInOut) {
                                                 isDeleting.toggle()
                                             }
                                         }
@@ -93,7 +93,7 @@ struct ShoppingListView: View {
                             }
                         }
                         .padding(.horizontal)
-                        .padding(.bottom, 80)
+                        .padding(.bottom, 110)
                     }
                 }
             }
@@ -117,7 +117,7 @@ struct ShoppingListView: View {
             .navigationBarTitleDisplayMode(.inline)
         }
         .tint(.primaryOrange)
-        
+        .navigationBarBackButtonHidden(true)
     }
     
     // MARK: - Functions
