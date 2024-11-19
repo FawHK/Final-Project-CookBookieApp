@@ -12,6 +12,7 @@ struct RegisterView: View {
     // MARK: - Properties
     
     @EnvironmentObject private var userViewModel: UserViewModel
+//    @Environment(\.dismiss) private var dismiss
     
     @State private var email: String = ""
     @State private var password: String = ""
@@ -64,6 +65,7 @@ struct RegisterView: View {
     
     private func register() {
         userViewModel.register(email: email, password: password, name: name, userName: userName)
+//        dismiss()
     }
 }
 

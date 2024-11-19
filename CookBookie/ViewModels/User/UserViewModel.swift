@@ -124,7 +124,11 @@ class UserViewModel: ObservableObject {
                 self.handleError(authError)
             }
         }
+        FavoritesViewModel.shared.deleteAllFavs()
+        ShoppingListViewModel.shared.deleteAllLists()
+        print("User deleted & account reseted")
         self.logout()
+        
     }
     
     private func createUser(withId id: String, email: String?, name: String?, userName: String?) {

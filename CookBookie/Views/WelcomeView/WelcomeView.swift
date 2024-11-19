@@ -35,7 +35,7 @@ struct WelcomeView: View {
                     .fill(customGradient)
                     .frame(width: 256, height: 256)
                     .blur(radius: 60)
-                    .position(x: beginAnimation ? 320 : 84, y: 100)
+                    .position(x: beginAnimation ? 320 : 80, y: 100)
                     .opacity(0.7)
                     .animation(.easeInOut(duration: 1), value: beginAnimation)
                 Circle()
@@ -49,13 +49,14 @@ struct WelcomeView: View {
                 VStack {
                     Image("logo")
                         .resizable()
-                        .frame(width: 180, height: 200)
+                        .frame(width: 160, height: 180)
                         .animation(.bouncy(duration: 1.5, extraBounce: 0.5), value: beginAnimation)
                     Text("CookBookie")
-                        .font(.custom(CustomFont.clashBold, size: beginAnimation ? 40 : 50))
+                        .font(.custom(CustomFont.clashBold, size: beginAnimation ? 30 : 20))
                         .foregroundStyle(.primaryOrange)
                         .animation(.bouncy(duration: 1.5, extraBounce: 0.5), value: beginAnimation)
                 }
+                .padding(.bottom, 50)
                 
                 Circle()
                     .fill(customGradient)
@@ -65,13 +66,13 @@ struct WelcomeView: View {
                     .opacity(0.7)
                     .animation(.easeInOut(duration: 1), value: beginAnimation)
                 
-                VStack {
-                    Text("WELCOME TO")
-                        .font(.custom(CustomFont.clashSemiBold, size: 40))
-                        .foregroundColor(.white)
-                        .padding()
-                    Spacer()
-                }
+//                VStack {
+//                    Text("WELCOME TO")
+//                        .font(.custom(CustomFont.clashSemiBold, size: 40))
+//                        .foregroundColor(.white)
+//                        .padding()
+//                    Spacer()
+//                }
             }
             .onAppear {
                 withAnimation {

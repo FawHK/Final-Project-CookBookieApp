@@ -19,6 +19,7 @@ class RecipeViewModel: ObservableObject {
     @Published var recipes: [Recipe] = []
     @Published var searchInput: String = ""
     @Published var filter: SearchFilter = .all
+    @Published var errorMessage: String?
     
     
     
@@ -48,6 +49,7 @@ class RecipeViewModel: ObservableObject {
                     recipes.append(contentsOf: searchResponse.results)
                 }
             } catch {
+                self.errorMessage = HTTPError.fetchFailed.message
                 print(HTTPError.fetchFailed.message)
             }
         }

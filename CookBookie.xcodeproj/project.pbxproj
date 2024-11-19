@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F50A03FE2CECB57300F13148 /* ErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50A03FD2CECB57300F13148 /* ErrorView.swift */; };
 		F53285F82CC25D4B00A36113 /* CookBookieApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53285F52CC25D4B00A36113 /* CookBookieApp.swift */; };
 		F53285F92CC25D4B00A36113 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F53285F12CC25D4B00A36113 /* Preview Assets.xcassets */; };
 		F53285FA2CC25D4B00A36113 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F53285F32CC25D4B00A36113 /* Assets.xcassets */; };
@@ -68,6 +69,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		F50A03FD2CECB57300F13148 /* ErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorView.swift; sourceTree = "<group>"; };
 		F53285E02CC25D3B00A36113 /* CookBookie.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CookBookie.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F53285F12CC25D4B00A36113 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		F53285F32CC25D4B00A36113 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -174,7 +176,6 @@
 				F55F34CA2CD511C600A9FC68 /* JSON */,
 				F53285F32CC25D4B00A36113 /* Assets.xcassets */,
 				F53285F52CC25D4B00A36113 /* CookBookieApp.swift */,
-				F53286182CC27A6600A36113 /* API-Access */,
 				F55F34B42CD25BA600A9FC68 /* Repositories */,
 				F53285FC2CC25FE900A36113 /* Models */,
 				F53285FD2CC25FF600A36113 /* ViewModels */,
@@ -232,13 +233,6 @@
 				F55E0B8D2CE534F000823E03 /* Fonts */,
 			);
 			path = Utilities;
-			sourceTree = "<group>";
-		};
-		F53286182CC27A6600A36113 /* API-Access */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = "API-Access";
 			sourceTree = "<group>";
 		};
 		F53286212CC27DB300A36113 /* User */ = {
@@ -314,6 +308,7 @@
 				F559A8BB2CD91E4D0077205B /* ImageView.swift */,
 				F559A8C52CDA31AD0077205B /* SecureFieldView.swift */,
 				F59F116E2CDE39BA00B544F3 /* PlaceholderView.swift */,
+				F50A03FD2CECB57300F13148 /* ErrorView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -599,6 +594,7 @@
 				F53286002CC260AD00A36113 /* NavigatorView.swift in Sources */,
 				F55E0B8C2CE51A6D00823E03 /* FavoriteImageView.swift in Sources */,
 				F532861A2CC27CF600A36113 /* FireUser.swift in Sources */,
+				F50A03FE2CECB57300F13148 /* ErrorView.swift in Sources */,
 				F55F34C42CD3B87B00A9FC68 /* ProfileView.swift in Sources */,
 				F532862C2CC27F7B00A36113 /* RegisterView.swift in Sources */,
 				F532862E2CC2967500A36113 /* Tab.swift in Sources */,

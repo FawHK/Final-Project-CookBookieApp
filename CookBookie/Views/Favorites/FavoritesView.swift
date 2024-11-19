@@ -44,7 +44,13 @@ struct FavoritesView: View {
                             Color.clear.frame(height: 50)
                         }
                     } else {
-                        PlaceholderView(icon: "heart.slash", title: "No Favorites", foregroundStyle: .gray.opacity(0.3))
+                        if favoritesViewModel.errorMessage != nil {
+                            ErrorView(message: favoritesViewModel.errorMessage)
+                                .position(x: 200, y: 350)
+                        } else {
+                            PlaceholderView(icon: "heart.slash", title: "No Favorites", foregroundStyle: .gray)
+                                .position(x: 200, y: 300)
+                        }
                     }
                     
                     if isDeleteing {

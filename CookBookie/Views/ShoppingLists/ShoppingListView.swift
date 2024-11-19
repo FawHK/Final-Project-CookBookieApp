@@ -30,15 +30,19 @@ struct ShoppingListView: View {
                 VStack {
                     if userViewModel.user?.email == nil {
                         PlaceholderView(icon: "checklist.rtl", title: "Want to unlock this feature? Sign up for a free account and enjoy all the benefits!", foregroundStyle: .gray)
+                            
                         
                         NavigationLink(destination: RegisterView()) {
                             Text("Sign Up")
                                 .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize + 10))
                                 .underline()
                                 .foregroundStyle(.primaryOrange)
-                                .padding(.bottom, 80)
+                                .padding(.bottom, 120)
                         }
                     } else {
+                        ErrorView(message: shoppingListViewModel.errorMessage)
+                            .position(x: 200, y: 200)
+                        
                         if !shoppingListViewModel.lists.isEmpty {
                             ScrollView(showsIndicators: false) {
                                 ForEach(shoppingListViewModel.lists) { list in
@@ -81,7 +85,12 @@ struct ShoppingListView: View {
                                 Color.clear.frame(height: 50)
                             }
                         } else {
-                            PlaceholderView(icon: "list.bullet.rectangle.portrait", title: "No Lists", foregroundStyle: .gray)
+                            if shoppingListViewModel.errorMessage != nil {
+                                ErrorView(message: shoppingListViewModel.errorMessage)
+                            } else {
+                                PlaceholderView(icon: "list.bullet.rectangle.portrait", title: "No Lists", foregroundStyle: .gray)
+                                    .position(x: 200, y: 300)
+                            }
                         }
                     }
                     if isDeleting {

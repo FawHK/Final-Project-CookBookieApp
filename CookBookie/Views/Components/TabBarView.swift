@@ -26,12 +26,12 @@ struct TabBarView: View {
                 Image(systemName: icon)
                     .resizable()
                     .frame(width: 24, height: 24)
-                    .foregroundStyle(isSelected ? .primaryOrange : .text)
+                    .foregroundStyle(isSelected ? .primaryOrange : .customLightGray)
                     .padding(.bottom, 6)
                 
                 Text(title)
                     .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize))
-                    .foregroundStyle(isSelected ? .primaryOrange : .text)
+                    .foregroundStyle(isSelected ? .primaryOrange : .customLightGray)
             }
         }
     }

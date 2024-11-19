@@ -39,7 +39,8 @@ struct FavoriteView: View {
                         .padding()
                 } else {
                     Image(systemName: favoritesViewModel.isRecipeSelected(selectedRecipe) ? "checkmark.square.fill" : "square")
-                        .tint(favoritesViewModel.isRecipeSelected(selectedRecipe) ? .primaryOrange : .white)
+//                        .tint(favoritesViewModel.isRecipeSelected(selectedRecipe) ? .primaryOrange : .white)
+                        .tint(.white)
                         .padding()
                         .onTapGesture {
                             favoritesViewModel.toggleSelection(for: selectedRecipe)

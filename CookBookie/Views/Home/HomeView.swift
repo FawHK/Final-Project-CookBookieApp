@@ -28,7 +28,7 @@ struct HomeView: View {
                 Color.primaryBackground
                     .ignoresSafeArea()
                 VStack {
-                    Text("Hello, \(userViewModel.user?.userName ?? "")")
+                    Text("Hello, \(userViewModel.user?.userName ?? "Guest")")
                         .font(.custom(CustomFont.clashMedium, size: Values.mediumTextSize))
                         .foregroundStyle(.white)
                         .padding(.bottom, 50)

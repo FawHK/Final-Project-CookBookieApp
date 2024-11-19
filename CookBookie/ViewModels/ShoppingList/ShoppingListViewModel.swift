@@ -16,6 +16,7 @@ class ShoppingListViewModel: ObservableObject {
     
     @Published var lists: [FireList] = []
     @Published var selectedIngredients: [String: Bool] = [:]
+    @Published var errorMessage: String?
     
     private var listener: ListenerRegistration?
     
@@ -60,6 +61,7 @@ class ShoppingListViewModel: ObservableObject {
             lists.append(newList)
             
         } catch let error {
+            self.errorMessage = "Failed to add List"
             print(error)
         }
     }
@@ -69,7 +71,8 @@ class ShoppingListViewModel: ObservableObject {
         
         FirebaseManager.shared.database.collection("Lists").document(docId).delete() { error in
             if let error {
-                print("List can not be deleted", error)
+                self.errorMessage = "List could not be deleted"
+                print("List could not be deleted", error)
                 
             } else {
                 if let removeList = self.lists.firstIndex(where: { $0.id == id }) {
@@ -87,6 +90,7 @@ class ShoppingListViewModel: ObservableObject {
             .order(by: "addedOn", descending: false)
             .addSnapshotListener { querySnapshot, error in
                 if let error {
+                    self.errorMessage = "Loading lists from Database failed, please try again later"
                     print(error)
                     return
                 }
@@ -98,6 +102,31 @@ class ShoppingListViewModel: ObservableObject {
                 
                 self.lists = documents.compactMap {
                     try? $0.data(as: FireList.self)
+                }
+            }
+    }
+    
+    func deleteAllLists() {
+        guard let userId = FirebaseManager.shared.userId else { return }
+        
+        FirebaseManager.shared.database.collection("Lists")
+            .whereField("userId", isEqualTo: userId).getDocuments { querySnapshot, error in
+                if error != nil {
+                    self.errorMessage = "Your Lists could be deleted"
+                    print("Your Lists could be deleted")
+                    return
+                }
+                
+                guard let documents = querySnapshot?.documents else { return }
+                
+                for document in documents {
+                    document.reference.delete() { error in
+                        if error != nil {
+                            self.errorMessage = "Deleting Failed"
+                        } else {
+                            print("Lists deleted successfully")
+                        }
+                    }
                 }
             }
     }

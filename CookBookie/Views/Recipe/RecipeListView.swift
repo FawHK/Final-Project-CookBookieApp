@@ -29,9 +29,12 @@ struct RecipeListView: View {
                     .ignoresSafeArea()
                 
                 VStack {
-                    TextFieldView(header: "", title: "Recipe, Meal Type, Cuisines ....", showMagnifier: true, magnifierAction: fetch, input: $recipeViewModel.searchInput)
+                    TextFieldView(header: "", title: "Recipe, Meal Type, Cuisines...", showMagnifier: true, magnifierAction: fetch, input: $recipeViewModel.searchInput)
                     
                     FilterPickerView(selectedFilter: $recipeViewModel.filter)
+                    
+                    ErrorView(message: recipeViewModel.errorMessage)
+                        .position(x: 200, y: 250)
                     
                     ScrollView(showsIndicators: false) {
                         ForEach(recipeViewModel.recipes) { recipe in
@@ -42,7 +45,6 @@ struct RecipeListView: View {
                                             CircleButton(icon: favoritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart") {
                                                 favoritesViewModel.addRecipeAsFav(recipe)
                                             }
-                                            
                                         }
                                             .padding(.trailing, Values.minorPadding - 6)
                                             .padding(.top, Values.minorPadding - 6),
@@ -51,6 +53,7 @@ struct RecipeListView: View {
                             }
                         }
                     }
+                    
                 }
                 .refreshable {
                     fetch()
@@ -76,7 +79,7 @@ struct RecipeListView: View {
     private func fetch() {
         recipeViewModel.fetchRecipes()
     }
-
+    
     //    func fetchRecipesFromJSON() {
     //        guard let path = Bundle.main.path(forResource: "RecipeJSON", ofType: "json") else {
     //            print("File doesn't exist")

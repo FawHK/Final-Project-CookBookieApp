@@ -77,6 +77,7 @@ class FavoritesViewModel: ObservableObject {
         
         FirebaseManager.shared.database.collection("Recipes").document(id).delete() { error in
             if error != nil {
+                self.errorMessage = "Recipe could not be deleted, try again later"
                 print("Recipe can not be deleted")
                 return
             }
@@ -85,12 +86,13 @@ class FavoritesViewModel: ObservableObject {
     
     /*private*/ func fetchFavorites() {
         guard let userId = FirebaseManager.shared.userId else { return }
-
+        
         listener = FirebaseManager.shared.database.collection("Recipes")
             .whereField("userId", isEqualTo: userId)
             .order(by: "addedOn", descending: false)
             .addSnapshotListener { querySnapshot, error in
                 if let error {
+                    self.errorMessage = "Laoding Favorties from Database Failed, please try again later!"
                     print(error)
                     return
                 }
@@ -102,6 +104,30 @@ class FavoritesViewModel: ObservableObject {
                 
                 self.favorites = documents.compactMap {
                     try? $0.data(as: FireRecipe.self)
+                }
+            }
+    }
+    
+    func deleteAllFavs() {
+        guard let userId = FirebaseManager.shared.userId else { return }
+        
+        FirebaseManager.shared.database.collection("Recipes")
+            .whereField("userId", isEqualTo: userId).getDocuments { querySnapshot, error  in
+                if error != nil {
+                    self.errorMessage = "Your Favorites could be deleted"
+                    print("Your Favorites could be deleted")
+                    return
+                }
+                guard let documents = querySnapshot?.documents else { return }
+                
+                for document in documents {
+                    document.reference.delete() { error in
+                        if error != nil {
+                            self.errorMessage = "Deleting Failed"
+                        } else {
+                            print("Favorites deleted successfully")
+                        }
+                    }
                 }
             }
     }

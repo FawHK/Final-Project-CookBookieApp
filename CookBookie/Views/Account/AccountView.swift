@@ -102,6 +102,7 @@ struct AccountView: View {
         if let userId = userViewModel.user?.id {
             userViewModel.deleteUser(with: userId)
         }
+        print("User deleted" )
     }
 }
 
