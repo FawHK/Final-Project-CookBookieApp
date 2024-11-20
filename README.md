@@ -1,51 +1,65 @@
 # CookBookie
 
-**Füge hier einen kurzen, knackigen Slogan ein, um deine App zu bewerben.**
+**CookBookie – Der smarte Weg zu deinen Lieblingsrezepten**
 
-Beschreibe hier in ein paar Sätzen, was deine App bietet.
+CookBookie ist eine praktische App, mit der du Rezepte entdecken, speichern und direkt in eine Einkaufsliste umwandeln kannst. Sie bietet Filter für Diätpräferenzen und speichert alles sicher in der Cloud.
 
-Für wen ist sie geeignet? Welches Problem löst sie? Was macht deine App anders/besser als andere Apps?
-Vermeide es, hier allzusehr in technische Details zu gehen.
+Ideal für alle, die Zeit sparen und ihre Mahlzeiten und Einkäufe effizient organisieren möchten.
+
+Die App vereint Rezepte und Einkaufslisten an einem Ort, mit praktischen Diätfiltern und sicherer Cloud-Speicherung.
 
 
 ## Design
-Füge hier am Ende die Screenshots deiner App ein (achte hierbei auf die Guidelines).
 
 <p>
   <img src="./img/screen1.png" width="200">
   <img src="./img/screen2.png" width="200">
   <img src="./img/screen3.png" width="200">
+  <img src="./img/screen4.png" width="200">
 </p>
 
 
 ## Features
-Hier kommen alle Features rein, welche deine App bietet.
 
-**Tipp: Du kannst diese Punkte auch am Anfang ausfüllen und mit der Zeit abhaken, sodass am Ende eine vollständige Liste entsteht.**
-
-- [x] Feature 1
-- [x] Feature 2
-- [ ] ...
-
+- [x] Anzeigen zufälliger Rezepte zur Inspiration
+- [x] Detaillierte Suche nach Rezepten
+- [x] Filteroptionen basierend auf Diätvorlieben (z. B. vegetarisch, vegan)
+- [x] Rezepte favorisieren und in Firebase speichern
+- [x] Konvertieren von Zutaten in eine Einkaufsliste mit Speicherung in Firebase
 
 ## Technischer Aufbau
 
 #### Projektaufbau
-Eine kurze Beschreibung deiner Ordnerstruktur und Architektur (MVVM, Repositories) um Außenstehenden zu helfen, sich in deinem Projekt zurecht zu finden.
+Das Projekt verwendet eine MVVM-Architektur (Model-View-ViewModel) kombiniert mit einem Repository-Pattern. Die Ordnerstruktur ist so gestaltet, dass Verantwortlichkeiten klar getrennt sind und der Code wartbar bleibt.
 
 #### Datenspeicherung
-Welche Daten speicherst du? Wo und wie (Firebase, Core Data)? Erkläre hier auch, warum du den jeweiligen Dienst nutzt (offline-first, Sync usw.).
+Firebase Database
+Firebase bietet eine zuverlässige Lösung für Datenmanagement und Benutzerfreundlichkeit.
+
+Die App speichert: 
+• Favorisierte Rezepte
+• Einkaufliste
+
+Vorteile:
+• Echtzeit-Synchronisation zwischen Geräten.
+• Offline-Verfügbarkeit mit automatischer Synchronisation.
+• Skalierbar und einfach zu integrieren.
+
 
 #### API Calls
-Welche APIs verwendest du?
+Spoonacular-API
+
 
 #### 3rd-Party Frameworks
-Verwendest du Frameworks, die nicht von dir stammen? Bspw. Swift Packages für Firebase, fertige SwiftUI-Views o.Ä.? Gib diese hier an.
+SD WebImage.
 
 
 ## Ausblick
-Beschreibe hier, wo die Reise nach deinem Praxisprojekt hin geht. Was möchtest du in Zukunft noch ergänzen?
 
-- [ ] Geplantes Feature 1
-- [ ] Geplantes Feature 2
-- [ ] ...
+- [ ] Erweiterte Filteroptionen
+- [ ] Rezepte mit Freunden teilen
+- [ ] Bearbeiten und Teilen gespeicherter Einkaufslisten (Hinzufügen/Löschen)
+- [ ] Integration der Smart-Supermarkt-Funktion (Selbst-Scan und Zahlung)
+- [ ] Supermärkte suchen und favorisieren
+- [ ] Übersicht über Ausgaben
+- [ ] Budgetverwaltung durch ein Profil
