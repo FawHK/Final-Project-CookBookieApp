@@ -12,7 +12,7 @@ struct WelcomeView: View {
     // MARK: - Properties
     
     @EnvironmentObject private var userViewModel: UserViewModel
-    @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
+    @EnvironmentObject private var favoritesViewModel: FavouritesViewModel
     @EnvironmentObject private var recipeViewModel: RecipeViewModel
     @EnvironmentObject private var shoppingListViewModel: ShoppingListViewModel
     
@@ -102,7 +102,7 @@ struct WelcomeView: View {
 #Preview {
     WelcomeView()
         .environmentObject(UserViewModel())
-        .environmentObject(FavoritesViewModel())
+        .environmentObject(FavouritesViewModel())
         .environmentObject(ShoppingListViewModel())
         .environmentObject(RecipeViewModel())
 }

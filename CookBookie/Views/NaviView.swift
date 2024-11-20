@@ -12,8 +12,8 @@ struct NaviView: View {
     // MARK: - Properties
     
     @EnvironmentObject private var userViewModel: UserViewModel
-    @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
-    @EnvironmentObject private var randomRecipeViewModel: RecipeViewModel
+    @EnvironmentObject private var favouritesViewModel: FavouritesViewModel
+    @EnvironmentObject private var recipeViewModel: RecipeViewModel
     @EnvironmentObject private var shoppingListViewModel: ShoppingListViewModel
     
     @State private var selectedTab: Int = 0
@@ -38,7 +38,7 @@ struct NaviView: View {
             Group {
                 switch selectedTab {
                 case 0: HomeView()
-                case 1: FavoritesView()
+                case 1: FavouritesView()
                 case 2: ShoppingListView()
                 case 3: AccountView()
                 default: HomeView()
@@ -46,8 +46,8 @@ struct NaviView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .environmentObject(userViewModel)
-            .environmentObject(favoritesViewModel)
-            .environmentObject(randomRecipeViewModel)
+            .environmentObject(favouritesViewModel)
+            .environmentObject(recipeViewModel)
             .environmentObject(shoppingListViewModel)
             .environment(\.isTabBarHidden, $isTabBarHidden)
             
@@ -60,7 +60,7 @@ struct NaviView: View {
                     
                     Spacer()
                     
-                    TabBarView(icon: Tab.favorites.icon, title: Tab.favorites.title, isSelected: selectedTab == 1) {
+                    TabBarView(icon: Tab.favourites.icon, title: Tab.favourites.title, isSelected: selectedTab == 1) {
                         selectedTab = 1
                     }
                     
@@ -91,10 +91,10 @@ struct NaviView: View {
         .ignoresSafeArea(edges: .bottom)
         .onAppear {
             if userViewModel.user != nil {
-                favoritesViewModel.fetchFavorites()
+                favouritesViewModel.fetchFavorites()
                 shoppingListViewModel.fetchLists()
             } else {
-                favoritesViewModel.clearData()
+                favouritesViewModel.clearData()
                 shoppingListViewModel.clearData()
             }
         }
@@ -104,7 +104,7 @@ struct NaviView: View {
 #Preview {
     NaviView()
         .environmentObject(UserViewModel())
-        .environmentObject(FavoritesViewModel())
+        .environmentObject(FavouritesViewModel())
         .environmentObject(RecipeViewModel())
         .environmentObject(ShoppingListViewModel())
 }

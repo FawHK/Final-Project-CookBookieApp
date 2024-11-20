@@ -12,7 +12,7 @@ struct RecipeListView: View {
     // MARK: - Properties
     
     @EnvironmentObject private var recipeViewModel: RecipeViewModel
-    @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
+    @EnvironmentObject private var favouritesViewModel: FavouritesViewModel
     
     //    @State private var randomRecipes: [Recipe] = []
     
@@ -42,8 +42,8 @@ struct RecipeListView: View {
                                 CardView(image: recipe.image ?? "", text: recipe.title)
                                     .overlay(
                                         HStack {
-                                            CircleButton(icon: favoritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart") {
-                                                favoritesViewModel.addRecipeAsFav(recipe)
+                                            CircleButton(icon: favouritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart") {
+                                                favouritesViewModel.addRecipeAsFav(recipe)
                                             }
                                         }
                                             .padding(.trailing, Values.minorPadding - 6)
@@ -100,7 +100,7 @@ struct RecipeListView: View {
 #Preview {
     RecipeListView()
         .environmentObject(RecipeViewModel())
-        .environmentObject(FavoritesViewModel())
+        .environmentObject(FavouritesViewModel())
         .environmentObject(UserViewModel())
         .environmentObject(ShoppingListViewModel())
 }

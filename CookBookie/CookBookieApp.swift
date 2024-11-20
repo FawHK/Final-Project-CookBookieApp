@@ -16,7 +16,7 @@ struct CookBookieApp: App {
     // MARK: - Properties
     
     @StateObject private var userViewModel = UserViewModel()
-    @StateObject private var favoritesViewModel = FavoritesViewModel()
+    @StateObject private var favouritesViewModel = FavouritesViewModel()
     @StateObject private var recipeViewModel = RecipeViewModel()
     @StateObject private var shoppingListViewModel = ShoppingListViewModel()
     
@@ -38,7 +38,7 @@ struct CookBookieApp: App {
 
                 WelcomeView()
                     .environmentObject(userViewModel)
-                    .environmentObject(favoritesViewModel)
+                    .environmentObject(favouritesViewModel)
                     .environmentObject(recipeViewModel)
                     .environmentObject(shoppingListViewModel)
             }

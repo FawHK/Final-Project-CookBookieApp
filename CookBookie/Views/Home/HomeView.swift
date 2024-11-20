@@ -12,9 +12,9 @@ struct HomeView: View {
     // MARK: - Properties
     
     
-    @EnvironmentObject private var randomRecipeViewModel: RecipeViewModel
+    @EnvironmentObject private var recipeViewModel: RecipeViewModel
     @EnvironmentObject private var userViewModel: UserViewModel
-    @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
+    @EnvironmentObject private var favouritesViewModel: FavouritesViewModel
     
     var gradient = Gradient(colors: [.customRed, .primaryOrange])
     
@@ -60,5 +60,5 @@ struct HomeView: View {
     HomeView()
         .environmentObject(RecipeViewModel())
         .environmentObject(UserViewModel())
-        .environmentObject(FavoritesViewModel())
+        .environmentObject(FavouritesViewModel())
 }

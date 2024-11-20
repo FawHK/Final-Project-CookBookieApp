@@ -10,14 +10,14 @@ import SwiftUI
 
 
 enum Tab: String, Identifiable, CaseIterable {
-    case home, favorites, shoppingLists, account
+    case home, favourites, shoppingLists, account
     
     var id: String { rawValue }
     
     var title: String {
         switch self {
         case .home: "Home"
-        case .favorites: "Favorites"
+        case .favourites: "Favourites"
         case .shoppingLists: "Shopping Lists"
         case .account: "Account"
         }
@@ -26,7 +26,7 @@ enum Tab: String, Identifiable, CaseIterable {
     var icon: String {
         switch self {
         case .home: "house.fill"
-        case .favorites: "heart.fill"
+        case .favourites: "heart.fill"
         case .shoppingLists: "list.bullet.rectangle.fill"
         case .account: "person.fill"
         }

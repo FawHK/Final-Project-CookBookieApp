@@ -7,11 +7,11 @@
 
 import SwiftUI
 
-struct FavoritesView: View {
+struct FavouritesView: View {
     
     // MARK: - Properties
     
-    @EnvironmentObject private var favoritesViewModel: FavoritesViewModel
+    @EnvironmentObject private var favouritesViewModel: FavouritesViewModel
     
     var gradient = Gradient(colors: [.customRed, .primaryOrange])
     
@@ -29,13 +29,13 @@ struct FavoritesView: View {
                     .ignoresSafeArea()
                 
                 VStack {
-                    if !favoritesViewModel.favorites.isEmpty {
+                    if !favouritesViewModel.favourites.isEmpty {
                         ScrollView(showsIndicators: false) {
-                            ForEach($favoritesViewModel.favorites) { $recipe in
+                            ForEach($favouritesViewModel.favourites) { $recipe in
                                 NavigationLink {
                                     RecipeDetailsView(recipe: recipe.recipe)
                                 } label: {
-                                    FavoriteView(recipe: recipe.recipe, selectedRecipe: $recipe, isDeleting: $isDeleteing)
+                                    FavouriteView(recipe: recipe.recipe, selectedRecipe: $recipe, isDeleting: $isDeleteing)
                                 }
                             }
                             .padding(Values.minorPadding)
@@ -44,8 +44,8 @@ struct FavoritesView: View {
                             Color.clear.frame(height: 50)
                         }
                     } else {
-                        if favoritesViewModel.errorMessage != nil {
-                            ErrorView(message: favoritesViewModel.errorMessage)
+                        if favouritesViewModel.errorMessage != nil {
+                            ErrorView(message: favouritesViewModel.errorMessage)
                                 .position(x: 200, y: 350)
                         } else {
                             PlaceholderView(icon: "heart.slash", title: "No Favorites", foregroundStyle: .gray)
@@ -69,7 +69,7 @@ struct FavoritesView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Text(Tab.favorites.title)
+                    Text(Tab.favourites.title)
                         .font(.custom(CustomFont.clashSemiBold, size: Values.mediumTextSize + 4))
                         .foregroundStyle(.white)
                 }
@@ -94,7 +94,7 @@ struct FavoritesView: View {
     // MARK: - Functions
     
     private func deleteSelectedRecipe() {
-        favoritesViewModel.deleteSelectedRecipes()
+        favouritesViewModel.deleteSelectedRecipes()
         isDeleteing = false
     }
     
@@ -104,8 +104,8 @@ struct FavoritesView: View {
 }
 
 #Preview {
-    FavoritesView()
-        .environmentObject(FavoritesViewModel())
+    FavouritesView()
+        .environmentObject(FavouritesViewModel())
         .environmentObject(ShoppingListViewModel())
         .environmentObject(UserViewModel())
 }

@@ -8,7 +8,7 @@
 import SwiftUI
 import SDWebImageSwiftUI
 
-struct FavoriteImageView: View {
+struct FavouriteImageView: View {
     
     // MARK: - Properties
     
@@ -47,5 +47,5 @@ struct FavoriteImageView: View {
 }
 
 #Preview {
-    FavoriteImageView(image: "")
+    FavouriteImageView(image: "")
 }
