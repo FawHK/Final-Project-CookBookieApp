@@ -30,31 +30,25 @@ struct ShoppingListDetailsView: View {
                 ScrollView(showsIndicators: false) {
                     let ingredients = list.ingredients
                     let filteredIngredients = Dictionary(grouping: ingredients, by: { $0.id }).compactMap { $0.value.first }
-                    ForEach(Array(filteredIngredients.enumerated()).sorted(by: { $0.element.name ?? "" < $1.element.name ?? "" }), id: \.offset) { _, ingredient in
+                    ForEach(Array(filteredIngredients.enumerated()).sorted(by: { $0.element.nameClean ?? "" < $1.element.nameClean ?? "" }), id: \.offset) { _, ingredient in
                         HStack {
-                            if !shoppingListViewModel.isIngredientSelected(ingredient) {
-                                Text(ingredient.name?.capitalized ?? "")
-                                    .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 4))
-                                    .foregroundStyle(.white)
-                                    .padding(.bottom)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                            } else {
-                                Text(ingredient.name?.capitalized ?? "")
-                                    .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 4))
-                                    .strikethrough()
-                                    .foregroundStyle(.customRed)
-                                    .padding(.bottom)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                            }
-                            
-                            Button {
-                                shoppingListViewModel.toggleIngredientSelection(for: ingredient)
-                            } label: {
-                                Image(systemName: shoppingListViewModel.isIngredientSelected(ingredient) ? "plus.square" : "minus.square")
-                                    .tint(shoppingListViewModel.isIngredientSelected(ingredient) ? .customRed : .primaryOrange)
-                                    .padding(.bottom)
-                            }
+                            Text(ingredient.nameClean?.capitalized ?? "Unknown")
+                                .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 4))
+                                .foregroundStyle(shoppingListViewModel.isIngredientSelected(ingredient) ? .customRed : .white)
+                                .strikethrough(shoppingListViewModel.isIngredientSelected(ingredient))
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .fixedSize(horizontal: false, vertical: true)
+
+                            Image(systemName: shoppingListViewModel.isIngredientSelected(ingredient) ? "plus.square" : "minus.square")
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: 16, height: 16)
+                                .foregroundStyle(shoppingListViewModel.isIngredientSelected(ingredient) ? .customRed : .primaryOrange)
+                                .onTapGesture {
+                                    shoppingListViewModel.toggleIngredientSelection(for: ingredient)
+                                }
                         }
+                        .frame(height: 40)
                     }
                 }
                 Spacer()

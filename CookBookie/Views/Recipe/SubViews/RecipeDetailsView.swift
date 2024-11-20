@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SDWebImageSwiftUI
 
 struct RecipeDetailsView: View {
     
@@ -61,12 +62,24 @@ struct RecipeDetailsView: View {
                                 .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
                                 .foregroundStyle(.white)
                             
-                                Text(recipe.mealType)
-                                    .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 6))
-                                    .foregroundStyle(.white)
+                            Text(recipe.mealType)
+                                .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 6))
+                                .foregroundStyle(.white)
                         }
                         .padding()
                         .padding(.top)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        
+                        HStack {
+                            Text("Ready in: ")
+                                .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
+                                .foregroundStyle(.white)
+                            
+                            Text("\(recipe.readyInMinutes ?? 0) min.")
+                                .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 6))
+                                .foregroundStyle(.white)
+                        }
+                        .padding(.leading)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         
                         VStack {
@@ -77,8 +90,8 @@ struct RecipeDetailsView: View {
                             
                             if let ingredients = recipe.extendedIngredients {
                                 let uniqueIngredients = Dictionary(grouping: ingredients, by: { $0.id }).compactMap { $0.value.first }
-                                ForEach(Array(uniqueIngredients.enumerated()).sorted(by: { $0.element.name ?? "" < $1.element.name ?? "" }), id: \.offset) { _, ingredient in
-                                    Text("• \(ingredient.name?.capitalized ?? "")")
+                                ForEach(Array(uniqueIngredients.enumerated()).sorted(by: { $0.element.nameClean ?? "" < $1.element.nameClean ?? "" }), id: \.offset) { _, ingredient in
+                                    Text("• \(ingredient.nameClean?.capitalized ?? "")")
                                         .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize))
                                         .foregroundStyle(.white)
                                         .frame(maxWidth: .infinity, alignment: .leading)

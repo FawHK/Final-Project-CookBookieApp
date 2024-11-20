@@ -53,11 +53,11 @@ struct RecipeListView: View {
                             }
                         }
                     }
-                    
+                    .refreshable {
+                        fetch()
+                    }
                 }
-                .refreshable {
-                    fetch()
-                }
+              
             }
             .toolbar {
                 ToolbarItem(placement: .principal) {

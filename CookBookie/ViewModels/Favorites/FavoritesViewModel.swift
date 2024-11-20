@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftUI
 import FirebaseFirestore
 
 
@@ -89,7 +90,7 @@ class FavoritesViewModel: ObservableObject {
         
         listener = FirebaseManager.shared.database.collection("Recipes")
             .whereField("userId", isEqualTo: userId)
-            .order(by: "addedOn", descending: false)
+            .order(by: "addedOn", descending: true)
             .addSnapshotListener { querySnapshot, error in
                 if let error {
                     self.errorMessage = "Laoding Favorties from Database Failed, please try again later!"

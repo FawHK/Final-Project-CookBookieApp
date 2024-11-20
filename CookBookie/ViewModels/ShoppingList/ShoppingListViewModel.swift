@@ -87,7 +87,7 @@ class ShoppingListViewModel: ObservableObject {
 
         listener =  FirebaseManager.shared.database.collection("Lists")
             .whereField("userId", isEqualTo: userId)
-            .order(by: "addedOn", descending: false)
+            .order(by: "addedOn", descending: true)
             .addSnapshotListener { querySnapshot, error in
                 if let error {
                     self.errorMessage = "Loading lists from Database failed, please try again later"

@@ -9,7 +9,7 @@ import Foundation
 
 
 enum Settings: String, CaseIterable, Identifiable {
-    case appLanguage, privacyPolicy, contactUs, logOut, deleteAccount
+    case appLanguage, privacyPolicy, contactUs, logOut, deleteAccount, reset
     var id: String { rawValue }
     
     var title: String {
@@ -19,6 +19,7 @@ enum Settings: String, CaseIterable, Identifiable {
         case .contactUs: "Contact Us"
         case .logOut: "Log out"
         case .deleteAccount: "Delete Account"
+        case .reset: "Reset App"
         }
     }
     
@@ -29,6 +30,7 @@ enum Settings: String, CaseIterable, Identifiable {
         case .contactUs: "bubble"
         case .logOut: "figure.walk.departure"
         case .deleteAccount: "trash"
+        case .reset: "arrow.clockwise"
         }
     }
 }

@@ -17,7 +17,13 @@ struct AccountView: View {
     @State private var selectedSetting: Settings?
     @State private var deleteAlert: Bool = false
     
-    
+    private var specificSettings: [Settings] {
+        if let email = userViewModel.user?.email, !email.isEmpty {
+            return [.appLanguage, .privacyPolicy, .contactUs, .logOut, .deleteAccount]
+        } else {
+            return [.appLanguage, .privacyPolicy, .contactUs, .reset]
+        }
+    }
     
     // MARK: - Body
     
@@ -31,7 +37,7 @@ struct AccountView: View {
                     ProfileView()
                         .padding(.bottom, Values.minorPadding + 4)
                     
-                    ForEach(Settings.allCases) { setting in
+                    ForEach(specificSettings) { setting in
                         HStack {
                             Image(systemName: setting.icon)
                                 .resizable()
@@ -57,7 +63,7 @@ struct AccountView: View {
                         .onTapGesture {
                             selectedSetting = setting
                             logOutAlert = (setting == .logOut)
-                            deleteAlert = (setting == .deleteAccount)
+                            deleteAlert = (setting == .deleteAccount) || (setting == .reset)
                         }
                     }
                     .padding(.horizontal)
@@ -79,12 +85,12 @@ struct AccountView: View {
             } message: {
                 Text("Are you sure you want to log out ?")
             }
-            .alert("Account Delete!", isPresented: $deleteAlert) {
+            .alert(selectedSetting == .reset ? "Reset App" : "Account Delete!", isPresented: $deleteAlert) {
                 Button(role: .destructive, action: deleteAccount) {
-                    Text("Delete")
+                    Text(selectedSetting == .reset ? "Reset" : "Delete")
                 }
             } message: {
-                Text("Are you sure you want to delete your Account, all data will be lost ?")
+                Text(selectedSetting == .reset ? "Are you sure you want to reset the App, all data will be lost?!" : "Are you sure you want to delete your Account, all data will be lost?!")
             }
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden(true)

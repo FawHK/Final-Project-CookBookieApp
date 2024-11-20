@@ -35,8 +35,8 @@ struct ListSheetView: View {
                     ScrollView(showsIndicators: false) {
                         if let list = recipe.extendedIngredients {
                             let uniqueIngredients = Dictionary(grouping: list, by: { $0.id }).compactMap { $0.value.first }
-                            ForEach(Array(uniqueIngredients.enumerated()).sorted(by: { $0.element.name ?? "" < $1.element.name ?? "" }), id: \.offset) { _, ingredient in
-                                Text("• \(ingredient.name?.capitalized ?? "")")
+                            ForEach(Array(uniqueIngredients.enumerated()).sorted(by: { $0.element.nameClean ?? "" < $1.element.nameClean ?? "" }), id: \.offset) { _, ingredient in
+                                Text("• \(ingredient.nameClean?.capitalized ?? "")")
                                     .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 4))
                                     .foregroundStyle(.white)
                                     .frame(maxWidth: .infinity, alignment: .leading)
