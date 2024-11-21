@@ -112,23 +112,21 @@ class UserViewModel: ObservableObject {
             print("No User")
             return
         }
+        FavouritesViewModel.shared.deleteAllFavs()
+        ShoppingListViewModel.shared.deleteAllLists()
         
         FirebaseManager.shared.database.collection("Users").document(id).delete() { error in
             if let error {
                 self.handleError(error)
             }
-        }
-        
-        currentUser.delete() { authError in
-            if let authError = authError {
-                self.handleError(authError)
+            currentUser.delete() { authError in
+                if let authError = authError {
+                    self.handleError(authError)
+                }
+                print("User deleted & account reseted")
+                self.logout()
             }
         }
-        FavouritesViewModel.shared.deleteAllFavs()
-        ShoppingListViewModel.shared.deleteAllLists()
-        print("User deleted & account reseted")
-        self.logout()
-        
     }
     
     private func createUser(withId id: String, email: String?, name: String?, userName: String?) {

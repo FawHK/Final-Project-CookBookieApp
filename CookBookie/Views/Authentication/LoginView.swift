@@ -12,6 +12,8 @@ struct LoginView: View {
     // MARK: - Properties
     
     @EnvironmentObject private var userViewModel: UserViewModel
+    @EnvironmentObject private var favouritesViewModel: FavouritesViewModel
+    @EnvironmentObject private var shoppingListViewModel: ShoppingListViewModel
     
     @State private var email: String = ""
     @State private var password: String = ""
@@ -85,6 +87,8 @@ struct LoginView: View {
     
     private func login() {
         userViewModel.login(email: email, password: password)
+        favouritesViewModel.fetchFavorites()
+        shoppingListViewModel.fetchLists()
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
             userViewModel.errorMessage = nil
@@ -99,4 +103,6 @@ struct LoginView: View {
 #Preview {
     LoginView()
         .environmentObject(UserViewModel())
+        .environmentObject(FavouritesViewModel())
+        .environmentObject(ShoppingListViewModel())
 }

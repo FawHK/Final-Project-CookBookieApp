@@ -12,7 +12,7 @@ struct RecipeDetailsView: View {
     
     // MARK: - Properties
     
-    @EnvironmentObject private var favoritesViewModel: FavouritesViewModel
+    @EnvironmentObject private var favouritesViewModel: FavouritesViewModel
     @EnvironmentObject private var shoppingListViewModel: ShoppingListViewModel
     @EnvironmentObject private var userViewModel: UserViewModel
     
@@ -38,11 +38,11 @@ struct RecipeDetailsView: View {
                             .overlay(
                                 HStack {
                                     if userViewModel.user?.email == nil {
-                                        CircleButton(icon: favoritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart", action: favoriseRecipe)
+                                        CircleButton(icon: favouritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart", action: favoriseRecipe)
                                     } else {
                                         CircleButton(icon: "checklist.rtl") { showSheet.toggle() }
                                         
-                                        CircleButton(icon: favoritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart", action: favoriseRecipe)
+                                        CircleButton(icon: favouritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart", action: favoriseRecipe)
                                     }
                                 }
                                     .padding(.trailing, Values.minorPadding - 6)
@@ -148,7 +148,7 @@ struct RecipeDetailsView: View {
     //    }
     
     private func favoriseRecipe() {
-        favoritesViewModel.addRecipeAsFav(recipe)
+        favouritesViewModel.addRecipeAsFav(recipe)
     }
     
     private func saveList() {

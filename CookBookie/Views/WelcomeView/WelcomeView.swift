@@ -65,14 +65,6 @@ struct WelcomeView: View {
                     .position(x: beginAnimation ? 80 : 320, y: 650)
                     .opacity(0.7)
                     .animation(.easeInOut(duration: 1), value: beginAnimation)
-                
-//                VStack {
-//                    Text("WELCOME TO")
-//                        .font(.custom(CustomFont.clashSemiBold, size: 40))
-//                        .foregroundColor(.white)
-//                        .padding()
-//                    Spacer()
-//                }
             }
             .onAppear {
                 withAnimation {

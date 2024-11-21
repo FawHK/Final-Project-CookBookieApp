@@ -45,14 +45,3 @@ struct CookBookieApp: App {
         }
     }
 }
-
-//                if userViewModel.userIsLoggedIn {
-//                    NaviView()
-//                        .environmentObject(userViewModel)
-//                        .environmentObject(favoritesViewModel)
-//                        .environmentObject(recipeViewModel)
-//                        .environmentObject(shoppingListViewModel)
-//                } else {
-//                    LoginView()
-//                        .environmentObject(userViewModel)
-//                }

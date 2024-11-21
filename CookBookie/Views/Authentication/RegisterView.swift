@@ -12,12 +12,14 @@ struct RegisterView: View {
     // MARK: - Properties
     
     @EnvironmentObject private var userViewModel: UserViewModel
-//    @Environment(\.dismiss) private var dismiss
+    @Environment(\.dismiss) private var dismiss
+
     
     @State private var email: String = ""
     @State private var password: String = ""
     @State private var name: String = ""
     @State private var userName: String = ""
+    @State private var navigateTo: Bool = false
     
     @FocusState private var isEditing: Bool
     
@@ -47,6 +49,7 @@ struct RegisterView: View {
                     Spacer()
                     
                     PrimaryButton(title: "Sign Up", backgroundColor: .primaryOrange, action: register)
+
                 }
             }
             .toolbar {
@@ -64,8 +67,11 @@ struct RegisterView: View {
     // MARK: - Functions
     
     private func register() {
-        userViewModel.register(email: email, password: password, name: name, userName: userName)
-//        dismiss()
+        Task {
+            userViewModel.register(email: email, password: password, name: name, userName: userName)
+            try await Task.sleep(nanoseconds: 2000000000)
+            dismiss()
+        }
     }
 }
 
