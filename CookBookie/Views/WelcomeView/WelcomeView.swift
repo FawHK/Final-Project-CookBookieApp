@@ -72,9 +72,8 @@ struct WelcomeView: View {
                         beginAnimation.toggle()
                     }
                 }
-                
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
-                    withAnimation {
+                withAnimation {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
                         startNavigation = true
                     }
                 }

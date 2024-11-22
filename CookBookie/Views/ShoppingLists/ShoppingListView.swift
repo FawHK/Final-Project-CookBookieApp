@@ -48,10 +48,13 @@ struct ShoppingListView: View {
                                 ForEach(shoppingListViewModel.lists) { list in
                                     NavigationLink(destination: ShoppingListDetailsView(list: list)) {
                                         HStack {
-                                            Image(systemName: "list.bullet.rectangle.portrait")
+                                            Image("List")
+                                                .resizable()
+                                                .frame(width: 20, height: 20)
                                                 .padding(.leading)
+                                                .colorMultiply(.primaryOrange)
                                             
-                                            Text(list.title ?? "No Title")
+                                            Text(shortenTitle(list.title ?? "No Title", length: 27))
                                                 .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 2))
                                                 .foregroundStyle(.white)
                                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -67,12 +70,14 @@ struct ShoppingListView: View {
                                                         shoppingListViewModel.toggleSelection(for: list)
                                                     }
                                             }
+                                            
                                         }
                                         .padding(.trailing)
                                         .background(.secondaryBackground)
                                         .clipShape(RoundedRectangle(cornerRadius: Values.cornerRadius))
                                         .padding(.horizontal)
-                                        .onLongPressGesture(minimumDuration: 1.5) {
+                                        .padding(.bottom, -0.5)
+                                        .onLongPressGesture(minimumDuration: 1.0) {
                                             withAnimation(.easeInOut) {
                                                 isDeleting.toggle()
                                             }
@@ -82,7 +87,7 @@ struct ShoppingListView: View {
                             }
                             .padding(.top)
                             .safeAreaInset(edge: .bottom, spacing: 10) {
-                                Color.clear.frame(height: 50)
+                                Color.clear.frame(height: 100)
                             }
                         } else {
                             if shoppingListViewModel.errorMessage != nil {
@@ -138,6 +143,15 @@ struct ShoppingListView: View {
     private func deleteSelectedList() {
         shoppingListViewModel.deleteSelectedList()
         isDeleting = false
+    }
+    
+    private func shortenTitle(_ title: String, length: Int) -> String {
+        if title.count > length {
+            let index = title.index(title.startIndex, offsetBy: length)
+            return "\(title[..<index])..."
+        } else {
+            return title
+        }
     }
 }
 

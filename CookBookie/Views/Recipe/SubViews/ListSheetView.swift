@@ -68,7 +68,7 @@ struct ListSheetView: View {
                         }
                     }
                     ToolbarItem(placement: .principal) {
-                        Text("Recipe List")
+                        Text("Recipe Ingredients List")
                             .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
                             .foregroundStyle(.white)
                     }

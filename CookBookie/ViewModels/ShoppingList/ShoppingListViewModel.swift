@@ -12,8 +12,6 @@ class ShoppingListViewModel: ObservableObject {
     
     // MARK: - Propeties
     
-    static let shared = ShoppingListViewModel()
-    
     @Published var lists: [FireList] = []
     @Published var selectedIngredients: [String: Bool] = [:]
     @Published var errorMessage: String?
@@ -30,6 +28,7 @@ class ShoppingListViewModel: ObservableObject {
     
     
     // MARK: - Functions
+    
     func clearData() {
         lists.removeAll()
         selectedIngredients.removeAll()
@@ -82,9 +81,9 @@ class ShoppingListViewModel: ObservableObject {
         }
     }
     
-    /*private*/ func fetchLists() {
+    func fetchLists() {
         guard let userId = FirebaseManager.shared.userId else { return }
-
+        
         listener =  FirebaseManager.shared.database.collection("Lists")
             .whereField("userId", isEqualTo: userId)
             .order(by: "addedOn", descending: true)

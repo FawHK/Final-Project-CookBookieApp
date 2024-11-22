@@ -98,6 +98,7 @@ struct NaviView: View {
                 shoppingListViewModel.clearData()
             }
         }
+        
     }
 }
 

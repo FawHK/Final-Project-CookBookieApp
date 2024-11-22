@@ -36,10 +36,10 @@ struct ProfileView: View {
                 Button {
                     showSheet.toggle()
                 } label: {
-                    Image(systemName: "pencil.line")
+                    Image("EditText")
                         .resizable()
                         .frame(width: 24, height: 24)
-                        .tint(.primaryOrange)
+                        .colorMultiply(.primaryOrange)
                 }
             }
             

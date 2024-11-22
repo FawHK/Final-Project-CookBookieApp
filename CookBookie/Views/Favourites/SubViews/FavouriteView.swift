@@ -36,10 +36,9 @@ struct FavouriteView: View {
                 
                 if !isDeleting {
                     Image("arrow")
-                        .padding()
+                        .padding(.trailing)
                 } else {
                     Image(systemName: favouritesViewModel.isRecipeSelected(selectedRecipe) ? "checkmark.square.fill" : "square")
-//                        .tint(favoritesViewModel.isRecipeSelected(selectedRecipe) ? .primaryOrange : .white)
                         .tint(.white)
                         .padding()
                         .onTapGesture {
@@ -49,8 +48,8 @@ struct FavouriteView: View {
             }
             .background(.primaryOrange.opacity(0.7))
             .clipShape(RoundedRectangle(cornerRadius: Values.cornerRadius))
-            .onLongPressGesture(minimumDuration: 1.5) {
-                withAnimation(.spring) {
+            .onLongPressGesture(minimumDuration: 1.0) {
+                withAnimation(.easeInOut) {
                     isDeleting.toggle()
                 }
             }

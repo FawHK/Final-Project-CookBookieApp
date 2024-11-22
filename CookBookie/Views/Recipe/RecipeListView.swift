@@ -42,7 +42,7 @@ struct RecipeListView: View {
                                 CardView(image: recipe.image ?? "", text: recipe.title)
                                     .overlay(
                                         HStack {
-                                            CircleButton(icon: favouritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart") {
+                                            CircleButton(icon: favouritesViewModel.isRecipeFavrorised(recipe) ? "HeartFill" : "Heart") {
                                                 favouritesViewModel.addRecipeAsFav(recipe)
                                             }
                                         }

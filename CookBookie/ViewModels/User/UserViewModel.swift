@@ -78,8 +78,6 @@ class UserViewModel: ObservableObject {
             guard let authResult, let email = authResult.user.email else { return }
             print("User with email '\(email)' is logged in with id ‘\(authResult.user.uid)'")
             self.fetchUser(with: authResult.user.uid)
-            FavouritesViewModel.shared.fetchFavorites()
-            ShoppingListViewModel.shared.fetchLists()
         }
     }
     
@@ -88,8 +86,6 @@ class UserViewModel: ObservableObject {
             try FirebaseManager.shared.auth.signOut()
             self.user = nil
             print("USER LOGGED OUT")
-            FavouritesViewModel.shared.clearData()
-            ShoppingListViewModel.shared.clearData()
         } catch {
             self.handleError(error)
             print(error)
@@ -112,9 +108,7 @@ class UserViewModel: ObservableObject {
             print("No User")
             return
         }
-        FavouritesViewModel.shared.deleteAllFavs()
-        ShoppingListViewModel.shared.deleteAllLists()
-        
+
         FirebaseManager.shared.database.collection("Users").document(id).delete() { error in
             if let error {
                 self.handleError(error)

@@ -56,8 +56,10 @@ struct TextFieldView: View {
                     Button {
                         magnifierAction?()
                     } label: {
-                        Image(systemName: "magnifyingglass")
-                            .foregroundStyle(.primaryOrange)
+                        Image("MagnifierGlass")
+                            .resizable()
+                            .frame(width: 16, height: 16)
+                            .colorMultiply(.primaryOrange)
                             .padding(.trailing)
                     }
                 }

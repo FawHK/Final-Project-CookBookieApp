@@ -38,10 +38,11 @@ struct FavouritesView: View {
                                     FavouriteView(recipe: recipe.recipe, selectedRecipe: $recipe, isDeleting: $isDeleteing)
                                 }
                             }
-                            .padding(Values.minorPadding)
                         }
+                        .padding(.horizontal)
+                        .padding(.top)
                         .safeAreaInset(edge: .bottom, spacing: 10) {
-                            Color.clear.frame(height: 50)
+                            Color.clear.frame(height: 100)
                         }
                     } else {
                         if favouritesViewModel.errorMessage != nil {
@@ -62,7 +63,7 @@ struct FavouritesView: View {
                             }
                             .padding(.bottom, 110)
                         }
-                        
+                        .background(.clear)
                         .padding(.horizontal)
                     }
                 }
@@ -86,9 +87,9 @@ struct FavouritesView: View {
                 Text("Do you really want delete the selected recipe/s? Your recipe/s will be permanently deleted!")
             }
             .navigationBarTitleDisplayMode(.inline)
-            .navigationBarBackButtonHidden(true)
         }
         .tint(.primaryOrange)
+        .navigationBarBackButtonHidden(true)
     }
     
     // MARK: - Functions

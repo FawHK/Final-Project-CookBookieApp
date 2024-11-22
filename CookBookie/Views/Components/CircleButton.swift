@@ -22,7 +22,7 @@ struct CircleButton: View {
     
     var body: some View {
         Button(action: action) {
-            Image(systemName: icon)
+            Image(icon)
                 .font(.title2)
                 .padding(Values.minorPadding)
                 .frame(width: 48, height: 48)

@@ -23,16 +23,17 @@ struct TabBarView: View {
     var body: some View {
         Button(action: action) {
             VStack {
-                Image(systemName: icon)
+                Image(icon)
                     .resizable()
-                    .frame(width: 24, height: 24)
-                    .foregroundStyle(isSelected ? .primaryOrange : .customLightGray)
+                    .frame(width: 26, height: 26)
+                    .colorMultiply(isSelected ? .primaryOrange : .customLightGray)
                     .padding(.bottom, 6)
                 
                 Text(title)
-                    .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize))
+                    .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize - 2))
                     .foregroundStyle(isSelected ? .primaryOrange : .customLightGray)
             }
         }
     }
 }
+// font(.custom(isSelected ? CustomFont.clashMedium : CustomFont.clashRegular, size: Values.minimumTextSize))

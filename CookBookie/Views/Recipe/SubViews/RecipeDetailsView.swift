@@ -38,11 +38,11 @@ struct RecipeDetailsView: View {
                             .overlay(
                                 HStack {
                                     if userViewModel.user?.email == nil {
-                                        CircleButton(icon: favouritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart", action: favoriseRecipe)
+                                        CircleButton(icon: favouritesViewModel.isRecipeFavrorised(recipe) ? "HeartFill" : "Heart", action: favoriseRecipe)
                                     } else {
-                                        CircleButton(icon: "checklist.rtl") { showSheet.toggle() }
+                                        CircleButton(icon: "AddList") { showSheet.toggle() }
                                         
-                                        CircleButton(icon: favouritesViewModel.isRecipeFavrorised(recipe) ? "heart.fill" : "heart", action: favoriseRecipe)
+                                        CircleButton(icon: favouritesViewModel.isRecipeFavrorised(recipe) ? "HeartFill" : "Heart", action: favoriseRecipe)
                                     }
                                 }
                                     .padding(.trailing, Values.minorPadding - 6)

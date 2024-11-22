@@ -14,8 +14,6 @@ class FavouritesViewModel: ObservableObject {
     
     // MARK: - Properties
     
-    static let shared = FavouritesViewModel()
-    
     @Published var favourites: [FireRecipe] = []
     @Published var selectedRecipes: [String: Bool] = [:]
     @Published var errorMessage: String?
@@ -85,7 +83,7 @@ class FavouritesViewModel: ObservableObject {
         }
     }
     
-    /*private*/ func fetchFavorites() {
+    func fetchFavorites() {
         guard let userId = FirebaseManager.shared.userId else { return }
         
         listener = FirebaseManager.shared.database.collection("Recipes")

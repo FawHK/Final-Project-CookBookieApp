@@ -25,12 +25,12 @@ enum Settings: String, CaseIterable, Identifiable {
     
     var icon: String {
         switch self {
-        case .appLanguage: "globe"
-        case .privacyPolicy: "exclamationmark.shield"
-        case .contactUs: "bubble"
-        case .logOut: "figure.walk.departure"
-        case .deleteAccount: "trash"
-        case .reset: "arrow.clockwise"
+        case .appLanguage: "Language"
+        case .privacyPolicy: "PrivacyPolicy"
+        case .contactUs: "Contact"
+        case .logOut: "LogOut"
+        case .deleteAccount: "Trash"
+        case .reset: "Reset"
         }
     }
 }

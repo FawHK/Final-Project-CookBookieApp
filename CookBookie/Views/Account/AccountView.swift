@@ -12,6 +12,8 @@ struct AccountView: View {
     // MARK: - Properties
     
     @EnvironmentObject var userViewModel: UserViewModel
+    @EnvironmentObject private var favouritesViewModel: FavouritesViewModel
+    @EnvironmentObject private var shoppingListViewModel: ShoppingListViewModel
     
     @State private var logOutAlert: Bool = false
     @State private var selectedSetting: Settings?
@@ -39,14 +41,14 @@ struct AccountView: View {
                     
                     ForEach(specificSettings) { setting in
                         HStack {
-                            Image(systemName: setting.icon)
+                            Image(setting.icon)
                                 .resizable()
                                 .frame(width: 24, height: 24)
-                                .foregroundStyle(setting == .deleteAccount ? .customRed : .primaryOrange)
+                                .colorMultiply(setting == .deleteAccount ? .customRed : .primaryOrange)
                                 .padding(.trailing)
                             
                             Text(setting.title)
-                                .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
+                                .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 6))
                                 .foregroundStyle(setting == .deleteAccount ? .customRed : .white)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             
@@ -102,9 +104,13 @@ struct AccountView: View {
     private func logOut() {
         userViewModel.logout()
         print("your are logged out")
+        favouritesViewModel.clearData()
+        shoppingListViewModel.clearData()
     }
     
     private func deleteAccount() {
+        favouritesViewModel.deleteAllFavs()
+        shoppingListViewModel.deleteAllLists()
         if let userId = userViewModel.user?.id {
             userViewModel.deleteUser(with: userId)
         }
@@ -115,4 +121,6 @@ struct AccountView: View {
 #Preview {
     AccountView()
         .environmentObject(UserViewModel())
+        .environmentObject(FavouritesViewModel())
+        .environmentObject(ShoppingListViewModel())
 }

@@ -25,10 +25,10 @@ enum Tab: String, Identifiable, CaseIterable {
     
     var icon: String {
         switch self {
-        case .home: "house.fill"
-        case .favourites: "heart.fill"
-        case .shoppingLists: "list.bullet.rectangle.fill"
-        case .account: "person.fill"
+        case .home: "Home"
+        case .favourites: "Heart"
+        case .shoppingLists: "Shopping"
+        case .account: "Account"
         }
     }
     

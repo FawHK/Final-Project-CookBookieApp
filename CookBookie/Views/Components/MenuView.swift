@@ -26,6 +26,8 @@ struct MenuView: View {
             }
         } label: {
             Image(systemName: "ellipsis.circle")
+                .resizable()
+                .frame(width: 20, height: 20)
                 .tint(.primaryOrange)
         }
     }
