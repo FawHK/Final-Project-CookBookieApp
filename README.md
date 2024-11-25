@@ -15,7 +15,7 @@ Die App vereint Rezepte und Einkaufslisten an einem Ort, mit praktischen Diätfi
 <img src="./img/screen1.png" width="200">
 <img src="./img/screen2.png" width="200">
 <img src="./img/screen3.png" width="200">
-<img src="./img/screen4.png" width="200">
+<img src="./img/Screen4.png" width="200">
 <img src="./img/screen5.png" width="200">
 <img src="./img/screen6.png" width="200">
 <img src="./img/screen7.png" width="200">
