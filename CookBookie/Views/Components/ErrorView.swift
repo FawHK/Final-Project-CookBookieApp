@@ -27,8 +27,17 @@ struct ErrorView: View {
                     .padding()
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
+                    
                 
             }
+            .padding()
+            .background(.secondaryBackground)
+            .clipShape(RoundedRectangle(cornerRadius: Values.cornerRadius))
+            .overlay {
+                RoundedRectangle(cornerRadius: Values.cornerRadius)
+                    .stroke(.primaryOrange)
+            }
+            .padding(.horizontal)
         }
     }
 }

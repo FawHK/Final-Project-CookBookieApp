@@ -12,19 +12,24 @@ Die App vereint Rezepte und Einkaufslisten an einem Ort, mit praktischen Diätfi
 ## Design
 
 <p>
-  <img src="./img/screen1.png" width="200">
-  <img src="./img/screen2.png" width="200">
-  <img src="./img/screen3.png" width="200">
-  <img src="./img/Screen4.png" width="200">
+<img src="./img/screen1.png" width="200">
+<img src="./img/screen2.png" width="200">
+<img src="./img/screen3.png" width="200">
+<img src="./img/screen4.png" width="200">
+<img src="./img/screen5.png" width="200">
+<img src="./img/screen6.png" width="200">
+<img src="./img/screen7.png" width="200">
+<img src="./img/screen8.png" width="200">
+<img src="./img/screen9.png" width="200">
 </p>
 
 
 ## Features
 
 - [x] Anzeigen zufälliger Rezepte zur Inspiration
-- [x] Detaillierte Suche nach Rezepten
+- [x] Suche nach Rezepten
 - [x] Filteroptionen basierend auf Diätvorlieben (z. B. vegetarisch, vegan)
-- [x] Rezepte favorisieren und in Firebase speichern
+- [x] Rezepte favorisieren und in Firebase speichern und löschen
 - [x] Konvertieren von Zutaten in eine Einkaufsliste mit Speicherung in Firebase
 
 ## Technischer Aufbau
@@ -51,7 +56,8 @@ Spoonacular-API
 
 
 #### 3rd-Party Frameworks
-SD WebImage.
+Firebase SDK.
+SD WebImage SDK.
 
 
 ## Ausblick

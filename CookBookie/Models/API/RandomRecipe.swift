@@ -57,15 +57,16 @@ struct Recipe: Codable, Identifiable {
 // MARK: - AnalyzedInstruction
 struct AnalyzedInstruction: Codable {
     let name: String?
-    let steps: [Step]?
+    var steps: [Step]? = []
 }
 
 // MARK: - Step
-struct Step: Codable {
+struct Step: Codable, Identifiable {
+    var id: Int { number ?? UUID().hashValue }
     let number: Int?
     let step: String?
-    let ingredients: [StepIngredient]?
-    let equipment: [Equipment]?
+    var ingredients: [StepIngredient]? = []
+    var equipment: [Equipment]? = []
 }
 
 // MARK: - StepIngredient
@@ -103,9 +104,18 @@ struct Metric: Codable {
 
 // MARK: - Nutrition
 struct Nutrition: Codable {
+    let nutrients, flavonoids: [Flavonoid]?
+    let properties: [NutritionProperty]?
     let ingredients: [NutritionIngredient]?
     let caloricBreakdown: CaloricBreakdown?
     let weightPerServing: WeightPerServing?
+}
+
+// MARK: - Nutrition Properties
+struct NutritionProperty: Codable {
+    let name: String?
+    let amount: Double?
+    let unit: String?
 }
 
 // MARK: - CaloricBreakdown
@@ -114,19 +124,20 @@ struct CaloricBreakdown: Codable {
 }
 
 // MARK: - Flavonoid
-struct Flavonoid: Codable {
+ struct Flavonoid: Codable {
     let name: String?
     let amount: Double?
     let unit: String?
     let percentOfDailyNeeds: Double?
-}
+ }
 
 // MARK: - NutritionIngredient
-struct NutritionIngredient: Codable, Identifiable {
+struct NutritionIngredient: Codable {
     let id: Int
     let name: String?
     let amount: Double?
     let unit: String?
+    let nutrients: [Flavonoid]?
 }
 
 // MARK: - WeightPerServing

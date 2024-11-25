@@ -45,7 +45,6 @@
 		F55F34C42CD3B87B00A9FC68 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34C32CD3B87B00A9FC68 /* ProfileView.swift */; };
 		F55F34C72CD40F8E00A9FC68 /* RecipeListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34C62CD40F8E00A9FC68 /* RecipeListView.swift */; };
 		F55F34C92CD4FB7D00A9FC68 /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34C82CD4FB7D00A9FC68 /* CardView.swift */; };
-		F55F34CC2CD511E300A9FC68 /* RecipeJSON.json in Resources */ = {isa = PBXBuildFile; fileRef = F55F34CB2CD511E300A9FC68 /* RecipeJSON.json */; };
 		F55F34D12CD5261900A9FC68 /* ProfileEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34D02CD5261900A9FC68 /* ProfileEditView.swift */; };
 		F55F34D92CD527FD00A9FC68 /* TextFieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34D82CD527FD00A9FC68 /* TextFieldView.swift */; };
 		F55F34DF2CD58E4D00A9FC68 /* NaviView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55F34DE2CD58E4D00A9FC68 /* NaviView.swift */; };
@@ -61,6 +60,11 @@
 		F59F116F2CDE39BA00B544F3 /* PlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59F116E2CDE39BA00B544F3 /* PlaceholderView.swift */; };
 		F59F11732CDE6E5800B544F3 /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59F11722CDE6E5800B544F3 /* MenuView.swift */; };
 		F5BC38A52CD22DB400D1068E /* .swiftlint.yml in Resources */ = {isa = PBXBuildFile; fileRef = F5BC38A42CD22DB400D1068E /* .swiftlint.yml */; };
+		F5C747382CF4C3AF007081F1 /* TabButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C747372CF4C3AF007081F1 /* TabButton.swift */; };
+		F5C7473A2CF4C402007081F1 /* OverviewTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C747392CF4C402007081F1 /* OverviewTab.swift */; };
+		F5C7473C2CF4C437007081F1 /* NutritionTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C7473B2CF4C437007081F1 /* NutritionTab.swift */; };
+		F5C7473E2CF4C463007081F1 /* InfoRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C7473D2CF4C463007081F1 /* InfoRow.swift */; };
+		F5C747402CF4C482007081F1 /* InstructionsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C7473F2CF4C482007081F1 /* InstructionsTab.swift */; };
 		F5CED7B42CE214CC0007202F /* TabBarVisibilty .swift in Sources */ = {isa = PBXBuildFile; fileRef = F5CED7B32CE214CC0007202F /* TabBarVisibilty .swift */; };
 		F5CED7B82CE292DE0007202F /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5CED7B72CE292DE0007202F /* Settings.swift */; };
 		F5CED7BA2CE38AB20007202F /* FireList.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5CED7B92CE38AB20007202F /* FireList.swift */; };
@@ -104,7 +108,6 @@
 		F55F34C32CD3B87B00A9FC68 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		F55F34C62CD40F8E00A9FC68 /* RecipeListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListView.swift; sourceTree = "<group>"; };
 		F55F34C82CD4FB7D00A9FC68 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
-		F55F34CB2CD511E300A9FC68 /* RecipeJSON.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = RecipeJSON.json; sourceTree = "<group>"; };
 		F55F34D02CD5261900A9FC68 /* ProfileEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditView.swift; sourceTree = "<group>"; };
 		F55F34D82CD527FD00A9FC68 /* TextFieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldView.swift; sourceTree = "<group>"; };
 		F55F34DE2CD58E4D00A9FC68 /* NaviView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NaviView.swift; sourceTree = "<group>"; };
@@ -120,6 +123,11 @@
 		F59F116E2CDE39BA00B544F3 /* PlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderView.swift; sourceTree = "<group>"; };
 		F59F11722CDE6E5800B544F3 /* MenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
 		F5BC38A42CD22DB400D1068E /* .swiftlint.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = .swiftlint.yml; sourceTree = "<group>"; };
+		F5C747372CF4C3AF007081F1 /* TabButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabButton.swift; sourceTree = "<group>"; };
+		F5C747392CF4C402007081F1 /* OverviewTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewTab.swift; sourceTree = "<group>"; };
+		F5C7473B2CF4C437007081F1 /* NutritionTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionTab.swift; sourceTree = "<group>"; };
+		F5C7473D2CF4C463007081F1 /* InfoRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoRow.swift; sourceTree = "<group>"; };
+		F5C7473F2CF4C482007081F1 /* InstructionsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstructionsTab.swift; sourceTree = "<group>"; };
 		F5CED7B32CE214CC0007202F /* TabBarVisibilty .swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TabBarVisibilty .swift"; sourceTree = "<group>"; };
 		F5CED7B72CE292DE0007202F /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		F5CED7B92CE38AB20007202F /* FireList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FireList.swift; sourceTree = "<group>"; };
@@ -173,7 +181,6 @@
 			isa = PBXGroup;
 			children = (
 				F55E0B902CE5351F00823E03 /* Info.plist */,
-				F55F34CA2CD511C600A9FC68 /* JSON */,
 				F53285F32CC25D4B00A36113 /* Assets.xcassets */,
 				F53285F52CC25D4B00A36113 /* CookBookieApp.swift */,
 				F55F34B42CD25BA600A9FC68 /* Repositories */,
@@ -401,14 +408,6 @@
 			path = Recipe;
 			sourceTree = "<group>";
 		};
-		F55F34CA2CD511C600A9FC68 /* JSON */ = {
-			isa = PBXGroup;
-			children = (
-				F55F34CB2CD511E300A9FC68 /* RecipeJSON.json */,
-			);
-			path = JSON;
-			sourceTree = "<group>";
-		};
 		F55F34CF2CD525C200A9FC68 /* SubViews */ = {
 			isa = PBXGroup;
 			children = (
@@ -435,6 +434,18 @@
 			path = SubViews;
 			sourceTree = "<group>";
 		};
+		F5C747362CF4C34C007081F1 /* SubViews */ = {
+			isa = PBXGroup;
+			children = (
+				F5C747372CF4C3AF007081F1 /* TabButton.swift */,
+				F5C747392CF4C402007081F1 /* OverviewTab.swift */,
+				F5C7473B2CF4C437007081F1 /* NutritionTab.swift */,
+				F5C7473D2CF4C463007081F1 /* InfoRow.swift */,
+				F5C7473F2CF4C482007081F1 /* InstructionsTab.swift */,
+			);
+			path = SubViews;
+			sourceTree = "<group>";
+		};
 		F5CED7C92CE38E6C0007202F /* ShoppingList */ = {
 			isa = PBXGroup;
 			children = (
@@ -447,6 +458,7 @@
 			isa = PBXGroup;
 			children = (
 				F559A8A12CD7CECE0077205B /* RecipeDetailsView.swift */,
+				F5C747362CF4C34C007081F1 /* SubViews */,
 				F5CED7CF2CE3AAAD0007202F /* ListSheetView.swift */,
 				F57191A82CE7638200318C7B /* FilterPickerView.swift */,
 			);
@@ -529,7 +541,6 @@
 				F5BC38A52CD22DB400D1068E /* .swiftlint.yml in Resources */,
 				F53285F92CC25D4B00A36113 /* Preview Assets.xcassets in Resources */,
 				F53285FA2CC25D4B00A36113 /* Assets.xcassets in Resources */,
-				F55F34CC2CD511E300A9FC68 /* RecipeJSON.json in Resources */,
 				F532860A2CC2664F00A36113 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -563,6 +574,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F5C7473E2CF4C463007081F1 /* InfoRow.swift in Sources */,
 				F5CED7BA2CE38AB20007202F /* FireList.swift in Sources */,
 				F559A8BC2CD91E4D0077205B /* ImageView.swift in Sources */,
 				F53286382CC29A0700A36113 /* ShoppingListView.swift in Sources */,
@@ -571,6 +583,7 @@
 				F559A8B62CD907D80077205B /* CircleButton.swift in Sources */,
 				F55F34C02CD27BCD00A9FC68 /* RecipeViewModel.swift in Sources */,
 				F55F34BE2CD2745600A9FC68 /* RandomRecipeRepo.swift in Sources */,
+				F5C7473A2CF4C402007081F1 /* OverviewTab.swift in Sources */,
 				F59F116F2CDE39BA00B544F3 /* PlaceholderView.swift in Sources */,
 				F5643DC62CE5F6C200575706 /* Fonts.swift in Sources */,
 				F53286362CC299E600A36113 /* FavouritesView.swift in Sources */,
@@ -582,12 +595,14 @@
 				F59F11732CDE6E5800B544F3 /* MenuView.swift in Sources */,
 				F53286172CC27A1A00A36113 /* APIKeys.swift in Sources */,
 				F57191B02CE7D7D600318C7B /* WelcomeView.swift in Sources */,
+				F5C7473C2CF4C437007081F1 /* NutritionTab.swift in Sources */,
 				F55F34BC2CD2648F00A9FC68 /* RandomRecipe.swift in Sources */,
 				F53286312CC2999D00A36113 /* HomeView.swift in Sources */,
 				F55F34D12CD5261900A9FC68 /* ProfileEditView.swift in Sources */,
 				F5CED7B82CE292DE0007202F /* Settings.swift in Sources */,
 				F55E0B802CE4C25B00823E03 /* ShoppingListDetailsView.swift in Sources */,
 				F5CED7B42CE214CC0007202F /* TabBarVisibilty .swift in Sources */,
+				F5C747402CF4C482007081F1 /* InstructionsTab.swift in Sources */,
 				F55F34D92CD527FD00A9FC68 /* TextFieldView.swift in Sources */,
 				F59F11652CDD4B2C00B544F3 /* FavouriteView.swift in Sources */,
 				F58B85082CF0ECA700FE4088 /* PrivacyPolicyView.swift in Sources */,
@@ -597,6 +612,7 @@
 				F50A03FE2CECB57300F13148 /* ErrorView.swift in Sources */,
 				F55F34C42CD3B87B00A9FC68 /* ProfileView.swift in Sources */,
 				F532862C2CC27F7B00A36113 /* RegisterView.swift in Sources */,
+				F5C747382CF4C3AF007081F1 /* TabButton.swift in Sources */,
 				F532862E2CC2967500A36113 /* Tab.swift in Sources */,
 				F5643DC82CE62BC700575706 /* SearchRecipeRepo.swift in Sources */,
 				F559A8C62CDA31AD0077205B /* SecureFieldView.swift in Sources */,

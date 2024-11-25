@@ -64,6 +64,7 @@ class UserViewModel: ObservableObject {
             guard let authResult, let email = authResult.user.email else { return }
             
             print("User with email '\(email)' is registered with id '\(authResult.user.uid)'")
+            self.errorMessage = ""
             self.createUser(withId: authResult.user.uid, email: authResult.user.email, name: name, userName: userName)
         }
     }

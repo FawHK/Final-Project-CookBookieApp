@@ -13,7 +13,7 @@ class RecipeViewModel: ObservableObject {
     
     // MARK: - Properties
     
-    private let randomRecipeRepo: RandomRecipeRepoProtocol
+    private let randomRecipeRepo: RandomRecipeRepo
     private let searchRecipeRepo: SearchRecipeRepo
     
     @Published var recipes: [Recipe] = []

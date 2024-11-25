@@ -13,13 +13,16 @@ struct RegisterView: View {
     
     @EnvironmentObject private var userViewModel: UserViewModel
     @Environment(\.dismiss) private var dismiss
-
+    
     
     @State private var email: String = ""
     @State private var password: String = ""
     @State private var name: String = ""
     @State private var userName: String = ""
     @State private var navigateTo: Bool = false
+    @State private var showAlert: Bool = false
+    @State private var alertMessage: String = ""
+    @State private var isRegistrationSuccessful: Bool = false
     
     @FocusState private var isEditing: Bool
     
@@ -49,7 +52,7 @@ struct RegisterView: View {
                     Spacer()
                     
                     PrimaryButton(title: "Sign Up", backgroundColor: .primaryOrange, action: register)
-
+                    
                 }
             }
             .toolbar {
@@ -59,6 +62,15 @@ struct RegisterView: View {
                         .foregroundStyle(.white)
                 }
             }
+            .alert("Registration Complete", isPresented: $showAlert) {
+                Button("OK") {
+                    if isRegistrationSuccessful {
+                        dismiss()
+                    }
+                }
+            } message: {
+                Text(alertMessage)
+            }
         }
         .statusBarHidden()
         .navigationBarTitleDisplayMode(.inline)
@@ -66,12 +78,19 @@ struct RegisterView: View {
     
     // MARK: - Functions
     
+//    private func register() {
+//        Task {
+//            userViewModel.register(email: email, password: password, name: name, userName: userName)
+//            try await Task.sleep(nanoseconds: 2000000000)
+//            dismiss()
+//        }
+//    }
+    
     private func register() {
-        Task {
-            userViewModel.register(email: email, password: password, name: name, userName: userName)
-            try await Task.sleep(nanoseconds: 2000000000)
-            dismiss()
-        }
+                userViewModel.register(email: email, password: password, name: name, userName: userName)
+                alertMessage = "Your account has been created successfully!"
+                isRegistrationSuccessful = true
+                showAlert = true
     }
 }
 

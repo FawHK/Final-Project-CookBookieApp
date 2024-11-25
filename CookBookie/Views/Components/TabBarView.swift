@@ -36,4 +36,3 @@ struct TabBarView: View {
         }
     }
 }
-// font(.custom(isSelected ? CustomFont.clashMedium : CustomFont.clashRegular, size: Values.minimumTextSize))

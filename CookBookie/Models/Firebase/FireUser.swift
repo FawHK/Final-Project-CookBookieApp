@@ -9,6 +9,8 @@ import Foundation
 
 struct FireUser: Codable {
     
+    // MARK: - Propeties
+    
     let id: String
     var email: String?
     var name: String?
