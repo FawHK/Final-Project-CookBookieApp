@@ -38,13 +38,14 @@ struct WelcomeView: View {
                     .position(x: beginAnimation ? 320 : 80, y: 100)
                     .opacity(0.7)
                     .animation(.easeInOut(duration: 1), value: beginAnimation)
-                Circle()
                 
+                Circle()
                     .fill(customGradient)
                     .frame(width: 256, height: 256)
                     .blur(radius: 120)
                     .opacity(0.7)
                     .animation(.easeInOut(duration: 1), value: beginAnimation)
+
                 
                 VStack {
                     Image("logo")

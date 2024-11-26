@@ -50,7 +50,7 @@ struct Recipe: Codable, Identifiable {
     let instructions: String?
     let analyzedInstructions: [AnalyzedInstruction]?
     let spoonacularScore: Double?
-    let spoonacularSourceURL: String?
+    let spoonacularSourceUrl: String?
     
 }
 

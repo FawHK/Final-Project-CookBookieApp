@@ -48,7 +48,7 @@ struct NutritionTab: View {
                 // Dietary Information
                 VStack(spacing: 8) {
                     Text("Dietary Information")
-                        .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
+                        .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 4))
                         .foregroundStyle(.white)
                         .padding(.top)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -79,7 +79,7 @@ struct NutritionTab: View {
                    let fat = info.fat {  // Only show if ALL values are present
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Nutrition Information")
-                            .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
+                            .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 4))
                             .foregroundStyle(.white)
                             .padding(.top)
                         
@@ -91,7 +91,7 @@ struct NutritionTab: View {
                 } else {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Nutrition Information")
-                            .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
+                            .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 4))
                             .foregroundStyle(.white)
                             .padding(.top)
                         

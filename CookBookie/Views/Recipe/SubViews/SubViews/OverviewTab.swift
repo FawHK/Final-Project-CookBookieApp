@@ -15,24 +15,24 @@ struct OverviewTab: View {
             VStack(spacing: Values.minorPadding) {
                 HStack {
                     Text("Meal Type: ")
-                        .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
+                        .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 4))
                     Text(recipe.mealType)
-                        .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 6))
+                        .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 4))
                     Spacer()
                 }
                 
                 HStack {
                     Text("Ready in: ")
-                        .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
+                        .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 4))
                     Text("\(recipe.readyInMinutes ?? 0) min.")
-                        .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 6))
+                        .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 4))
                     Spacer()
                 }
                 
                 VStack {
                     let dishTypes = recipe.dishTypes
                     Text("Dish Type: ")
-                        .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
+                        .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 4))
                         .frame(maxWidth: .infinity, alignment: .leading)
                     ForEach(dishTypes ?? [""], id: \.self) { dish in
                         Text("• \(dish)".capitalized)
@@ -57,6 +57,21 @@ struct OverviewTab: View {
                         }
                     }
                 }
+                HStack {
+                    Text("More Info's? ")
+                        .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 4))
+                    
+                    if let sourceURL = recipe.spoonacularSourceUrl,
+                       let url = URL(string: sourceURL) {
+                        Link(destination: url) {
+                            Text("Click Here")
+                                .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 4))
+                                .foregroundStyle(.primaryOrange)
+                                .underline(color: .primaryOrange)
+                        }
+                    }
+                }
+                .padding()
             }
             .foregroundStyle(.white)
             .padding(.top)

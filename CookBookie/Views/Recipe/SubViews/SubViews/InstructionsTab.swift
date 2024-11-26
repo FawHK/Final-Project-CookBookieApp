@@ -21,11 +21,11 @@ struct InstructionsTab: View {
                                 VStack(alignment: .leading, spacing: 8) {
                                     if let stepNumber = step.number {
                                         Text("Step \(stepNumber)")
-                                            .font(.custom(CustomFont.clashSemiBold, size: 18))
+                                            .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 2))
                                     }
                                     if let stepDescription = step.step {
                                         Text(stepDescription)
-                                            .font(.custom(CustomFont.clashMedium, size: 14))
+                                            .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize))
                                             .padding(.bottom)
                                     }
                                 }
@@ -35,10 +35,10 @@ struct InstructionsTab: View {
                     }
                 } else if let instructions = instructions {
                     Text(instructions)
-                        .font(.custom(CustomFont.clashMedium, size: 14))
+                        .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize))
                 } else {
                     Text("No instructions available")
-                        .font(.custom(CustomFont.clashMedium, size: 14))
+                        .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize))
                 }
             }
             .foregroundColor(.white)
