@@ -26,8 +26,10 @@ Die App vereint Rezepte und Einkaufslisten an einem Ort, mit praktischen Diätfi
 
 ## Features
 
+- [x] Einfache Registrierung: Mit E-Mail und Passwort oder anonym.
 - [x] Anzeigen zufälliger Rezepte zur Inspiration
 - [x] Suche nach Rezepten
+- [x] Detaillierte Rezeptansicht mit Informationen zu Portionen, Zubereitungszeit 
 - [x] Filteroptionen basierend auf Diätvorlieben (z. B. vegetarisch, vegan)
 - [x] Rezepte favorisieren und in Firebase speichern und löschen
 - [x] Konvertieren von Zutaten in eine Einkaufsliste mit Speicherung in Firebase
@@ -41,23 +43,23 @@ Das Projekt verwendet eine MVVM-Architektur (Model-View-ViewModel) kombiniert mi
 Firebase Database
 Firebase bietet eine zuverlässige Lösung für Datenmanagement und Benutzerfreundlichkeit.
 
-Die App speichert: 
-• Favorisierte Rezepte
-• Einkaufliste
+Die App speichert: <br/>
+• Favorisierte Rezepte <br/>
+• Einkaufliste <br/>
 
-Vorteile:
-• Echtzeit-Synchronisation zwischen Geräten.
-• Speichern und Abfragen von Daten auf allen Plattformen.
-• Skalierbar und einfach zu integrieren.
+Vorteile: <br/>
+• Echtzeit-Synchronisation zwischen Geräten. <br/>
+• Speichern und Abfragen von Daten auf allen Plattformen. <br/>
+• Skalierbar und einfach zu integrieren. <br/>
 
 
 #### API Calls
-Spoonacular-API
+[Spoonacular-API](https://spoonacular.com/food-api)
 
 
 #### 3rd-Party Frameworks
-Firebase SDK.
-SD WebImage SDK.
+Firebase SDK. <br/>
+SD WebImage SDK. <br/>
 
 
 ## Ausblick
@@ -69,3 +71,4 @@ SD WebImage SDK.
 - [ ] Supermärkte suchen und favorisieren
 - [ ] Übersicht über Ausgaben
 - [ ] Budgetverwaltung durch ein Profil
+- [ ] Die gesamte App wird in mehreren Sprachen verfügbar sein 
