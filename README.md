@@ -47,7 +47,7 @@ Die App speichert:
 
 Vorteile:
 • Echtzeit-Synchronisation zwischen Geräten.
-• Offline-Verfügbarkeit mit automatischer Synchronisation.
+• Speichern und Abfragen von Daten auf allen Plattformen.
 • Skalierbar und einfach zu integrieren.
 
 
