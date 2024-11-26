@@ -54,25 +54,27 @@ struct ShoppingListView: View {
                                                 .padding(.leading)
                                                 .colorMultiply(.primaryOrange)
                                             
-                                            Text(shortenTitle(list.title ?? "No Title", length: 27))
+                                            Text(shortenTitle(list.title ?? "No Title", length: 25))
+                                                .padding()
                                                 .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 2))
                                                 .foregroundStyle(.white)
                                                 .frame(maxWidth: .infinity, alignment: .leading)
                                                 .lineLimit(1)
-                                                .padding()
+                                                
                                             
                                             if !isDeleting {
                                                 Image("arrow")
+                                                    .padding(.trailing)
                                             } else {
                                                 Image(systemName: shoppingListViewModel.isListSelected(list) ? "checkmark.square.fill" : "square")
                                                     .tint(shoppingListViewModel.isListSelected(list) ? .primaryOrange : .white)
+                                                    .padding()
                                                     .onTapGesture {
                                                         shoppingListViewModel.toggleSelection(for: list)
                                                     }
                                             }
-                                            
+                                                
                                         }
-                                        .padding(.trailing)
                                         .background(.secondaryBackground)
                                         .clipShape(RoundedRectangle(cornerRadius: Values.cornerRadius))
                                         .padding(.horizontal)
@@ -101,13 +103,15 @@ struct ShoppingListView: View {
                     if isDeleting {
                         HStack {
                             PrimaryButton(title: "Cancel", backgroundColor: .primaryOrange, action: cancelDelete)
+//                                .padding(.bottom, 110)
                             
                             PrimaryButton(title: "Delete", backgroundColor: .customRed) {
                                 showAlert.toggle()
                             }
+                            
                         }
-                        .padding(.horizontal)
                         .padding(.bottom, 110)
+                        .padding(.horizontal)
                     }
                 }
             }

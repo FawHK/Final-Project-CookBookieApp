@@ -57,13 +57,12 @@ struct FavouritesView: View {
                     if isDeleteing {
                         HStack {
                             PrimaryButton(title: "Cancel", backgroundColor: .primaryOrange, action: cancelDelete)
-                                .padding(.bottom, 110)
+                            
                             PrimaryButton(title: "Delete", backgroundColor: .customRed) {
                                 showAlert.toggle()
                             }
-                            .padding(.bottom, 110)
                         }
-                        .background(.clear)
+                        .padding(.bottom, 110)
                         .padding(.horizontal)
                     }
                 }

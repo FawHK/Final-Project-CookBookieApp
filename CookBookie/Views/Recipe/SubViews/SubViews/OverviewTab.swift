@@ -39,13 +39,11 @@ struct OverviewTab: View {
                             .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize))
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    
-                }
-                
+                }  
                 
                 VStack(spacing: 8) {
                     Text("Ingredients: ")
-                        .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 6))
+                        .font(.custom(CustomFont.clashSemiBold, size: Values.minimumTextSize + 4))
                         .frame(maxWidth: .infinity, alignment: .leading)
                     
                     if let ingredients = recipe.extendedIngredients {
