@@ -23,7 +23,6 @@ struct ImageView: View {
         WebImage(url: URL(string: image)) { image in
             image
                 .resizable()
-//                .scaledToFill()
                 .frame(maxWidth: .infinity, maxHeight: 300)
             
             

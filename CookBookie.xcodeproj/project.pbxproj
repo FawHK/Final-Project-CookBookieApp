@@ -14,7 +14,6 @@
 		F532860A2CC2664F00A36113 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = F53286092CC2664F00A36113 /* GoogleService-Info.plist */; };
 		F532860D2CC2671300A36113 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = F532860C2CC2671300A36113 /* FirebaseAuth */; };
 		F532860F2CC2671300A36113 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = F532860E2CC2671300A36113 /* FirebaseFirestore */; };
-		F53286172CC27A1A00A36113 /* APIKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286162CC27A1A00A36113 /* APIKeys.swift */; };
 		F532861A2CC27CF600A36113 /* FireUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286192CC27CF600A36113 /* FireUser.swift */; };
 		F53286232CC27DC400A36113 /* UserViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286222CC27DC400A36113 /* UserViewModel.swift */; };
 		F53286272CC27E8100A36113 /* FirebaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53286262CC27E8100A36113 /* FirebaseManager.swift */; };
@@ -79,7 +78,6 @@
 		F53285F32CC25D4B00A36113 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F53285F52CC25D4B00A36113 /* CookBookieApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookBookieApp.swift; sourceTree = "<group>"; };
 		F53286092CC2664F00A36113 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
-		F53286162CC27A1A00A36113 /* APIKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIKeys.swift; sourceTree = "<group>"; };
 		F53286192CC27CF600A36113 /* FireUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FireUser.swift; sourceTree = "<group>"; };
 		F53286222CC27DC400A36113 /* UserViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserViewModel.swift; sourceTree = "<group>"; };
 		F53286262CC27E8100A36113 /* FirebaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseManager.swift; sourceTree = "<group>"; };
@@ -358,7 +356,6 @@
 		F55F34B42CD25BA600A9FC68 /* Repositories */ = {
 			isa = PBXGroup;
 			children = (
-				F53286162CC27A1A00A36113 /* APIKeys.swift */,
 				F55F34BD2CD2745600A9FC68 /* RandomRecipeRepo.swift */,
 				F5643DC72CE62BC700575706 /* SearchRecipeRepo.swift */,
 			);
@@ -593,7 +590,6 @@
 				F55BAC962CD0DD3400DE81AD /* PrimaryButton.swift in Sources */,
 				F5CED7CB2CE38E980007202F /* ShoppingListViewModel.swift in Sources */,
 				F59F11732CDE6E5800B544F3 /* MenuView.swift in Sources */,
-				F53286172CC27A1A00A36113 /* APIKeys.swift in Sources */,
 				F57191B02CE7D7D600318C7B /* WelcomeView.swift in Sources */,
 				F5C7473C2CF4C437007081F1 /* NutritionTab.swift in Sources */,
 				F55F34BC2CD2648F00A9FC68 /* RandomRecipe.swift in Sources */,

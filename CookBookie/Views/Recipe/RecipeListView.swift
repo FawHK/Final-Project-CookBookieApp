@@ -54,8 +54,7 @@ struct RecipeListView: View {
                     .refreshable {
                         fetch()
                     }
-                }
-                
+                } 
             }
             .toolbar {
                 ToolbarItem(placement: .principal) {

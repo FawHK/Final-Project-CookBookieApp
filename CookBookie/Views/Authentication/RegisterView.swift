@@ -47,6 +47,14 @@ struct RegisterView: View {
                             TextFieldView(header: "User Name", title: "", showMagnifier: false, magnifierAction: {}, input: $userName)
                             
                             SecureFieldView(header: "Password", title: "", input: $password)
+                            
+                            if let errorMessage = userViewModel.errorMessage {
+                                Text(errorMessage)
+                                    .padding(.leading, Values.minorPadding * 2)
+                                    .font(.custom(CustomFont.clashMedium, size: Values.minimumTextSize + 2))
+                                    .foregroundStyle(.red)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
                         }
                     }
                     Spacer()
@@ -78,19 +86,21 @@ struct RegisterView: View {
     
     // MARK: - Functions
     
-//    private func register() {
-//        Task {
-//            userViewModel.register(email: email, password: password, name: name, userName: userName)
-//            try await Task.sleep(nanoseconds: 2000000000)
-//            dismiss()
-//        }
-//    }
-    
     private func register() {
-                userViewModel.register(email: email, password: password, name: name, userName: userName)
+        Task {
+            userViewModel.register(email: email, password: password, name: name, userName: userName)
+            try await Task.sleep(nanoseconds: 2000000000)
+            
+            if userViewModel.errorMessage != nil {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                    userViewModel.errorMessage = nil
+                }
+            } else {
                 alertMessage = "Your account has been created successfully!"
-                isRegistrationSuccessful = true
-                showAlert = true
+                isRegistrationSuccessful.toggle()
+                showAlert.toggle()
+            }
+        }
     }
 }
 

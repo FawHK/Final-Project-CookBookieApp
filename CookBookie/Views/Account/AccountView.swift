@@ -113,6 +113,10 @@ struct AccountView: View {
         shoppingListViewModel.deleteAllLists()
         if let userId = userViewModel.user?.id {
             userViewModel.deleteUser(with: userId)
+            
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                userViewModel.errorMessage = nil
+            }
         }
         print("User deleted" )
     }

@@ -90,7 +90,7 @@ struct LoginView: View {
         favouritesViewModel.fetchFavorites()
         shoppingListViewModel.fetchLists()
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
             userViewModel.errorMessage = nil
         }
     }

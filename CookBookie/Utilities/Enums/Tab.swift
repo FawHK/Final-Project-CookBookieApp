@@ -31,15 +31,4 @@ enum Tab: String, Identifiable, CaseIterable {
         case .account: "Account"
         }
     }
-    
-//    var view: some View {
-//        Group {
-//            switch self {
-//            case .home: HomeView()
-//            case .favorites: FavoritesView()
-//            case .shoppingLists: ShoppingListView()
-//            case .account: AccountView()
-//            }
-//        }
-//    }
 }
