@@ -30,6 +30,7 @@
 		F559A8BC2CD91E4D0077205B /* ImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F559A8BB2CD91E4D0077205B /* ImageView.swift */; };
 		F559A8BE2CDA122D0077205B /* FavouritesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F559A8BD2CDA122D0077205B /* FavouritesViewModel.swift */; };
 		F559A8C62CDA31AD0077205B /* SecureFieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F559A8C52CDA31AD0077205B /* SecureFieldView.swift */; };
+		F55B3D362CF7BC000084F257 /* APIKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55B3D352CF7BBF00084F257 /* APIKeys.swift */; };
 		F55BAC962CD0DD3400DE81AD /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55BAC952CD0DD3400DE81AD /* PrimaryButton.swift */; };
 		F55E0B802CE4C25B00823E03 /* ShoppingListDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55E0B7F2CE4C25B00823E03 /* ShoppingListDetailsView.swift */; };
 		F55E0B832CE5150900823E03 /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = F55E0B822CE5150900823E03 /* SDWebImage */; };
@@ -94,6 +95,7 @@
 		F559A8BB2CD91E4D0077205B /* ImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageView.swift; sourceTree = "<group>"; };
 		F559A8BD2CDA122D0077205B /* FavouritesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavouritesViewModel.swift; sourceTree = "<group>"; };
 		F559A8C52CDA31AD0077205B /* SecureFieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureFieldView.swift; sourceTree = "<group>"; };
+		F55B3D352CF7BBF00084F257 /* APIKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIKeys.swift; sourceTree = "<group>"; };
 		F55BAC952CD0DD3400DE81AD /* PrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButton.swift; sourceTree = "<group>"; };
 		F55E0B7F2CE4C25B00823E03 /* ShoppingListDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListDetailsView.swift; sourceTree = "<group>"; };
 		F55E0B8B2CE51A6D00823E03 /* FavouriteImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavouriteImageView.swift; sourceTree = "<group>"; };
@@ -231,6 +233,7 @@
 		F53285FE2CC2600000A36113 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				F55B3D352CF7BBF00084F257 /* APIKeys.swift */,
 				F559A8B72CD908680077205B /* Values.swift */,
 				F5CED7B32CE214CC0007202F /* TabBarVisibilty .swift */,
 				F55F34A92CD2400F00A9FC68 /* Enums */,
@@ -601,6 +604,7 @@
 				F5C747402CF4C482007081F1 /* InstructionsTab.swift in Sources */,
 				F55F34D92CD527FD00A9FC68 /* TextFieldView.swift in Sources */,
 				F59F11652CDD4B2C00B544F3 /* FavouriteView.swift in Sources */,
+				F55B3D362CF7BC000084F257 /* APIKeys.swift in Sources */,
 				F58B85082CF0ECA700FE4088 /* PrivacyPolicyView.swift in Sources */,
 				F559A8BE2CDA122D0077205B /* FavouritesViewModel.swift in Sources */,
 				F55E0B8C2CE51A6D00823E03 /* FavouriteImageView.swift in Sources */,
