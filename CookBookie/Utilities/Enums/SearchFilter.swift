@@ -31,18 +31,18 @@ enum SearchFilter: String, CaseIterable, Identifiable {
 
     var url: String {
         switch self {
-        case .vegetarian: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=5&diet=vegetarian&apiKey=\(apiKey)"
-        case .glutenFree: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=5&diet=gluten-free&apiKey=\(apiKey)"
-        case .ketogenic: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=5&diet=ovo-ketogenic&apiKey=\(apiKey)"
-        case .lactoVegetarian: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=5&diet=lacto-vegetarian&apiKey=\(apiKey)"
-        case .vegan: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=5&diet=vegan&apiKey=\(apiKey)"
-        case .ovoVegetarian: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=5&diet=ovo-vegetarian&apiKey=\(apiKey)"
-        case .pesctarian: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=5&diet=pesctarian&apiKey=\(apiKey)"
-        case .paleo: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=5&diet=paleo&apiKey=\(apiKey)"
-        case .primal: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=5&diet=primal&apiKey=\(apiKey)"
-        case .lowFodmap: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=5&diet=pesctarian&apiKey=\(apiKey)"
-        case .whole30: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=5&diet=whole30&apiKey=\(apiKey)"
-        default: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=5&apiKey=\(apiKey)"
+        case .vegetarian: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=15&diet=vegetarian&apiKey=\(apiKey)"
+        case .glutenFree: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=15&diet=gluten-free&apiKey=\(apiKey)"
+        case .ketogenic: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=15&diet=ovo-ketogenic&apiKey=\(apiKey)"
+        case .lactoVegetarian: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=15&diet=lacto-vegetarian&apiKey=\(apiKey)"
+        case .vegan: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=15&diet=vegan&apiKey=\(apiKey)"
+        case .ovoVegetarian: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=15&diet=ovo-vegetarian&apiKey=\(apiKey)"
+        case .pesctarian: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=15&diet=pesctarian&apiKey=\(apiKey)"
+        case .paleo: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=15&diet=paleo&apiKey=\(apiKey)"
+        case .primal: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=15&diet=primal&apiKey=\(apiKey)"
+        case .lowFodmap: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=15&diet=pesctarian&apiKey=\(apiKey)"
+        case .whole30: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=15&diet=whole30&apiKey=\(apiKey)"
+        default: "https://api.spoonacular.com/recipes/complexSearch?query={query}&instructionsRequired=true&fillIngredients=true&addRecipeInformation=true&addRecipeInstructions=true&number=15&apiKey=\(apiKey)"
         }
     }
 }
