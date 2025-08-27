@@ -113,8 +113,8 @@ class FavouritesViewModel: ObservableObject {
         FirebaseManager.shared.database.collection("Recipes")
             .whereField("userId", isEqualTo: userId).getDocuments { querySnapshot, error  in
                 if error != nil {
-                    self.errorMessage = "Your Favorites could be deleted"
-                    print("Your Favorites could be deleted")
+                    self.errorMessage = "Your Favorites could not be deleted"
+                    print("Your Favorites could not be deleted")
                     return
                 }
                 guard let documents = querySnapshot?.documents else { return }
